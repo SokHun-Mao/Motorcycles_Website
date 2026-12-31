@@ -284,7 +284,7 @@ export function BikeDetailClient({
               >
                 <Send className="h-4 w-4 shrink-0" />
                 <span className="truncate">
-                  {locale === "km" ? "ទទួលតម្លៃតាម Telegram" : "Get Price on Telegram"}
+                  {locale === "km" ? "ទទួលតម្លៃតាម Telegram" : "Get Price via Telegram"}
                 </span>
               </a>
 
@@ -318,8 +318,8 @@ export function BikeDetailClient({
             </div>
             <p className="mt-2.5 text-center text-[11px] text-[#7a6855] sm:text-left">
               {locale === "km"
-                ? "ចុចប៊ូតុងខាងលើ ដើម្បីឱ្យ Bot ផ្ញើតម្លៃ និងព័ត៌មានលម្អិតចូល Telegram របស់អ្នកភ្លាមៗ"
-                : "Tap above and our Telegram Bot will send you the price & full specs."}
+                ? "សូមចុចប៊ូតុងខាងលើ ដើម្បីឱ្យ Bot ផ្ញើតម្លៃ និងព័ត៌មានលម្អិតជូនលោកអ្នកតាម Telegram ភ្លាមៗ។"
+                : "Tap above to receive the exact price and full specifications instantly via our Telegram Bot."}
             </p>
           </div>
 
