@@ -64,9 +64,9 @@ export function BikeCard({
   };
 
   return (
-    <div className="glass-card group flex flex-col overflow-hidden rounded-xl p-2 text-center transition-transform duration-150 active:scale-[0.98] hover:border-[#cfa246] hover:shadow-md sm:rounded-2xl sm:p-3.5 sm:hover:-translate-y-1">
+    <div className="glass-card group flex flex-col overflow-hidden rounded-xl p-2 text-center transition-transform duration-150 active:scale-[0.98] hover:border-[#cfa246] hover:shadow-md sm:rounded-2xl sm:p-4 sm:hover:-translate-y-1">
       {/* Clickable Image + Top-Right Favorite Heart */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-[#faf7f2] sm:rounded-xl">
+      <div className="relative aspect-[10/9] w-full overflow-hidden rounded-lg bg-[#faf7f2] sm:aspect-square sm:rounded-xl">
         <Link href={`/bikes/${bike.slug}`} className="block h-full w-full">
           {bike.primary_image_url ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -97,24 +97,24 @@ export function BikeCard({
         </button>
       </div>
 
-      {/* Title, Condition, Gold Price & 2 Action Buttons */}
-      <div className="mt-2 flex flex-1 flex-col items-center sm:mt-3">
+      {/* Title, Condition & 2 Action Buttons */}
+      <div className="mt-2.5 flex flex-1 flex-col items-center sm:mt-4">
         <Link href={`/bikes/${bike.slug}`} className="w-full">
           <h3 className="line-clamp-1 text-xs font-bold text-[#2b2118] hover:text-[#9b6f1c] sm:text-sm">
             {bike.title} ({bike.model_year})
           </h3>
         </Link>
 
-        <p className="mt-0.5 line-clamp-1 text-[10px] text-[#7a6855] sm:mt-1 sm:text-[11px]">
+        <p className="mt-0.5 line-clamp-1 text-[10px] text-[#7a6855] sm:mt-1.5 sm:text-[11px]">
           {getConditionLabel(bike.condition, locale)} •{" "}
           {getPaperworkLabel(bike.paperwork, locale)}
           {bike.specs?.displacement_cc ? ` • ${bike.specs.displacement_cc}cc` : ""}
         </p>
 
-        <div className="mt-auto grid w-full grid-cols-2 gap-1 pt-2.5 sm:gap-2 sm:pt-3">
+        <div className="mt-auto grid w-full grid-cols-2 gap-1 pt-3 sm:gap-2 sm:pt-4">
           <Link
             href={`/bikes/${bike.slug}`}
-            className="inline-flex min-w-0 items-center justify-center gap-0.5 overflow-hidden rounded-full border border-[#dfd0b3] bg-white/80 px-1.5 py-1 text-[10px] font-bold text-[#4a3b2c] transition hover:border-[#cfa246] hover:text-[#9b6f1c] sm:py-1.5 sm:text-[11px] sm:uppercase sm:tracking-wide"
+            className="inline-flex min-w-0 items-center justify-center gap-0.5 overflow-hidden rounded-full border border-[#dfd0b3] bg-white/80 px-1.5 py-1.5 text-[10px] font-bold text-[#4a3b2c] transition hover:border-[#cfa246] hover:text-[#9b6f1c] sm:py-2 sm:text-[11px] sm:uppercase sm:tracking-wide"
           >
             <span className="truncate">{t.viewDetails}</span>
             <ChevronRight className="hidden h-3 w-3 shrink-0 sm:inline" />
@@ -126,7 +126,7 @@ export function BikeCard({
             rel="noopener noreferrer"
             onClick={handleTelegramClick}
             title={locale === "km" ? "ទទួលតម្លៃ និងព័ត៌មានតាម Telegram" : "Get price & details on Telegram"}
-            className="btn-gold inline-flex min-w-0 items-center justify-center gap-1 overflow-hidden rounded-full px-1.5 py-1 text-[10px] font-bold shadow-sm sm:py-1.5 sm:text-[11px] sm:uppercase sm:tracking-wide"
+            className="btn-gold inline-flex min-w-0 items-center justify-center gap-1 overflow-hidden rounded-full px-1.5 py-1.5 text-[10px] font-bold shadow-sm sm:py-2 sm:text-[11px] sm:uppercase sm:tracking-wide"
           >
             <Send className="hidden h-3 w-3 shrink-0 sm:inline" />
             <span className="truncate">{locale === "km" ? "ទទួលតម្លៃ" : "Get Price"}</span>
