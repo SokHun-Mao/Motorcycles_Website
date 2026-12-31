@@ -113,21 +113,10 @@ def _format_bike_caption(shop: dict[str, Any], bike: dict[str, Any], variants: l
         f"🏍 <b>{bike['title']} ({bike['model_year']})</b>",
         f"🏷 ម៉ាក / Brand: <b>{bike.get('brand_name', '')}</b>",
         f"💵 តម្លៃ / Price: <b>{price_str}</b>",
-    ]
-
-    if shop.get("installment_widget_enabled") and bike.get("show_price") and bike.get("price_usd") is not None:
-        price_val = float(bike["price_usd"])
-        rate_pct = float(shop.get("default_interest_rate_pct") or 1.35)
-        principal = price_val * 0.80  # 20% down payment
-        months = 24
-        est_monthly = round((principal + principal * (rate_pct / 100.0) * months) / months)
-        lines.append(f"💳 បង់រំលស់ប៉ាន់ស្មាន: <b>~${est_monthly}/ខែ</b> (កក់ 20% • {months} ខែ)")
-
-    lines.extend([
         f"✨ ស្ថានភាព: {CONDITION_KM.get(bike['condition'], bike['condition'])}",
         f"📄 ឯកសារ: {PAPERWORK_KM.get(bike['paperwork'], bike['paperwork'])}",
         f"📦 ស្តុក: {STOCK_KM.get(bike['stock_status'], bike['stock_status'])}",
-    ])
+    ]
 
     if colors:
         lines.append(f"🎨 ពណ៌: {colors}")
@@ -157,7 +146,83 @@ def _format_bike_caption(shop: dict[str, Any], bike: dict[str, Any], variants: l
     return "\n".join(lines)
 
 
+def _fetch_bike_by_id(bike_id: str):
+    with get_conn() as conn:
+        with conn.cursor() as cur:
+            cur.execute("SELECT * FROM shop_settings WHERE id = 1 LIMIT 1")
+            shop = cur.fetchone() or {}
+            cur.execute(
+                "SELECT id, title, model_year, price_usd, show_price FROM motorcycles WHERE id = %s LIMIT 1",
+                (bike_id,),
+            )
+            bike = cur.fetchone()
+    return shop, bike
+
+
+def _send_installment_plan(chat_id: int, bike_id: str):
+    shop, bike = _fetch_bike_by_id(bike_id)
+    if not bike:
+        return
+    contact_url = _contact_telegram_url(shop)
+    rate_pct = float(shop.get("default_interest_rate_pct") or 1.35)
+    price_val = float(bike["price_usd"]) if bike.get("price_usd") is not None else None
+
+    lines = [
+        f"💳 <b>គម្រោងបង់រំលស់ — {bike['title']} ({bike['model_year']})</b>",
+    ]
+    if price_val and bike.get("show_price"):
+        lines.append(f"💵 តម្លៃម៉ូតូ: <b>${price_val:,.0f}</b> (ការប្រាក់ប៉ាន់ស្មាន {rate_pct}%/ខែ)\n")
+        for down_pct in (10, 20, 30):
+            down_amt = round(price_val * down_pct / 100.0)
+            principal = price_val - down_amt
+            m12 = round((principal + principal * (rate_pct / 100.0) * 12) / 12)
+            m24 = round((principal + principal * (rate_pct / 100.0) * 24) / 24)
+            m36 = round((principal + principal * (rate_pct / 100.0) * 36) / 36)
+            lines.append(
+                f"• <b>កក់ {down_pct}% (${down_amt:,})</b>\n"
+                f"  12 ខែ: ~${m12:,}/ខែ | 24 ខែ: ~${m24:,}/ខែ | 36 ខែ: ~${m36:,}/ខែ"
+            )
+    else:
+        lines.append("សូមឆាតមកអ្នកលក់ផ្ទាល់ ដើម្បីទទួលបានតារាងបង់រំលស់ជាក់លាក់។")
+
+    lines.append(
+        "\n📋 <b>ឯកសារតម្រូវ:</b>\n"
+        "• អត្តសញ្ញាណប័ណ្ណ ឬ សៀវភៅគ្រួសារ\n"
+        "• លិខិតបញ្ជាក់ប្រាក់ខែ ឬ ចំណូលប្រចាំថ្ងៃ\n"
+        "⚡ អនុម័តរហ័សក្នុង ១ ថ្ងៃ!"
+    )
+
+    _tg_api_call(
+        "sendMessage",
+        {
+            "chat_id": chat_id,
+            "text": "\n".join(lines),
+            "parse_mode": "HTML",
+            "reply_markup": {
+                "inline_keyboard": [
+                    [{"text": "💬 ឆាតសួររឿងបង់រំលស់ផ្ទាល់ / Apply Now", "url": contact_url}],
+                ]
+            },
+        },
+    )
+
+
 def _handle_update(update: dict[str, Any]):
+    callback = update.get("callback_query")
+    if callback:
+        cb_id = callback.get("id")
+        data = (callback.get("data") or "").strip()
+        cb_msg = callback.get("message") or {}
+        cb_chat_id = (cb_msg.get("chat") or {}).get("id")
+        if cb_id:
+            try:
+                _tg_api_call("answerCallbackQuery", {"callback_query_id": cb_id})
+            except Exception:
+                pass
+        if cb_chat_id and data.startswith("inst:"):
+            _send_installment_plan(cb_chat_id, data.split(":", 1)[1])
+        return
+
     message = update.get("message") or {}
     text = (message.get("text") or "").strip()
     chat = message.get("chat") or {}
@@ -177,6 +242,7 @@ def _handle_update(update: dict[str, Any]):
                 contact_url = _contact_telegram_url(shop)
                 reply_markup = {
                     "inline_keyboard": [
+                        [{"text": "💳 មើលគម្រោងបង់រំលស់ / Installment Plan", "callback_data": f"inst:{bike['id']}"}],
                         [{"text": "💬 ឆាតជាមួយអ្នកលក់ផ្ទាល់ / Chat with Seller", "url": contact_url}],
                         [{"text": "🌐 មើលលើវេបសៃត៍ / View Details", "url": bike_url}],
                     ]
