@@ -88,6 +88,12 @@ def _fetch_bike_and_settings(slug: str):
     return shop, bike, variants
 
 
+def _contact_telegram_url(shop: dict[str, Any]) -> str:
+    raw = (shop.get("telegram_contact_username") or "sokhun_MSH").strip()
+    clean = raw.removeprefix("https://t.me/").removeprefix("http://t.me/").lstrip("@").split("?")[0].split("/")[0]
+    return f"https://t.me/{clean or 'sokhun_MSH'}"
+
+
 def _format_bike_caption(shop: dict[str, Any], bike: dict[str, Any], variants: list[dict[str, Any]]) -> str:
     if bike["show_price"] and bike.get("price_usd") is not None:
         price_str = f"${float(bike['price_usd']):,.0f}"
@@ -157,9 +163,11 @@ def _handle_update(update: dict[str, Any]):
                 caption = _format_bike_caption(shop, bike, variants)
                 site_base = settings.next_public_site_url.rstrip("/")
                 bike_url = f"{site_base}/bikes/{bike['slug']}"
+                contact_url = _contact_telegram_url(shop)
                 reply_markup = {
                     "inline_keyboard": [
-                        [{"text": "🌐 មើលលើវេបសៃត៍ / View Details", "url": bike_url}]
+                        [{"text": "💬 ឆាតជាមួយអ្នកលក់ផ្ទាល់ / Chat with Seller", "url": contact_url}],
+                        [{"text": "🌐 មើលលើវេបសៃត៍ / View Details", "url": bike_url}],
                     ]
                 }
                 photo = bike.get("primary_image_url")
@@ -187,6 +195,8 @@ def _handle_update(update: dict[str, Any]):
                 return
 
         # Default welcome message when user opens /start without a bike slug
+        shop, _, _ = _fetch_bike_and_settings("")
+        contact_url = _contact_telegram_url(shop)
         site_base = settings.next_public_site_url.rstrip("/")
         _tg_api_call(
             "sendMessage",
@@ -198,6 +208,12 @@ def _handle_update(update: dict[str, Any]):
                     f"🌐 {site_base}/bikes"
                 ),
                 "parse_mode": "HTML",
+                "reply_markup": {
+                    "inline_keyboard": [
+                        [{"text": "💬 ឆាតជាមួយអ្នកលក់ផ្ទាល់ / Chat with Seller", "url": contact_url}],
+                        [{"text": "🏍 មើលម៉ូតូទាំងអស់ / Browse Catalog", "url": f"{site_base}/bikes"}],
+                    ]
+                },
             },
         )
 
