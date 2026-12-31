@@ -517,14 +517,14 @@ export function HomeClient({
           </Link>
         </div>
 
-        <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-6 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+        <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-6 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
           {[
             ...featuredBikes,
             ...allBikes.filter(
               (b) => !featuredBikes.some((fb) => fb.id === b.id)
             ),
           ]
-            .slice(0, 8)
+            .slice(0, 10)
             .map((bike) => (
               <BikeCard key={bike.id} bike={bike} settings={settings} />
             ))}
