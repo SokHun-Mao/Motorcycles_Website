@@ -45,6 +45,16 @@ html[lang="km"] * {
   letter-spacing: 0 !important;
 }
 
+.brand-title {
+  font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.05em !important;
+}
+
+.brand-subtitle {
+  font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.2em !important;
+}
+
 html[lang="km"] body {
   line-height: 1.75;
 }

@@ -58,10 +58,10 @@ export function Navbar({ settings }: { settings: ShopSettings }) {
             />
           </div>
           <div className="min-w-0 leading-tight">
-            <div className="truncate text-[11px] font-black uppercase tracking-normal text-[#9b6f1c] sm:text-base sm:tracking-wide">
+            <div className="brand-title truncate text-xs font-extrabold uppercase text-[#8c6214] sm:text-base">
               {settings.shop_name}
             </div>
-            <div className="hidden text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7a6855] sm:block">
+            <div className="brand-subtitle hidden text-[10px] font-semibold uppercase text-[#7a6855] sm:block">
               LUXURY MOTO SHOWROOM
             </div>
           </div>

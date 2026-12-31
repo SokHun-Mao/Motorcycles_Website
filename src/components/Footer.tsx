@@ -40,10 +40,10 @@ export function Footer({ settings }: { settings: ShopSettings }) {
                 />
               </div>
               <div>
-                <h3 className="text-sm font-black uppercase tracking-wide text-[#9b6f1c]">
+                <h3 className="brand-title text-sm font-extrabold uppercase text-[#8c6214]">
                   {settings.shop_name}
                 </h3>
-                <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7a6855]">
+                <div className="brand-subtitle text-[10px] font-semibold uppercase text-[#7a6855]">
                   LUXURY SHOWROOM
                 </div>
               </div>
