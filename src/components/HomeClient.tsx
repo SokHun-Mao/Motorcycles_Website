@@ -520,19 +520,18 @@ export function HomeClient({
           </Link>
         </div>
 
-        <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-6 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
-          {featuredBikes.slice(0, 5).map((bike) => (
-            <BikeCard key={bike.id} bike={bike} settings={settings} />
-          ))}
-        </div>
-
-        {allBikes.length > 5 && (
-          <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-8 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
-            {allBikes.slice(5, 10).map((bike) => (
+        <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-6 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+          {[
+            ...featuredBikes,
+            ...allBikes.filter(
+              (b) => !featuredBikes.some((fb) => fb.id === b.id)
+            ),
+          ]
+            .slice(0, 8)
+            .map((bike) => (
               <BikeCard key={bike.id} bike={bike} settings={settings} />
             ))}
-          </div>
-        )}
+        </div>
       </section>
 
       {/* 6. Brand Logos Strip (No Card) */}

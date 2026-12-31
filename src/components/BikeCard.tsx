@@ -126,7 +126,7 @@ export function BikeCard({
         <div className="mt-auto grid w-full grid-cols-2 gap-1 pt-2 sm:gap-2 sm:pt-3">
           <Link
             href={`/bikes/${bike.slug}`}
-            className="inline-flex min-w-0 items-center justify-center gap-0.5 overflow-hidden rounded-full border border-[#dfd0b3] bg-white/80 px-1.5 py-1 text-[9.5px] font-bold uppercase tracking-normal text-[#4a3b2c] transition hover:border-[#cfa246] hover:text-[#9b6f1c] sm:py-1.5 sm:text-[11px] sm:tracking-wide"
+            className="inline-flex min-w-0 items-center justify-center gap-0.5 overflow-hidden rounded-full border border-[#dfd0b3] bg-white/80 px-1.5 py-1 text-[10px] font-bold text-[#4a3b2c] transition hover:border-[#cfa246] hover:text-[#9b6f1c] sm:py-1.5 sm:text-[11px] sm:uppercase sm:tracking-wide"
           >
             <span className="truncate">{t.viewDetails}</span>
             <ChevronRight className="hidden h-3 w-3 shrink-0 sm:inline" />
@@ -137,9 +137,9 @@ export function BikeCard({
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleTelegramClick}
-            className="btn-gold inline-flex min-w-0 items-center justify-center gap-0.5 overflow-hidden rounded-full px-1.5 py-1 text-[9px] font-bold uppercase tracking-tight shadow-sm sm:gap-1 sm:py-1.5 sm:text-[11px] sm:tracking-wide"
+            className="btn-gold inline-flex min-w-0 items-center justify-center gap-1 overflow-hidden rounded-full px-1.5 py-1 text-[10px] font-bold shadow-sm sm:py-1.5 sm:text-[11px] sm:uppercase sm:tracking-wide"
           >
-            <Send className="h-2.5 w-2.5 shrink-0 sm:h-3 sm:w-3" />
+            <Send className="hidden h-3 w-3 shrink-0 sm:inline" />
             <span className="truncate">Telegram</span>
           </a>
         </div>
