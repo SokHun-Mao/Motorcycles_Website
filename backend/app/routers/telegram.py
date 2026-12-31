@@ -171,25 +171,27 @@ def _send_installment_plan(chat_id: int, bike_id: str):
         f"💳 <b>គម្រោងបង់រំលស់ — {bike['title']} ({bike['model_year']})</b>",
     ]
     if price_val and bike.get("show_price"):
-        lines.append(f"💵 តម្លៃម៉ូតូ: <b>${price_val:,.0f}</b> (ការប្រាក់ប៉ាន់ស្មាន {rate_pct}%/ខែ)\n")
-        for down_pct in (10, 20, 30):
+        lines.append(f"💵 តម្លៃម៉ូតូ៖ <b>${price_val:,.0f}</b> (អត្រាការប្រាក់ប៉ាន់ស្មាន {rate_pct}%/ខែ)\n")
+        for idx, down_pct in enumerate((10, 20, 30), start=1):
             down_amt = round(price_val * down_pct / 100.0)
             principal = price_val - down_amt
             m12 = round((principal + principal * (rate_pct / 100.0) * 12) / 12)
             m24 = round((principal + principal * (rate_pct / 100.0) * 24) / 24)
             m36 = round((principal + principal * (rate_pct / 100.0) * 36) / 36)
             lines.append(
-                f"• <b>កក់ {down_pct}% (${down_amt:,})</b>\n"
-                f"  12 ខែ: ~${m12:,}/ខែ | 24 ខែ: ~${m24:,}/ខែ | 36 ខែ: ~${m36:,}/ខែ"
+                f"🔹 <b>ជម្រើសទី {idx} — កក់មុន {down_pct}% (${down_amt:,})</b>\n"
+                f"   • ១២ ខែ ៖ <b>~${m12:,} / ខែ</b>\n"
+                f"   • ២៤ ខែ ៖ <b>~${m24:,} / ខែ</b>\n"
+                f"   • ៣៦ ខែ ៖ <b>~${m36:,} / ខែ</b>\n"
             )
     else:
         lines.append("សូមឆាតមកអ្នកលក់ផ្ទាល់ ដើម្បីទទួលបានតារាងបង់រំលស់ជាក់លាក់។")
 
     lines.append(
-        "\n📋 <b>ឯកសារតម្រូវ:</b>\n"
+        "📋 <b>ឯកសារដែលត្រូវការ៖</b>\n"
         "• អត្តសញ្ញាណប័ណ្ណ ឬ សៀវភៅគ្រួសារ\n"
         "• លិខិតបញ្ជាក់ប្រាក់ខែ ឬ ចំណូលប្រចាំថ្ងៃ\n"
-        "⚡ អនុម័តរហ័សក្នុង ១ ថ្ងៃ!"
+        "⚡ <i>អនុម័តរហ័សទាន់ចិត្តក្នុង ១ ថ្ងៃ!</i>"
     )
 
     _tg_api_call(
