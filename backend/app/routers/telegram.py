@@ -153,6 +153,25 @@ def _lookup_relay_customer(admin_message_id: int | None) -> int | None:
         return None
 
 
+def _has_recent_chat_session(customer_chat_id: int) -> bool:
+    try:
+        with get_conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """
+                    SELECT 1 FROM telegram_relay_messages
+                    WHERE customer_chat_id = %s
+                      AND bike_title = ''
+                      AND created_at > NOW() - INTERVAL '6 hours'
+                    LIMIT 1
+                    """,
+                    (customer_chat_id,),
+                )
+                return cur.fetchone() is not None
+    except Exception:
+        return False
+
+
 def _format_customer_label(user: dict[str, Any], chat: dict[str, Any]) -> tuple[str, str | None]:
     first = (user.get("first_name") or chat.get("first_name") or "").strip()
     last = (user.get("last_name") or chat.get("last_name") or "").strip()
@@ -539,10 +558,11 @@ def _handle_update(update: dict[str, Any]):
     )
     header = f"📩 <b>សារពីភ្ញៀវ៖ {user_label}</b>\n<i>(សូម Reply លើសារនេះដើម្បីឆ្លើយតប)</i>"
     try:
+        already_in_chat = _has_recent_chat_session(chat_id)
         res = _send_media_or_text(admin_chat_id, message, header_html=header)
         relayed_msg_id = (res.get("result") or {}).get("message_id")
         _save_relay_mapping(relayed_msg_id, chat_id, cust_name)
-        if text:
+        if text and not already_in_chat:
             _tg_api_call(
                 "sendMessage",
                 {
