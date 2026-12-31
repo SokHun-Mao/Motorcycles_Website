@@ -500,7 +500,6 @@ def _handle_update(update: dict[str, Any]):
                     "inline_keyboard": [
                         [{"text": "💳 មើលគម្រោងបង់រំលស់ / Installment Plan", "callback_data": f"inst:{bike['id']}"}],
                         [{"text": "💬 តថ្លៃ / ឆាតជាមួយម្ចាស់ហាងនៅទីនេះ", "callback_data": f"chat:{bike['id']}"}],
-                        [{"text": "📲 ឆាតផ្ទាល់ទៅ Telegram អ្នកលក់ / Direct Chat", "url": contact_url}],
                         [{"text": "🌐 មើលលើវេបសៃត៍ / View Details", "url": bike_url}],
                     ]
                 }
