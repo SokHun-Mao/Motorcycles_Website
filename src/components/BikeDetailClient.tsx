@@ -82,6 +82,14 @@ export function BikeDetailClient({
     bikeUrl: canonicalUrl,
   });
 
+  const directTelegramHref = buildTelegramUrl({
+    settings,
+    bike: { ...bike, price_usd: effectivePrice },
+    selectedColorName: selectedColorLabel,
+    bikeUrl: canonicalUrl,
+    direct: true,
+  });
+
   const trackInquiry = (
     channel: "telegram" | "copy_link" | "phone",
     sourcePage: string
