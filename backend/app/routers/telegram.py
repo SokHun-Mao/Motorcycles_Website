@@ -113,10 +113,21 @@ def _format_bike_caption(shop: dict[str, Any], bike: dict[str, Any], variants: l
         f"🏍 <b>{bike['title']} ({bike['model_year']})</b>",
         f"🏷 ម៉ាក / Brand: <b>{bike.get('brand_name', '')}</b>",
         f"💵 តម្លៃ / Price: <b>{price_str}</b>",
+    ]
+
+    if shop.get("installment_widget_enabled") and bike.get("show_price") and bike.get("price_usd") is not None:
+        price_val = float(bike["price_usd"])
+        rate_pct = float(shop.get("default_interest_rate_pct") or 1.35)
+        principal = price_val * 0.80  # 20% down payment
+        months = 24
+        est_monthly = round((principal + principal * (rate_pct / 100.0) * months) / months)
+        lines.append(f"💳 បង់រំលស់ប៉ាន់ស្មាន: <b>~${est_monthly}/ខែ</b> (កក់ 20% • {months} ខែ)")
+
+    lines.extend([
         f"✨ ស្ថានភាព: {CONDITION_KM.get(bike['condition'], bike['condition'])}",
         f"📄 ឯកសារ: {PAPERWORK_KM.get(bike['paperwork'], bike['paperwork'])}",
         f"📦 ស្តុក: {STOCK_KM.get(bike['stock_status'], bike['stock_status'])}",
-    ]
+    ])
 
     if colors:
         lines.append(f"🎨 ពណ៌: {colors}")

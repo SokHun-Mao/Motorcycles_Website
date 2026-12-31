@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
-  Calculator,
   Check,
   Copy,
   Heart,
@@ -16,8 +15,6 @@ import { useSavedBikes } from "./SavedBikesProvider";
 import { BikeCard } from "./BikeCard";
 import {
   buildTelegramUrl,
-  calculateMonthlyInstallment,
-  formatBikePrice,
   getConditionLabel,
   getPaperworkLabel,
   getStockLabel,
@@ -49,11 +46,6 @@ export function BikeDetailClient({
   );
   const [copied, setCopied] = useState(false);
 
-  // Installment estimator state
-  const [downPct, setDownPct] = useState(20);
-  const [months, setMonths] = useState(12);
-  const [includeInstallment, setIncludeInstallment] = useState(false);
-
   useEffect(() => {
     addRecent(bike);
     fetch("/api/analytics/track", {
@@ -76,12 +68,6 @@ export function BikeDetailClient({
   };
   const effectivePrice =
     selectedVariant?.price_override_usd ?? bike.price_usd ?? null;
-  const priceDisplay = formatBikePrice(
-    effectivePrice,
-    bike.show_price,
-    bike.price_label,
-    locale
-  );
 
   const selectedColorLabel = selectedVariant
     ? locale === "km"
@@ -89,27 +75,11 @@ export function BikeDetailClient({
       : selectedVariant.color_name_en
     : "Default";
 
-  const monthlyEst =
-    effectivePrice && bike.show_price
-      ? calculateMonthlyInstallment(
-          effectivePrice,
-          downPct,
-          months,
-          settings.default_interest_rate_pct
-        )
-      : 0;
-
-  const installmentSummary =
-    includeInstallment && monthlyEst > 0
-      ? `• បង់រំលស់ប៉ាន់ស្មាន: កក់ ${downPct}% × ${months} ខែ (~$${monthlyEst}/ខែ)`
-      : undefined;
-
   const telegramHref = buildTelegramUrl({
     settings,
     bike: { ...bike, price_usd: effectivePrice },
     selectedColorName: selectedColorLabel,
     bikeUrl: canonicalUrl,
-    installmentSummary,
   });
 
   const directTelegramHref = buildTelegramUrl({
@@ -117,7 +87,6 @@ export function BikeDetailClient({
     bike: { ...bike, price_usd: effectivePrice },
     selectedColorName: selectedColorLabel,
     bikeUrl: canonicalUrl,
-    installmentSummary,
     direct: true,
   });
 
@@ -354,81 +323,6 @@ export function BikeDetailClient({
             </p>
           </div>
 
-          {/* Optional Installment Estimator */}
-          {settings.installment_widget_enabled &&
-            effectivePrice !== null &&
-            bike.show_price && (
-              <div className="glass-panel rounded-3xl p-6">
-                <div className="flex items-center gap-2 text-sm font-bold text-[#2b2118]">
-                  <Calculator className="h-4 w-4 text-[#9b6f1c]" />
-                  <span>{t.installmentTitle}</span>
-                </div>
-
-                <div className="mt-4 space-y-4">
-                  <div>
-                    <div className="flex justify-between text-xs font-medium text-[#6b5844]">
-                      <span>{t.downPayment}</span>
-                      <span className="font-bold text-[#2b2118]">
-                        {downPct}% (${Math.round((effectivePrice * downPct) / 100).toLocaleString()})
-                      </span>
-                    </div>
-                    <input
-                      type="range"
-                      min={10}
-                      max={50}
-                      step={5}
-                      value={downPct}
-                      onChange={(e) => setDownPct(Number(e.target.value))}
-                      className="mt-2 w-full accent-[#9b6f1c]"
-                    />
-                  </div>
-
-                  <div>
-                    <div className="text-xs font-medium text-[#6b5844]">
-                      {t.months}
-                    </div>
-                    <div className="mt-2 grid grid-cols-5 gap-1.5">
-                      {[6, 12, 18, 24, 36].map((m) => (
-                        <button
-                          key={m}
-                          type="button"
-                          onClick={() => setMonths(m)}
-                          className={`rounded-full py-1.5 text-xs font-bold transition ${
-                            months === m
-                              ? "btn-gold shadow-sm"
-                              : "border border-[#e5d8bf] bg-white/70 text-[#4a3b2c] hover:bg-white"
-                          }`}
-                        >
-                          {m}m
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between rounded-2xl border border-white/80 bg-white/60 px-4 py-3 backdrop-blur-md">
-                    <span className="text-xs font-semibold text-[#5c4a38]">
-                      {t.estMonthly}
-                    </span>
-                    <span className="text-xl font-black text-[#9b6f1c]">
-                      ~${monthlyEst.toLocaleString()}
-                      <span className="text-xs font-medium text-[#7a6855]">
-                        /{locale === "km" ? "ខែ" : "mo"}
-                      </span>
-                    </span>
-                  </div>
-
-                  <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-[#5c4a38]">
-                    <input
-                      type="checkbox"
-                      checked={includeInstallment}
-                      onChange={(e) => setIncludeInstallment(e.target.checked)}
-                      className="h-4 w-4 rounded accent-[#9b6f1c]"
-                    />
-                    <span>{t.includeInTelegram}</span>
-                  </label>
-                </div>
-              </div>
-            )}
         </div>
       </div>
 
