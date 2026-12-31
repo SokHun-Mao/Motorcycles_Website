@@ -305,7 +305,7 @@ export function BikeDetailClient({
                 className="btn-gold inline-flex flex-1 items-center justify-center gap-2 rounded-full px-5 py-3.5 text-xs font-bold uppercase tracking-wider shadow-sm"
               >
                 <Send className="h-4 w-4" />
-                <span>{t.sendToTelegram}</span>
+                <span>{locale === "km" ? "ទទួលតម្លៃតាម Telegram" : "Get Price on Telegram"}</span>
               </a>
 
               <button
@@ -339,6 +339,11 @@ export function BikeDetailClient({
                 <Heart className="h-4 w-4" fill={saved ? "currentColor" : "none"} />
               </button>
             </div>
+            <p className="mt-2.5 text-center text-[11px] text-[#7a6855] sm:text-left">
+              {locale === "km"
+                ? "ចុចប៊ូតុងខាងលើ ដើម្បីឱ្យ Bot ផ្ញើតម្លៃ និងព័ត៌មានលម្អិតចូល Telegram របស់អ្នកភ្លាមៗ"
+                : "Tap above and our Telegram Bot will send you the price & full specs."}
+            </p>
           </div>
 
           {/* Optional Installment Estimator */}

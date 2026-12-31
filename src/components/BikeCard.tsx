@@ -111,8 +111,8 @@ export function BikeCard({
           {bike.specs?.displacement_cc ? ` • ${bike.specs.displacement_cc}cc` : ""}
         </p>
 
-        <div className="mt-1 text-xs font-extrabold text-[#9b6f1c] sm:mt-2 sm:text-sm">
-          {t.contactForPrice}
+        <div className="mt-1 text-[11px] font-extrabold text-[#9b6f1c] sm:mt-2 sm:text-xs">
+          {locale === "km" ? "តម្លៃផ្ញើតាម Telegram" : "Price via Telegram"}
         </div>
 
         <div className="mt-auto grid w-full grid-cols-2 gap-1 pt-2 sm:gap-2 sm:pt-3">
@@ -129,10 +129,11 @@ export function BikeCard({
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleTelegramClick}
+            title={locale === "km" ? "ទទួលតម្លៃ និងព័ត៌មានតាម Telegram" : "Get price & details on Telegram"}
             className="btn-gold inline-flex min-w-0 items-center justify-center gap-1 overflow-hidden rounded-full px-1.5 py-1 text-[10px] font-bold shadow-sm sm:py-1.5 sm:text-[11px] sm:uppercase sm:tracking-wide"
           >
             <Send className="hidden h-3 w-3 shrink-0 sm:inline" />
-            <span className="truncate">Telegram</span>
+            <span className="truncate">{locale === "km" ? "ទទួលតម្លៃ" : "Get Price"}</span>
           </a>
         </div>
       </div>
