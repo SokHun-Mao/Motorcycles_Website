@@ -3,10 +3,11 @@ import {
   getActiveBrands,
   getActiveCategories,
   getShopSettings,
+  getStorefrontBootstrap,
   queryCatalogMotorcycles,
 } from "@/lib/queries";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 30;
 
 export default async function CatalogPage({
   searchParams,
@@ -31,11 +32,30 @@ export default async function CatalogPage({
     sort: pick("sort") || "newest",
   };
 
+  const hasFilters = Boolean(
+    initialFilters.q ||
+      initialFilters.brand ||
+      initialFilters.category ||
+      initialFilters.condition ||
+      initialFilters.paperwork ||
+      initialFilters.year ||
+      initialFilters.minPrice ||
+      initialFilters.maxPrice ||
+      initialFilters.sort !== "newest"
+  );
+
+  const boot = await getStorefrontBootstrap();
+
   const [catalog, brands, categories, settings] = await Promise.all([
-    queryCatalogMotorcycles({ ...initialFilters, limit: 12, offset: 0 }),
-    getActiveBrands(),
-    getActiveCategories(),
-    getShopSettings(),
+    !hasFilters && boot?.catalog
+      ? Promise.resolve({
+          items: boot.catalog.items.slice(0, 12),
+          total: boot.catalog.total,
+        })
+      : queryCatalogMotorcycles({ ...initialFilters, limit: 12, offset: 0 }),
+    boot?.brands ? Promise.resolve(boot.brands) : getActiveBrands(),
+    boot?.categories ? Promise.resolve(boot.categories) : getActiveCategories(),
+    boot?.settings ? Promise.resolve(boot.settings) : getShopSettings(),
   ]);
 
   return (

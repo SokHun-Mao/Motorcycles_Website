@@ -175,7 +175,7 @@ export async function queryCatalogMotorcycles(
 
   return fetchBackend<{ items: Motorcycle[]; total: number }>(
     `/api/bikes?${sp.toString()}`,
-    0
+    30
   );
 }
 

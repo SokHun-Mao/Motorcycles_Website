@@ -64,7 +64,7 @@ export function BikeCard({
   };
 
   return (
-    <div className="glass-card group flex flex-col overflow-hidden rounded-xl p-2 text-center transition-all duration-200 hover:-translate-y-1 hover:border-[#cfa246] hover:shadow-md sm:rounded-2xl sm:p-3.5">
+    <div className="glass-card group flex flex-col overflow-hidden rounded-xl p-2 text-center transition-transform duration-150 active:scale-[0.98] hover:border-[#cfa246] hover:shadow-md sm:rounded-2xl sm:p-3.5 sm:hover:-translate-y-1">
       {/* Clickable Image + Top-Right Favorite Heart */}
       <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-[#faf7f2] sm:rounded-xl">
         <Link href={`/bikes/${bike.slug}`} className="block h-full w-full">
