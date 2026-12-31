@@ -15,7 +15,7 @@ import type { Motorcycle, ShopSettings } from "@/lib/types";
 const FALLBACK_SETTINGS: ShopSettings = {
   id: 1,
   shop_name: "Phnom Penh Moto Hub",
-  telegram_username: "MotoCambodia_bot",
+  telegram_username: "sokhun_MSH",
   phone_primary: null,
   facebook_url: null,
   google_maps_url: null,
