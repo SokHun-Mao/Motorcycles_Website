@@ -4,20 +4,30 @@ import {
   getActiveCategories,
   getFeaturedMotorcycles,
   getShopSettings,
+  getStorefrontBootstrap,
   queryCatalogMotorcycles,
 } from "@/lib/queries";
 
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const [featuredBikes, catalogResult, categories, brands, settings] =
-    await Promise.all([
-      getFeaturedMotorcycles(8),
-      queryCatalogMotorcycles({ limit: 48, offset: 0 }),
-      getActiveCategories(),
-      getActiveBrands(),
-      getShopSettings(),
-    ]);
+  const boot = await getStorefrontBootstrap();
+
+  const [featuredBikes, catalogResult, categories, brands, settings] = boot
+    ? [
+        boot.featured,
+        boot.catalog,
+        boot.categories,
+        boot.brands,
+        boot.settings,
+      ]
+    : await Promise.all([
+        getFeaturedMotorcycles(8),
+        queryCatalogMotorcycles({ limit: 48, offset: 0 }),
+        getActiveCategories(),
+        getActiveBrands(),
+        getShopSettings(),
+      ]);
 
   return (
     <HomeClient

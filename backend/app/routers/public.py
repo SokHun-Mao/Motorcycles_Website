@@ -48,12 +48,7 @@ def health():
     return {"status": "ok", "backend": "fastapi"}
 
 
-@router.get("/settings")
-def get_shop_settings():
-    with get_conn() as conn:
-        with conn.cursor() as cur:
-            cur.execute("SELECT * FROM shop_settings WHERE id = 1 LIMIT 1")
-            row = cur.fetchone()
+def _serialize_settings(row: dict[str, Any] | None) -> dict[str, Any]:
     if not row:
         return {
             "id": 1,
@@ -77,68 +72,112 @@ def get_shop_settings():
     }
 
 
+def _fetch_brands(cur) -> list[dict[str, Any]]:
+    cur.execute(
+        """
+        SELECT id, name, slug, logo_url, is_active, sort_order
+        FROM brands
+        WHERE is_active = TRUE
+        ORDER BY sort_order ASC, name ASC
+        """
+    )
+    return [{**r, "id": str(r["id"])} for r in cur.fetchall()]
+
+
+def _fetch_categories(cur) -> list[dict[str, Any]]:
+    cur.execute(
+        """
+        SELECT id, name_en, name_km, slug, icon_url, is_active, sort_order
+        FROM categories
+        WHERE is_active = TRUE
+        ORDER BY sort_order ASC, name_en ASC
+        """
+    )
+    return [{**r, "id": str(r["id"])} for r in cur.fetchall()]
+
+
+def _fetch_bikes_list(cur, limit: int, featured_first: bool = True) -> list[dict[str, Any]]:
+    order = "m.is_featured DESC, m.created_at DESC" if featured_first else "m.created_at DESC"
+    cur.execute(
+        f"""
+        SELECT
+            m.*,
+            b.name AS brand_name,
+            b.slug AS brand_slug,
+            c.name_en AS category_name_en,
+            c.name_km AS category_name_km,
+            c.slug AS category_slug,
+            (
+                SELECT image_url FROM motorcycle_images mi
+                WHERE mi.motorcycle_id = m.id
+                ORDER BY mi.is_primary DESC, mi.sort_order ASC
+                LIMIT 1
+            ) AS primary_image_url
+        FROM motorcycles m
+        JOIN brands b ON b.id = m.brand_id
+        JOIN categories c ON c.id = m.category_id
+        WHERE m.is_published = TRUE
+        ORDER BY {order}
+        LIMIT %s
+        """,
+        (limit,),
+    )
+    return [_serialize_bike(r) for r in cur.fetchall()]
+
+
+@router.get("/bootstrap")
+def get_storefront_bootstrap():
+    """Consolidated storefront payload: settings, brands, categories, featured & catalog bikes in 1 request."""
+    with get_conn() as conn:
+        with conn.cursor() as cur:
+            cur.execute("SELECT * FROM shop_settings WHERE id = 1 LIMIT 1")
+            settings_row = cur.fetchone()
+            brands = _fetch_brands(cur)
+            categories = _fetch_categories(cur)
+            catalog = _fetch_bikes_list(cur, limit=48, featured_first=False)
+            featured = sorted(
+                catalog,
+                key=lambda b: (b.get("is_featured", False), b.get("created_at") or ""),
+                reverse=True,
+            )[:8]
+
+    return {
+        "settings": _serialize_settings(settings_row),
+        "brands": brands,
+        "categories": categories,
+        "featured": featured,
+        "catalog": {"items": catalog, "total": len(catalog)},
+    }
+
+
+@router.get("/settings")
+def get_shop_settings():
+    with get_conn() as conn:
+        with conn.cursor() as cur:
+            cur.execute("SELECT * FROM shop_settings WHERE id = 1 LIMIT 1")
+            row = cur.fetchone()
+    return _serialize_settings(row)
+
+
 @router.get("/brands")
 def get_active_brands():
     with get_conn() as conn:
         with conn.cursor() as cur:
-            cur.execute(
-                """
-                SELECT id, name, slug, logo_url, is_active, sort_order
-                FROM brands
-                WHERE is_active = TRUE
-                ORDER BY sort_order ASC, name ASC
-                """
-            )
-            rows = cur.fetchall()
-    return [{**r, "id": str(r["id"])} for r in rows]
+            return _fetch_brands(cur)
 
 
 @router.get("/categories")
 def get_active_categories():
     with get_conn() as conn:
         with conn.cursor() as cur:
-            cur.execute(
-                """
-                SELECT id, name_en, name_km, slug, icon_url, is_active, sort_order
-                FROM categories
-                WHERE is_active = TRUE
-                ORDER BY sort_order ASC, name_en ASC
-                """
-            )
-            rows = cur.fetchall()
-    return [{**r, "id": str(r["id"])} for r in rows]
+            return _fetch_categories(cur)
 
 
 @router.get("/bikes/featured")
 def get_featured_bikes(limit: int = Query(default=8, ge=1, le=24)):
     with get_conn() as conn:
         with conn.cursor() as cur:
-            cur.execute(
-                """
-                SELECT
-                    m.*,
-                    b.name AS brand_name,
-                    b.slug AS brand_slug,
-                    c.name_en AS category_name_en,
-                    c.name_km AS category_name_km,
-                    c.slug AS category_slug,
-                    (
-                        SELECT image_url FROM motorcycle_images mi
-                        WHERE mi.motorcycle_id = m.id
-                        ORDER BY mi.is_primary DESC, mi.sort_order ASC
-                        LIMIT 1
-                    ) AS primary_image_url
-                FROM motorcycles m
-                JOIN brands b ON b.id = m.brand_id
-                JOIN categories c ON c.id = m.category_id
-                WHERE m.is_published = TRUE
-                ORDER BY m.is_featured DESC, m.created_at DESC
-                LIMIT %s
-                """,
-                (limit,),
-            )
-            rows = cur.fetchall()
-    return [_serialize_bike(r) for r in rows]
+            return _fetch_bikes_list(cur, limit=limit, featured_first=True)
 
 
 @router.get("/bikes")
