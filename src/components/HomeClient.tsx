@@ -368,7 +368,7 @@ export function HomeClient({
             const sub = CATEGORY_SUBTITLES[cat.slug]?.[locale] || "";
             const peakHeight =
               idx === 2
-                ? "lg:h-[320px] lg:ring-1 lg:ring-[#cfa246]/45"
+                ? "lg:h-[320px] lg:ring-1 lg:ring-[#cfa246]/55"
                 : idx === 1 || idx === 3
                 ? "lg:h-[296px]"
                 : "lg:h-[276px]";
@@ -377,46 +377,38 @@ export function HomeClient({
               <Link
                 key={cat.id}
                 href={`/bikes?category=${cat.slug}`}
-                className={`glass-card group flex overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1 hover:border-[#cfa246] hover:shadow-md ${
+                className={`group relative flex items-end overflow-hidden rounded-2xl border border-[#cfa246]/35 bg-[#24180c] shadow-md shadow-[#9b6f1c]/10 transition duration-300 hover:-translate-y-1 hover:border-[#cfa246] hover:shadow-xl ${
                   isFifth
-                    ? "col-span-2 flex-row items-center text-left sm:col-span-1 sm:flex-col sm:text-center"
-                    : "flex-col text-center"
+                    ? "col-span-2 h-[130px] sm:col-span-1 sm:h-[220px]"
+                    : "h-[175px] sm:h-[220px]"
                 } ${peakHeight}`}
               >
-                <div
-                  className={`overflow-hidden bg-[#f5efe2] lg:aspect-auto lg:min-h-0 lg:flex-1 ${
-                    isFifth
-                      ? "h-24 w-32 shrink-0 sm:h-auto sm:w-full sm:aspect-[4/3]"
-                      : "aspect-[4/3] w-full"
-                  }`}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={photo}
-                    alt={cat.name_en}
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={photo}
+                  alt={cat.name_en}
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1a1108]/90 via-[#1a1108]/35 to-transparent" />
+
+                {/* Subtle top gold tag */}
+                <div className="absolute left-3 top-3 rounded-full border border-[#f5dba0]/40 bg-black/35 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-widest text-[#f5dba0]">
+                  {cat.name_en}
                 </div>
-                <div
-                  className={`flex shrink-0 bg-white/85 sm:bg-white/60 sm:backdrop-blur-sm ${
-                    isFifth
-                      ? "flex-1 items-center justify-between px-4 py-3 sm:w-full sm:flex-col sm:justify-center sm:p-3.5"
-                      : "flex-col items-center p-2.5 sm:p-3.5"
-                  }`}
-                >
-                  <div>
-                    <div className="text-xs font-extrabold uppercase tracking-wide text-[#2b2118] group-hover:text-[#9b6f1c] sm:text-sm">
+
+                {/* Bottom title + subtitle + gold action circle */}
+                <div className="relative z-10 flex w-full items-end justify-between gap-2 p-3 sm:p-4">
+                  <div className="min-w-0">
+                    <div className="truncate text-sm font-extrabold tracking-wide text-white sm:text-base">
                       {locale === "km" ? cat.name_km : cat.name_en}
                     </div>
                     {sub && (
-                      <div className="mt-0.5 text-[10px] text-[#7a6855] sm:text-[11px]">{sub}</div>
+                      <div className="mt-0.5 truncate text-[10px] font-medium text-[#f5dba0] sm:text-[11px]">
+                        {sub}
+                      </div>
                     )}
                   </div>
-                  <div
-                    className={`btn-gold flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
-                      isFifth ? "sm:mt-3" : "mt-2 sm:mt-3"
-                    }`}
-                  >
+                  <div className="btn-gold flex h-7 w-7 shrink-0 items-center justify-center rounded-full shadow-md transition group-hover:scale-110">
                     <ChevronRight className="h-3.5 w-3.5" />
                   </div>
                 </div>
