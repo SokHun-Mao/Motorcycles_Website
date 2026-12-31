@@ -7,7 +7,6 @@ import { useState } from "react";
 import { useLocale } from "./LocaleProvider";
 import { getContactTelegramUrl } from "@/lib/i18n";
 import { useSavedBikes } from "./SavedBikesProvider";
-import { formatBikePrice } from "@/lib/i18n";
 import type { ShopSettings } from "@/lib/types";
 
 export function Navbar({ settings }: { settings: ShopSettings }) {
@@ -401,7 +400,7 @@ export function Navbar({ settings }: { settings: ShopSettings }) {
                         {b.title} ({b.model_year})
                       </Link>
                       <div className="mt-0.5 text-xs font-extrabold text-[#9b6f1c]">
-                        {formatBikePrice(b.price_usd, b.show_price, b.price_label, locale)}
+                        {t.contactForPrice}
                       </div>
                     </div>
                     <button

@@ -6,7 +6,6 @@ import { useLocale } from "./LocaleProvider";
 import { useSavedBikes } from "./SavedBikesProvider";
 import {
   buildTelegramUrl,
-  formatBikePrice,
   getConditionLabel,
   getPaperworkLabel,
 } from "@/lib/i18n";
@@ -38,13 +37,6 @@ export function BikeCard({
   const { locale, t } = useLocale();
   const { isSaved, toggleSaved } = useSavedBikes();
   const saved = isSaved(bike.id);
-
-  const priceDisplay = formatBikePrice(
-    bike.price_usd,
-    bike.show_price,
-    bike.price_label,
-    locale
-  );
 
   const siteBase =
     typeof window !== "undefined"
@@ -119,8 +111,8 @@ export function BikeCard({
           {bike.specs?.displacement_cc ? ` • ${bike.specs.displacement_cc}cc` : ""}
         </p>
 
-        <div className="mt-1 text-sm font-extrabold text-[#9b6f1c] sm:mt-2 sm:text-base">
-          {priceDisplay}
+        <div className="mt-1 text-xs font-extrabold text-[#9b6f1c] sm:mt-2 sm:text-sm">
+          {t.contactForPrice}
         </div>
 
         <div className="mt-auto grid w-full grid-cols-2 gap-1 pt-2 sm:gap-2 sm:pt-3">

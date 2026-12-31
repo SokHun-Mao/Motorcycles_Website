@@ -183,10 +183,7 @@ export function HomeClient({
       image: b.primary_image_url || "/images/hero-showroom.jpg",
       eyebrow: `${b.brand_name || ""} • ${b.model_year}`,
       titleTop: b.title,
-      titleBottom:
-        b.show_price && b.price_usd
-          ? `$${b.price_usd.toLocaleString()}`
-          : t.contactForPrice,
+      titleBottom: t.contactForPrice,
       sub:
         (locale === "km" ? b.notes_km || b.notes_en : b.notes_en || b.notes_km) ||
         t.heroSubtitle,

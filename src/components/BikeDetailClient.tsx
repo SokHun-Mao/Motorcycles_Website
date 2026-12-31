@@ -288,8 +288,8 @@ export function BikeDetailClient({
               {bike.title} ({bike.model_year})
             </h1>
 
-            <div className="mt-3 text-3xl font-black text-[#9b6f1c]">
-              {priceDisplay}
+            <div className="mt-3 text-xl font-black text-[#9b6f1c] sm:text-2xl">
+              {t.contactForPrice}
             </div>
 
             {/* Color Variants */}
@@ -514,7 +514,7 @@ export function BikeDetailClient({
             <div className="truncate text-xs font-semibold text-[#5c4a38]">
               {bike.title}
             </div>
-            <div className="text-base font-black text-[#9b6f1c]">{priceDisplay}</div>
+            <div className="text-xs font-black text-[#9b6f1c] sm:text-sm">{t.contactForPrice}</div>
           </div>
           <button
             type="button"
