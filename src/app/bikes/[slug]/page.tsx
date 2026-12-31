@@ -30,6 +30,8 @@ export async function generateMetadata({
     bike.notes_km ||
     `${bike.brand_name} ${bike.title} (${bike.model_year}) available at ${settings.shop_name}.`;
 
+  const ogImages = bike.primary_image_url ? [{ url: bike.primary_image_url }] : [];
+
   return {
     title,
     description,
@@ -37,7 +39,13 @@ export async function generateMetadata({
       title,
       description,
       type: "website",
-      images: bike.primary_image_url ? [{ url: bike.primary_image_url }] : [],
+      images: ogImages,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: bike.primary_image_url ? [bike.primary_image_url] : [],
     },
   };
 }
