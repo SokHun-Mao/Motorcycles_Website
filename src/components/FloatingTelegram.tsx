@@ -23,7 +23,7 @@ export function FloatingTelegram({ settings }: { settings: ShopSettings }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on Telegram"
-      title={locale === "km" ? "សួរតាម Telegram" : "Chat on Telegram"}
+      title={locale === "km" ? "សាកសួរព័ត៌មានតាម Telegram" : "Chat on Telegram"}
       className={`btn-gold fixed right-3.5 z-30 hidden h-12 w-12 items-center justify-center rounded-full border border-[#f5dba0]/70 shadow-xl shadow-[#9b6f1c]/30 transition hover:scale-105 lg:flex ${
         isDetailPage ? "bottom-20 lg:bottom-6" : "bottom-6"
       }`}
