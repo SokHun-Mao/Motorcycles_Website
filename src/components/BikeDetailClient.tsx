@@ -392,7 +392,7 @@ export function BikeDetailClient({
             <Heart className="h-4 w-4" fill={saved ? "currentColor" : "none"} />
           </button>
           <a
-            href={telegramHref}
+            href={directTelegramHref}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackInquiry("telegram", "sticky_bar")}
