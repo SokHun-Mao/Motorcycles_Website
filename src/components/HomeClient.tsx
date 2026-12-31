@@ -349,7 +349,7 @@ export function HomeClient({
       </section>
 
       {/* 3. Browse by Category — Centered Gold Divider + 5 Portrait Cards */}
-      <section className="mx-auto max-w-[1560px] px-4 pt-14 sm:px-6 lg:px-10">
+      <section className="mx-auto max-w-[1560px] px-4 pt-20 sm:px-6 sm:pt-24 lg:px-10">
         <div className="flex items-center justify-center gap-4">
           <span className="h-px flex-1 max-w-[120px] bg-gradient-to-r from-transparent to-[#cfa246]" />
           <h2 className="text-center text-xl font-black uppercase tracking-wide text-[#2b2118] sm:text-2xl">
