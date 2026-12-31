@@ -6,8 +6,12 @@ import type {
 } from "./types";
 
 export function getBackendUrl(): string {
-  if (process.env.BACKEND_URL) {
-    return process.env.BACKEND_URL.replace(/\/$/, "");
+  const envBackend = process.env.BACKEND_URL?.trim();
+  const isLocalBackend =
+    envBackend?.includes("127.0.0.1") || envBackend?.includes("localhost");
+
+  if (envBackend && !(process.env.VERCEL && isLocalBackend)) {
+    return envBackend.replace(/\/$/, "");
   }
   if (process.env.VERCEL_URL) {
     return `https://${process.env.VERCEL_URL}`;
