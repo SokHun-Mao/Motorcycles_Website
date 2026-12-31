@@ -135,6 +135,8 @@ def get_storefront_bootstrap():
             brands = _fetch_brands(cur)
             categories = _fetch_categories(cur)
             catalog = _fetch_bikes_list(cur, limit=48, featured_first=False)
+            cur.execute("SELECT COUNT(*)::int AS total FROM motorcycles WHERE is_published = TRUE")
+            total_count = int((cur.fetchone() or {}).get("total") or len(catalog))
             featured = sorted(
                 catalog,
                 key=lambda b: (b.get("is_featured", False), b.get("created_at") or ""),
@@ -146,7 +148,7 @@ def get_storefront_bootstrap():
         "brands": brands,
         "categories": categories,
         "featured": featured,
-        "catalog": {"items": catalog, "total": len(catalog)},
+        "catalog": {"items": catalog, "total": total_count},
     }
 
 
