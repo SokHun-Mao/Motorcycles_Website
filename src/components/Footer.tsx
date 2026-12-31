@@ -29,12 +29,12 @@ export function Footer({ settings }: { settings: ShopSettings }) {
           {/* Row 1 on mobile: Brand & Icon-Only Social Links */}
           <div className="col-span-2 space-y-3 md:col-span-1">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#cfa246]/45 bg-white p-0.5 shadow-sm">
+              <div className="flex h-10 w-16 shrink-0 items-center justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/images/logo-motoshop.png"
                   alt={settings.shop_name}
-                  className="h-full w-full object-contain"
+                  className="h-full w-full object-contain drop-shadow-xs"
                 />
               </div>
               <div>

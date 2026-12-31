@@ -47,12 +47,12 @@ export function Navbar({ settings }: { settings: ShopSettings }) {
       <div className="mx-auto flex max-w-[1560px] items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3 lg:px-10">
         {/* Left MotoShop Brand Logo */}
         <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-2.5">
-          <div className="flex h-8 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#cfa246]/45 bg-white p-0.5 shadow-sm sm:h-10 sm:w-16">
+          <div className="flex h-9 w-14 shrink-0 items-center justify-center sm:h-11 sm:w-18">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/logo-motoshop.png"
               alt={settings.shop_name}
-              className="h-full w-full object-contain"
+              className="h-full w-full object-contain drop-shadow-xs"
             />
           </div>
           <div className="min-w-0 leading-tight">
