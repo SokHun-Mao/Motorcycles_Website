@@ -3,7 +3,6 @@
 import { usePathname } from "next/navigation";
 import { Send } from "lucide-react";
 import { useLocale } from "./LocaleProvider";
-import { getContactTelegramUrl } from "@/lib/i18n";
 import type { ShopSettings } from "@/lib/types";
 
 export function FloatingTelegram({ settings }: { settings: ShopSettings }) {
@@ -14,12 +13,16 @@ export function FloatingTelegram({ settings }: { settings: ShopSettings }) {
     return null;
   }
 
-  const contactTgUrl = getContactTelegramUrl(settings);
+  const botUsername = (settings.telegram_username || "MotoCambodia_bot")
+    .replace(/^https?:\/\/t\.me\//i, "")
+    .replace(/^@/, "")
+    .split(/[/?#]/)[0];
+  const botUrl = `https://t.me/${botUsername || "MotoCambodia_bot"}`;
   const isDetailPage = pathname?.startsWith("/bikes/") && pathname !== "/bikes";
 
   return (
     <a
-      href={contactTgUrl}
+      href={botUrl}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on Telegram"
