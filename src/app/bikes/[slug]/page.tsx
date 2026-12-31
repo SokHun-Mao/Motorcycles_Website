@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BikeDetailClient } from "@/components/BikeDetailClient";
-import { formatBikePrice } from "@/lib/i18n";
 import {
   getMotorcycleDetailBySlug,
   getShopSettings,
@@ -25,13 +24,7 @@ export async function generateMetadata({
   }
 
   const { bike } = detail;
-  const price = formatBikePrice(
-    bike.price_usd,
-    bike.show_price,
-    bike.price_label,
-    "en"
-  );
-  const title = `${bike.title} (${bike.model_year}) — ${price}`;
+  const title = `${bike.title} (${bike.model_year})`;
   const description =
     bike.notes_en ||
     bike.notes_km ||
