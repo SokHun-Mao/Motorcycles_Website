@@ -302,6 +302,7 @@ def _format_bike_caption(shop: dict[str, Any], bike: dict[str, Any], variants: l
     if shop.get("address_km"):
         lines.append(f"📍 {shop['address_km']}")
     lines.append(f"🔗 {bike_url}")
+    lines.append("\n💬 <i>ចង់សាកសួរ ឬតថ្លៃ? លោកអ្នកអាចសរសេរសារក្នុងឆាតនេះផ្ទាល់ ដើម្បីនិយាយជាមួយម្ចាស់ហាងភ្លាមៗ!</i>")
     return "\n".join(lines)
 
 
@@ -382,6 +383,21 @@ def _handle_update(update: dict[str, Any]):
                 pass
         if cb_chat_id and data.startswith("inst:"):
             _send_installment_plan(cb_chat_id, data.split(":", 1)[1])
+        elif cb_chat_id and data.startswith("chat:"):
+            _, bike = _fetch_bike_by_id(data.split(":", 1)[1])
+            bike_label = f"{bike['title']} ({bike['model_year']})" if bike else "ម៉ូតូនេះ"
+            _tg_api_call(
+                "sendMessage",
+                {
+                    "chat_id": cb_chat_id,
+                    "text": (
+                        f"✍️ សូមសរសេរសំណួរ ឬតម្លៃដែលលោកអ្នកចង់ស្នើសុំនៅខាងក្រោមនេះសម្រាប់ <b>{html.escape(bike_label)}</b>៖\n"
+                        "<i>(ម្ចាស់ហាងនឹងទទួលបានសារ និងឆ្លើយតបជូនលោកអ្នកតាមឆាតនេះផ្ទាល់!)</i>"
+                    ),
+                    "parse_mode": "HTML",
+                    "reply_markup": {"force_reply": True, "selective": True},
+                },
+            )
         return
 
     message = update.get("message") or {}
@@ -429,7 +445,8 @@ def _handle_update(update: dict[str, Any]):
                 reply_markup = {
                     "inline_keyboard": [
                         [{"text": "💳 មើលគម្រោងបង់រំលស់ / Installment Plan", "callback_data": f"inst:{bike['id']}"}],
-                        [{"text": "💬 ទំនាក់ទំនងអ្នកលក់ផ្ទាល់ / Contact Seller", "url": contact_url}],
+                        [{"text": "💬 តថ្លៃ / ឆាតជាមួយម្ចាស់ហាងនៅទីនេះ", "callback_data": f"chat:{bike['id']}"}],
+                        [{"text": "📲 ឆាតផ្ទាល់ទៅ Telegram អ្នកលក់ / Direct Chat", "url": contact_url}],
                         [{"text": "🌐 មើលលើវេបសៃត៍ / View Details", "url": bike_url}],
                     ]
                 }
