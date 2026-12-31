@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, Plus, Save, Trash2, Upload } from "lucide-react";
+import { ArrowLeft, ChevronDown, Plus, Save, Trash2, Upload } from "lucide-react";
 import type { Brand, Category, Motorcycle } from "@/lib/types";
 
 interface VariantDraft {
@@ -277,34 +277,40 @@ export function BikeFormClient({
               <label className="block text-xs font-semibold text-slate-600">
                 Brand *
               </label>
-              <select
-                value={brandId}
-                onChange={(e) => setBrandId(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-red-500 focus:outline-none"
-              >
-                {brands.map((b) => (
-                  <option key={b.id} value={b.id}>
-                    {b.name}
-                  </option>
-                ))}
-              </select>
+              <div className="relative mt-1">
+                <select
+                  value={brandId}
+                  onChange={(e) => setBrandId(e.target.value)}
+                  className="w-full cursor-pointer appearance-none rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-3.5 pr-10 text-sm font-medium text-slate-800 shadow-xs transition hover:border-[#cfa246]/70 hover:bg-white focus:border-[#9b6f1c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#cfa246]/20"
+                >
+                  {brands.map((b) => (
+                    <option key={b.id} value={b.id}>
+                      {b.name}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9b6f1c]" />
+              </div>
             </div>
 
             <div>
               <label className="block text-xs font-semibold text-slate-600">
                 Category *
               </label>
-              <select
-                value={categoryId}
-                onChange={(e) => setCategoryId(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-red-500 focus:outline-none"
-              >
-                {categories.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name_en} ({c.name_km})
-                  </option>
-                ))}
-              </select>
+              <div className="relative mt-1">
+                <select
+                  value={categoryId}
+                  onChange={(e) => setCategoryId(e.target.value)}
+                  className="w-full cursor-pointer appearance-none rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-3.5 pr-10 text-sm font-medium text-slate-800 shadow-xs transition hover:border-[#cfa246]/70 hover:bg-white focus:border-[#9b6f1c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#cfa246]/20"
+                >
+                  {categories.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name_en} ({c.name_km})
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9b6f1c]" />
+              </div>
             </div>
 
             <div>
@@ -318,7 +324,7 @@ export function BikeFormClient({
                 max={2035}
                 value={modelYear}
                 onChange={(e) => setModelYear(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-red-500 focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#9b6f1c] focus:outline-none focus:ring-2 focus:ring-[#cfa246]/20"
               />
             </div>
 
@@ -326,51 +332,60 @@ export function BikeFormClient({
               <label className="block text-xs font-semibold text-slate-600">
                 Condition
               </label>
-              <select
-                value={condition}
-                onChange={(e) =>
-                  setCondition(e.target.value as Motorcycle["condition"])
-                }
-                className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-red-500 focus:outline-none"
-              >
-                <option value="brand_new">Brand New (ថ្មីកេស)</option>
-                <option value="used">Used (មួយទឹក)</option>
-                <option value="pre_order">Pre-Order (កក់ទុក)</option>
-              </select>
+              <div className="relative mt-1">
+                <select
+                  value={condition}
+                  onChange={(e) =>
+                    setCondition(e.target.value as Motorcycle["condition"])
+                  }
+                  className="w-full cursor-pointer appearance-none rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-3.5 pr-10 text-sm font-medium text-slate-800 shadow-xs transition hover:border-[#cfa246]/70 hover:bg-white focus:border-[#9b6f1c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#cfa246]/20"
+                >
+                  <option value="brand_new">Brand New (ថ្មីកេស)</option>
+                  <option value="used">Used (មួយទឹក)</option>
+                  <option value="pre_order">Pre-Order (កក់ទុក)</option>
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9b6f1c]" />
+              </div>
             </div>
 
             <div>
               <label className="block text-xs font-semibold text-slate-600">
                 Paperwork
               </label>
-              <select
-                value={paperwork}
-                onChange={(e) =>
-                  setPaperwork(e.target.value as Motorcycle["paperwork"])
-                }
-                className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-red-500 focus:outline-none"
-              >
-                <option value="tax_paper">Tax Paper (ក្រដាសពន្ធ)</option>
-                <option value="plate_number">Plate Number (ផ្លាកលេខ)</option>
-                <option value="pending">Pending (រង់ចាំ)</option>
-              </select>
+              <div className="relative mt-1">
+                <select
+                  value={paperwork}
+                  onChange={(e) =>
+                    setPaperwork(e.target.value as Motorcycle["paperwork"])
+                  }
+                  className="w-full cursor-pointer appearance-none rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-3.5 pr-10 text-sm font-medium text-slate-800 shadow-xs transition hover:border-[#cfa246]/70 hover:bg-white focus:border-[#9b6f1c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#cfa246]/20"
+                >
+                  <option value="tax_paper">Tax Paper (ក្រដាសពន្ធ)</option>
+                  <option value="plate_number">Plate Number (ផ្លាកលេខ)</option>
+                  <option value="pending">Pending (រង់ចាំ)</option>
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9b6f1c]" />
+              </div>
             </div>
 
             <div>
               <label className="block text-xs font-semibold text-slate-600">
                 Stock Status
               </label>
-              <select
-                value={stockStatus}
-                onChange={(e) =>
-                  setStockStatus(e.target.value as Motorcycle["stock_status"])
-                }
-                className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:border-red-500 focus:outline-none"
-              >
-                <option value="in_stock">In Stock</option>
-                <option value="coming_soon">Coming Soon</option>
-                <option value="sold_out">Sold Out</option>
-              </select>
+              <div className="relative mt-1">
+                <select
+                  value={stockStatus}
+                  onChange={(e) =>
+                    setStockStatus(e.target.value as Motorcycle["stock_status"])
+                  }
+                  className="w-full cursor-pointer appearance-none rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-3.5 pr-10 text-sm font-medium text-slate-800 shadow-xs transition hover:border-[#cfa246]/70 hover:bg-white focus:border-[#9b6f1c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#cfa246]/20"
+                >
+                  <option value="in_stock">In Stock</option>
+                  <option value="coming_soon">Coming Soon</option>
+                  <option value="sold_out">Sold Out</option>
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9b6f1c]" />
+              </div>
             </div>
           </div>
 
