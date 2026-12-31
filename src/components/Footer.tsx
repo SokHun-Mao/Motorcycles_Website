@@ -112,42 +112,37 @@ export function Footer({ settings }: { settings: ShopSettings }) {
                   {locale === "km" ? "ម៉ូតូអគ្គិសនី (Electric)" : "Electric"}
                 </Link>
               </li>
+              <li>
+                <Link href="/bikes?condition=used" className="hover:text-[#9b6f1c]">
+                  {locale === "km" ? "ម៉ូតូមួយទឹក (Used)" : "Second-Hand"}
+                </Link>
+              </li>
             </ul>
           </div>
 
-          {/* Catalog Links */}
+          {/* Popular Brands */}
           <div className="space-y-2.5 text-xs">
             <h4 className="font-extrabold uppercase tracking-wider text-[#2b2118]">
-              {t.navCatalog}
+              {t.browseByBrand}
             </h4>
-            <ul className="space-y-2 text-[#6b5844]">
-              <li>
-                <Link href="/bikes" className="hover:text-[#9b6f1c]">
-                  {t.exploreCatalog}
-                </Link>
-              </li>
-              <li>
-                <Link href="/bikes?condition=brand_new" className="hover:text-[#9b6f1c]">
-                  {locale === "km" ? "ម៉ូតូថ្មីកេស" : "Brand New Motorcycles"}
-                </Link>
-              </li>
-              <li>
-                <Link href="/bikes?condition=used" className="hover:text-[#9b6f1c]">
-                  {locale === "km" ? "ម៉ូតូមួយទឹក" : "Second-Hand Motorcycles"}
-                </Link>
-              </li>
-              {settings.google_maps_url && (
-                <li>
-                  <a
-                    href={settings.google_maps_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-bold text-[#9b6f1c] hover:underline"
+            <ul className="grid grid-cols-2 gap-x-2 gap-y-2 text-[#6b5844] md:grid-cols-1">
+              {[
+                { name: "Honda", slug: "honda" },
+                { name: "Yamaha", slug: "yamaha" },
+                { name: "Suzuki", slug: "suzuki" },
+                { name: "Vespa", slug: "vespa" },
+                { name: "GPX", slug: "gpx" },
+                { name: "KTM", slug: "ktm" },
+              ].map((b) => (
+                <li key={b.slug}>
+                  <Link
+                    href={`/bikes?brand=${b.slug}`}
+                    className="font-semibold hover:text-[#9b6f1c]"
                   >
-                    {t.openMaps} &rarr;
-                  </a>
+                    {b.name}
+                  </Link>
                 </li>
-              )}
+              ))}
             </ul>
           </div>
 
@@ -171,6 +166,19 @@ export function Footer({ settings }: { settings: ShopSettings }) {
                 <Phone className="h-3.5 w-3.5 shrink-0 text-[#9b6f1c]" />
                 <a href={`tel:${settings.phone_primary}`} className="font-bold hover:text-[#9b6f1c]">
                   {settings.phone_primary}
+                </a>
+              </div>
+            )}
+            {settings.google_maps_url && (
+              <div className="pt-0.5">
+                <a
+                  href={settings.google_maps_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 whitespace-nowrap font-bold text-[#9b6f1c] hover:underline"
+                >
+                  <span>{t.openMaps}</span>
+                  <span>&rarr;</span>
                 </a>
               </div>
             )}
