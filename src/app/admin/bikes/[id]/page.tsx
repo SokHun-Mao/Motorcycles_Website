@@ -1,14 +1,12 @@
 import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/auth";
-import { getActiveBrands, getActiveCategories } from "@/lib/queries";
+import { getActiveBrands, getActiveCategories, getBackendUrl } from "@/lib/queries";
 import { AdminNav } from "@/components/AdminNav";
 import { BikeFormClient } from "@/components/BikeFormClient";
 import type { Motorcycle } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
-
-const BACKEND_URL = process.env.BACKEND_URL || "http://127.0.0.1:8000";
 
 export default async function EditBikePage({
   params,
@@ -23,7 +21,7 @@ export default async function EditBikePage({
   const token = cookieStore.get("moto_admin_session")?.value || "";
 
   const [bikeRes, brands, categories] = await Promise.all([
-    fetch(`${BACKEND_URL}/api/admin/bikes/${id}`, {
+    fetch(`${getBackendUrl()}/api/admin/bikes/${id}`, {
       headers: { Authorization: `Bearer ${token}` },
       cache: "no-store",
     }),

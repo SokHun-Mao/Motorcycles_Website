@@ -1,13 +1,12 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/auth";
+import { getBackendUrl } from "@/lib/queries";
 import { AdminNav } from "@/components/AdminNav";
 import { AdminDashboardClient } from "@/components/AdminDashboardClient";
 import type { Motorcycle } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
-
-const BACKEND_URL = process.env.BACKEND_URL || "http://127.0.0.1:8000";
 
 export default async function AdminPage() {
   const session = await getAdminSession();
@@ -18,7 +17,7 @@ export default async function AdminPage() {
   const cookieStore = await cookies();
   const token = cookieStore.get("moto_admin_session")?.value || "";
 
-  const res = await fetch(`${BACKEND_URL}/api/admin/bikes`, {
+  const res = await fetch(`${getBackendUrl()}/api/admin/bikes`, {
     headers: { Authorization: `Bearer ${token}` },
     cache: "no-store",
   });

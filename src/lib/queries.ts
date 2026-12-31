@@ -5,10 +5,22 @@ import type {
   ShopSettings,
 } from "./types";
 
-const BACKEND_URL = process.env.BACKEND_URL || "http://127.0.0.1:8000";
+export function getBackendUrl(): string {
+  if (process.env.BACKEND_URL) {
+    return process.env.BACKEND_URL.replace(/\/$/, "");
+  }
+  if (process.env.VERCEL_URL) {
+    return `https://${process.env.VERCEL_URL}`;
+  }
+  if (process.env.NEXT_PUBLIC_SITE_URL) {
+    return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
+  }
+  return "http://127.0.0.1:8000";
+}
 
 async function fetchBackend<T>(path: string, revalidateSeconds = 60): Promise<T> {
-  const res = await fetch(`${BACKEND_URL}${path}`, {
+  const baseUrl = getBackendUrl();
+  const res = await fetch(`${baseUrl}${path}`, {
     next: revalidateSeconds > 0 ? { revalidate: revalidateSeconds } : undefined,
     cache: revalidateSeconds === 0 ? "no-store" : undefined,
   });
@@ -28,6 +40,7 @@ export async function getShopSettings(): Promise<ShopSettings> {
       telegram_username: "MotoCambodia_bot",
       phone_primary: "+855 12 345 678",
       facebook_url: null,
+      tiktok_url: null,
       google_maps_url: null,
       address_km: "ភ្នំពេញ",
       address_en: "Phnom Penh, Cambodia",
@@ -91,7 +104,8 @@ export async function queryCatalogMotorcycles(
 export async function getMotorcycleDetailBySlug(
   slug: string
 ): Promise<{ bike: Motorcycle; related: Motorcycle[] } | null> {
-  const res = await fetch(`${BACKEND_URL}/api/bikes/${encodeURIComponent(slug)}`, {
+  const baseUrl = getBackendUrl();
+  const res = await fetch(`${baseUrl}/api/bikes/${encodeURIComponent(slug)}`, {
     next: { revalidate: 60 },
   });
   if (res.status === 404) return null;

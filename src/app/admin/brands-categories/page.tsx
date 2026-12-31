@@ -1,13 +1,12 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/auth";
+import { getBackendUrl } from "@/lib/queries";
 import { AdminNav } from "@/components/AdminNav";
 import { BrandsCategoriesClient } from "@/components/BrandsCategoriesClient";
 import type { Brand, Category } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
-
-const BACKEND_URL = process.env.BACKEND_URL || "http://127.0.0.1:8000";
 
 export default async function AdminBrandsCategoriesPage() {
   const session = await getAdminSession();
@@ -17,11 +16,11 @@ export default async function AdminBrandsCategoriesPage() {
   const token = cookieStore.get("moto_admin_session")?.value || "";
 
   const [brandsRes, catsRes] = await Promise.all([
-    fetch(`${BACKEND_URL}/api/admin/brands`, {
+    fetch(`${getBackendUrl()}/api/admin/brands`, {
       headers: { Authorization: `Bearer ${token}` },
       cache: "no-store",
     }),
-    fetch(`${BACKEND_URL}/api/admin/categories`, {
+    fetch(`${getBackendUrl()}/api/admin/categories`, {
       headers: { Authorization: `Bearer ${token}` },
       cache: "no-store",
     }),
