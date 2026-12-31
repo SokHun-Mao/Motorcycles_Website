@@ -52,7 +52,7 @@ export function Navbar({ settings }: { settings: ShopSettings }) {
             <Crown className="h-4 w-4 sm:h-5 sm:w-5" />
           </div>
           <div className="min-w-0 leading-tight">
-            <div className="truncate text-[11px] font-black uppercase tracking-wide text-[#9b6f1c] sm:text-base">
+            <div className="truncate text-[11px] font-black uppercase tracking-normal text-[#9b6f1c] sm:text-base sm:tracking-wide">
               {settings.shop_name}
             </div>
             <div className="hidden text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7a6855] sm:block">
@@ -83,8 +83,36 @@ export function Navbar({ settings }: { settings: ShopSettings }) {
 
         {/* Right Actions */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
-          {/* Flag Language Selector */}
-          <div className="flex items-center gap-1.5 pr-1">
+          {/* Mobile: single compact language toggle button */}
+          <button
+            type="button"
+            onClick={() => setLocale(locale === "km" ? "en" : "km")}
+            title={locale === "km" ? "Switch to English" : "ប្តូរទៅភាសាខ្មែរ"}
+            aria-label="Toggle language"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/80 bg-white/75 shadow-sm backdrop-blur-md transition hover:border-[#cfa246] sm:hidden"
+          >
+            {locale === "km" ? (
+              <svg viewBox="0 0 36 24" className="block h-3 w-4.5 rounded-[2px]">
+                <rect width="36" height="24" fill="#032EA1" />
+                <rect y="6" width="36" height="12" fill="#E00025" />
+                <path
+                  d="M12 16.5h12v-1.2h-1.2v-2.6h-1.2V10.5l-1.2 1.2v1h-1.1V8.8L18 7.3l-1.3 1.5v3.9h-1.1v-1l-1.2-1.2v2.2h-1.2v2.6H12v1.2z"
+                  fill="#FFFFFF"
+                />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 36 24" className="block h-3 w-4.5 rounded-[2px]">
+                <rect width="36" height="24" fill="#012169" />
+                <path d="M0 0L36 24M36 0L0 24" stroke="#FFFFFF" strokeWidth="4.5" />
+                <path d="M0 0L36 24M36 0L0 24" stroke="#C8102E" strokeWidth="2.2" />
+                <path d="M18 0V24M0 12H36" stroke="#FFFFFF" strokeWidth="7" />
+                <path d="M18 0V24M0 12H36" stroke="#C8102E" strokeWidth="4" />
+              </svg>
+            )}
+          </button>
+
+          {/* Desktop: both flags */}
+          <div className="hidden items-center gap-1.5 pr-1 sm:flex">
             <button
               type="button"
               onClick={() => setLocale("km")}
