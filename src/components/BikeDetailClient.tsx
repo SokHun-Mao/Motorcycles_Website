@@ -276,26 +276,12 @@ export function BikeDetailClient({
                 </span>
               </div>
 
-              <span
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 text-[11px] font-bold backdrop-blur-md ${
-                  bike.stock_status === "in_stock"
-                    ? "border-emerald-200/80 bg-emerald-50/80 text-emerald-700"
-                    : bike.stock_status === "coming_soon"
-                    ? "border-[#e5c98b] bg-[#fdf6e4]/90 text-[#9b6f1c]"
-                    : "border-[#dfd4be] bg-[#f5efe2]/90 text-[#6b5844]"
-                }`}
-              >
-                <span
-                  className={`h-1.5 w-1.5 rounded-full ${
-                    bike.stock_status === "in_stock"
-                      ? "bg-emerald-500"
-                      : bike.stock_status === "coming_soon"
-                      ? "bg-[#cfa246]"
-                      : "bg-slate-400"
-                  }`}
-                />
-                {getStockLabel(bike.stock_status, locale)}
-              </span>
+              {bike.stock_status === "coming_soon" && (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e5c98b] bg-[#fdf6e4]/90 px-3 py-0.5 text-[11px] font-bold text-[#9b6f1c]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#cfa246]" />
+                  {getStockLabel(bike.stock_status, locale)}
+                </span>
+              )}
             </div>
 
             <h1 className="mt-3 text-2xl font-extrabold text-slate-900 sm:text-3xl">
