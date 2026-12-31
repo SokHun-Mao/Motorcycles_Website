@@ -24,10 +24,10 @@ export function Footer({ settings }: { settings: ShopSettings }) {
 
   return (
     <footer className="relative border-t border-white/70 bg-white/55 text-[#4a3b2c] backdrop-blur-xl">
-      <div className="mx-auto max-w-[1560px] px-4 py-12 sm:px-6 lg:px-10">
-        <div className="grid gap-8 md:grid-cols-4">
-          {/* Brand & Icon-Only Social Links */}
-          <div className="space-y-3.5">
+      <div className="mx-auto max-w-[1560px] px-4 py-8 sm:px-6 sm:py-12 lg:px-10">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-4 md:gap-8">
+          {/* Row 1 on mobile: Brand & Icon-Only Social Links */}
+          <div className="col-span-2 space-y-3 md:col-span-1">
             <div className="flex items-center gap-2.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#cfa246]/50 bg-gradient-to-br from-[#f7ecd2] to-[#e5c98b] text-[#8c6214] shadow-sm">
                 <Crown className="h-4 w-4" />
@@ -151,8 +151,8 @@ export function Footer({ settings }: { settings: ShopSettings }) {
             </ul>
           </div>
 
-          {/* Location & Contact */}
-          <div className="space-y-2.5 text-xs">
+          {/* Row 3 on mobile: Location & Contact */}
+          <div className="col-span-2 space-y-2.5 text-xs md:col-span-1">
             <h4 className="font-extrabold uppercase tracking-wider text-[#2b2118]">
               {t.shopLocation}
             </h4>
@@ -177,7 +177,7 @@ export function Footer({ settings }: { settings: ShopSettings }) {
           </div>
         </div>
 
-        <div className="mt-10 flex items-center justify-between border-t border-[#e3d6be]/80 pt-5 text-xs text-[#7a6855]">
+        <div className="mt-7 flex items-center justify-between border-t border-[#e3d6be]/80 pt-5 text-xs text-[#7a6855] sm:mt-10">
           <span>
             &copy; {new Date().getFullYear()} {settings.shop_name}. All rights reserved.
           </span>
