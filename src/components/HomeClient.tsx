@@ -247,7 +247,7 @@ export function HomeClient({
       <section
         onMouseEnter={() => setHeroPaused(true)}
         onMouseLeave={() => setHeroPaused(false)}
-        className="font-hero relative min-h-[430px] overflow-hidden bg-[#f6efe2] pb-16 pt-6 sm:min-h-[580px] sm:pb-24 sm:pt-14"
+        className="font-hero relative min-h-[400px] overflow-hidden bg-[#f6efe2] pb-12 pt-6 sm:min-h-[500px] sm:pb-16 sm:pt-12"
       >
         {/* Crossfading background slides */}
         {heroSlides.map((slide, idx) => (
@@ -264,7 +264,7 @@ export function HomeClient({
         <div className="pointer-events-none absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#fdfbf7]/95 via-[#fdfbf7]/85 to-[#fdfbf7]/30 sm:w-[58%] sm:via-[#fdfbf7]/75 sm:to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#f6efe2] to-transparent sm:h-24" />
 
-        <div className="relative mx-auto flex min-h-[360px] max-w-[1560px] flex-col justify-between px-4 sm:min-h-[460px] sm:px-6 lg:px-10">
+        <div className="relative mx-auto flex min-h-[340px] max-w-[1560px] flex-col justify-between px-4 sm:min-h-[410px] sm:px-6 lg:px-10">
           <div className="my-auto max-w-lg py-4 sm:py-6">
             <div className="space-y-2.5 sm:space-y-3">
               <div className="text-xs font-light uppercase italic tracking-[0.18em] text-[#9b6f1c] sm:text-xl">
@@ -300,7 +300,7 @@ export function HomeClient({
 
           {/* Centered Pagination Dots inside Frosted Glass Pill */}
           {heroSlides.length > 1 && (
-            <div className="flex translate-y-6 justify-center pt-4">
+            <div className="flex justify-center pt-3">
               <div className="inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/55 px-3.5 py-2 shadow-sm backdrop-blur-md">
                 {heroSlides.map((slide, idx) => (
                   <button
@@ -322,7 +322,7 @@ export function HomeClient({
       </section>
 
       {/* 2. Floating 5-Item Frosted Glass Trust Bar */}
-      <section className="relative z-10 mx-auto -mt-8 max-w-[1440px] px-4 sm:-mt-10 sm:px-6 lg:px-10">
+      <section className="relative z-10 mx-auto -mt-6 max-w-[1440px] px-4 sm:-mt-8 sm:px-6 lg:px-10">
         <div className="glass-panel grid grid-cols-2 gap-3.5 rounded-2xl px-4 py-4 sm:grid-cols-3 sm:gap-4 sm:px-5 sm:py-5 lg:grid-cols-5">
           {trustItems.map((item, idx) => {
             const Icon = item.icon;
