@@ -2,9 +2,11 @@ import asyncio
 import html
 import json
 import logging
+import time
 import urllib.parse
-import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from typing import Any
+import urllib3
 from fastapi import APIRouter, Request
 from ..config import settings
 from ..db import get_conn
@@ -31,28 +33,49 @@ STOCK_KM = {
 }
 
 
+_http_pool = urllib3.PoolManager(maxsize=8)
+_shop_cache: tuple[float, dict[str, Any]] | None = None
+
+
 def _tg_api_call(method: str, payload: dict[str, Any]) -> dict[str, Any]:
     token = settings.telegram_bot_token.strip()
     if not token:
         return {}
     url = f"https://api.telegram.org/bot{token}/{method}"
-    data = json.dumps(payload).encode("utf-8")
-    req = urllib.request.Request(
+    resp = _http_pool.request(
+        "POST",
         url,
-        data=data,
+        body=json.dumps(payload).encode("utf-8"),
         headers={"Content-Type": "application/json"},
-        method="POST",
+        timeout=12.0,
     )
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    return json.loads(resp.data.decode("utf-8"))
+
+
+def _get_cached_shop(cur=None) -> dict[str, Any]:
+    global _shop_cache
+    now = time.monotonic()
+    if _shop_cache and (now - _shop_cache[0]) < 60.0:
+        return _shop_cache[1]
+    if cur is not None:
+        cur.execute("SELECT * FROM shop_settings WHERE id = 1 LIMIT 1")
+        shop = cur.fetchone() or {}
+    else:
+        with get_conn() as conn:
+            with conn.cursor() as c:
+                c.execute("SELECT * FROM shop_settings WHERE id = 1 LIMIT 1")
+                shop = c.fetchone() or {}
+    _shop_cache = (now, shop)
+    return shop
 
 
 def _fetch_bike_and_settings(slug: str):
+    if not slug:
+        return _get_cached_shop(), None, []
+
     with get_conn() as conn:
         with conn.cursor() as cur:
-            cur.execute("SELECT * FROM shop_settings WHERE id = 1 LIMIT 1")
-            shop = cur.fetchone() or {}
-
+            shop = _get_cached_shop(cur)
             cur.execute(
                 """
                 SELECT
@@ -65,7 +88,21 @@ def _fetch_bike_and_settings(slug: str):
                         WHERE mi.motorcycle_id = m.id
                         ORDER BY mi.is_primary DESC, mi.sort_order ASC
                         LIMIT 1
-                    ) AS primary_image_url
+                    ) AS primary_image_url,
+                    COALESCE(
+                        (
+                            SELECT json_agg(
+                                json_build_object(
+                                    'color_name_km', mv.color_name_km,
+                                    'color_name_en', mv.color_name_en
+                                )
+                                ORDER BY mv.sort_order ASC
+                            )
+                            FROM motorcycle_variants mv
+                            WHERE mv.motorcycle_id = m.id
+                        ),
+                        '[]'::json
+                    ) AS variants_json
                 FROM motorcycles m
                 JOIN brands b ON b.id = m.brand_id
                 JOIN categories c ON c.id = m.category_id
@@ -75,18 +112,7 @@ def _fetch_bike_and_settings(slug: str):
                 (slug,),
             )
             bike = cur.fetchone()
-            variants = []
-            if bike:
-                cur.execute(
-                    """
-                    SELECT color_name_km, color_name_en
-                    FROM motorcycle_variants
-                    WHERE motorcycle_id = %s
-                    ORDER BY sort_order ASC
-                    """,
-                    (bike["id"],),
-                )
-                variants = cur.fetchall()
+            variants = (bike.get("variants_json") or []) if bike else []
     return shop, bike, variants
 
 
@@ -470,33 +496,42 @@ def _handle_update(update: dict[str, Any]):
                     ]
                 }
                 photo = bike.get("primary_image_url")
-                if photo and photo.startswith("http"):
-                    _tg_api_call(
-                        "sendPhoto",
-                        {
-                            "chat_id": chat_id,
-                            "photo": photo,
-                            "caption": caption,
-                            "parse_mode": "HTML",
-                            "reply_markup": reply_markup,
-                        },
-                    )
-                else:
-                    _tg_api_call(
-                        "sendMessage",
-                        {
-                            "chat_id": chat_id,
-                            "text": caption,
-                            "parse_mode": "HTML",
-                            "reply_markup": reply_markup,
-                        },
-                    )
-
-                # Feature 1: Instant Lead Alert to Admin
                 admin_chat_id = _get_admin_chat_id(shop)
-                if admin_chat_id:
-                    cust_name, cust_user = _format_customer_label(user, chat)
-                    _notify_admin_lead(admin_chat_id, chat_id, cust_name, cust_user, bike)
+
+                def _send_to_customer():
+                    if photo and photo.startswith("http"):
+                        _tg_api_call(
+                            "sendPhoto",
+                            {
+                                "chat_id": chat_id,
+                                "photo": photo,
+                                "caption": caption,
+                                "parse_mode": "HTML",
+                                "reply_markup": reply_markup,
+                            },
+                        )
+                    else:
+                        _tg_api_call(
+                            "sendMessage",
+                            {
+                                "chat_id": chat_id,
+                                "text": caption,
+                                "parse_mode": "HTML",
+                                "reply_markup": reply_markup,
+                            },
+                        )
+
+                def _send_lead_alert():
+                    if admin_chat_id:
+                        cust_name, cust_user = _format_customer_label(user, chat)
+                        _notify_admin_lead(admin_chat_id, chat_id, cust_name, cust_user, bike)
+
+                # Send customer photo + admin lead alert in parallel for fastest response
+                with ThreadPoolExecutor(max_workers=2) as pool:
+                    f1 = pool.submit(_send_to_customer)
+                    f2 = pool.submit(_send_lead_alert)
+                    f1.result()
+                    f2.result()
                 return
 
         # Default welcome message when user opens /start without a bike slug
