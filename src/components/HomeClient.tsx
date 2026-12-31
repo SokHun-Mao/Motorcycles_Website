@@ -321,17 +321,15 @@ export function HomeClient({
         </div>
       </section>
 
-      {/* 2. Floating 5-Item Frosted Glass Trust Bar */}
+      {/* 2. Floating 5-Item Frosted Glass Trust Bar (Horizontal scroll on mobile, 5-col grid on desktop) */}
       <section className="relative z-10 mx-auto -mt-6 max-w-[1440px] px-4 sm:-mt-8 sm:px-6 lg:px-10">
-        <div className="glass-panel grid grid-cols-2 gap-3.5 rounded-2xl px-4 py-4 sm:grid-cols-3 sm:gap-4 sm:px-5 sm:py-5 lg:grid-cols-5">
-          {trustItems.map((item, idx) => {
+        <div className="glass-panel flex gap-5 overflow-x-auto rounded-2xl px-4 py-3.5 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-5 sm:py-5 lg:grid-cols-5">
+          {trustItems.map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.title}
-                className={`flex items-center gap-2.5 sm:gap-3 ${
-                  idx === 4 ? "col-span-2 sm:col-span-1" : ""
-                }`}
+                className="flex shrink-0 items-center gap-2.5 sm:shrink sm:gap-3"
               >
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#e5d4b3] bg-[#fdfbf7] text-[#9b6f1c]">
                   <Icon className="h-5 w-5" />
@@ -349,7 +347,7 @@ export function HomeClient({
       </section>
 
       {/* 3. Browse by Category — Centered Gold Divider + 5 Portrait Cards */}
-      <section className="mx-auto max-w-[1560px] px-4 pt-20 sm:px-6 sm:pt-24 lg:px-10">
+      <section className="mx-auto max-w-[1560px] px-4 pt-12 sm:px-6 sm:pt-16 lg:px-10">
         <div className="flex items-center justify-center gap-4">
           <span className="h-px flex-1 max-w-[120px] bg-gradient-to-r from-transparent to-[#cfa246]" />
           <h2 className="text-center text-xl font-black uppercase tracking-wide text-[#2b2118] sm:text-2xl">

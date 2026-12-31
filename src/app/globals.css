@@ -25,9 +25,15 @@ body {
   font-family: var(--font-outfit), var(--font-kantumruy), ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Prevent letter-spacing from breaking Khmer ligatures & subscripts, and scale Khmer text slightly larger */
+/* Prevent letter-spacing from breaking Khmer ligatures & subscripts, and scale Khmer text slightly larger on desktop */
 html[lang="km"] {
-  font-size: 17.5px;
+  font-size: 15.5px;
+}
+
+@media (min-width: 640px) {
+  html[lang="km"] {
+    font-size: 17.5px;
+  }
 }
 
 html[lang="km"] * {

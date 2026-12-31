@@ -44,14 +44,14 @@ export function Navbar({ settings }: { settings: ShopSettings }) {
   return (
     <>
     <header className="sticky top-0 z-40 border-b border-white/70 bg-white/70 shadow-sm shadow-[#9b6f1c]/5 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-[1560px] items-center justify-between px-4 py-3 sm:px-6 lg:px-10">
+      <div className="mx-auto flex max-w-[1560px] items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3 lg:px-10">
         {/* Left Gold Emblem Logo */}
-        <Link href="/" className="flex items-center gap-2 sm:gap-2.5">
+        <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-2.5">
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#cfa246]/50 bg-gradient-to-br from-[#f7ecd2] to-[#e5c98b] text-[#8c6214] shadow-sm sm:h-10 sm:w-10">
             <Crown className="h-4 w-4 sm:h-5 sm:w-5" />
           </div>
-          <div className="leading-tight">
-            <div className="max-w-[135px] truncate text-xs font-black uppercase tracking-wide text-[#9b6f1c] sm:max-w-none sm:text-base">
+          <div className="min-w-0 leading-tight">
+            <div className="truncate text-[11px] font-black uppercase tracking-wide text-[#9b6f1c] sm:text-base">
               {settings.shop_name}
             </div>
             <div className="hidden text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7a6855] sm:block">
@@ -81,7 +81,7 @@ export function Navbar({ settings }: { settings: ShopSettings }) {
         </nav>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-2 sm:gap-2.5">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
           {/* Flag Language Selector */}
           <div className="flex items-center gap-1.5 pr-1">
             <button
