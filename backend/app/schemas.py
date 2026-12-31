@@ -109,6 +109,7 @@ class ShopSettingsUpdate(BaseModel):
     shop_name: str
     telegram_username: str
     telegram_contact_username: str | None = "sokhun_MSH"
+    admin_telegram_chat_id: str | None = ""
     phone_primary: str | None = None
     facebook_url: str | None = None
     tiktok_url: str | None = None

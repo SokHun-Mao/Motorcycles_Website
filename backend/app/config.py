@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
     telegram_bot_token: str = ""
     telegram_use_webhook: bool = False
+    admin_telegram_chat_id: str = ""
     next_public_site_url: str = "http://localhost:3000"
 
     # Optional Cloudflare R2 Object Storage

@@ -13,6 +13,7 @@ export function AdminSettingsClient({
     shop_name: initialSettings.shop_name,
     telegram_username: initialSettings.telegram_username,
     telegram_contact_username: initialSettings.telegram_contact_username || "sokhun_MSH",
+    admin_telegram_chat_id: initialSettings.admin_telegram_chat_id || "",
     phone_primary: initialSettings.phone_primary || "",
     facebook_url: initialSettings.facebook_url || "",
     tiktok_url: initialSettings.tiktok_url || "",
@@ -114,6 +115,20 @@ export function AdminSettingsClient({
                   setForm({ ...form, telegram_contact_username: e.target.value })
                 }
                 placeholder="sokhun_MSH"
+                className={inputClass}
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-[#5c4a38]">
+                Admin Telegram Chat ID (for Bot Live Chat &amp; Lead Alerts)
+              </label>
+              <input
+                value={form.admin_telegram_chat_id}
+                onChange={(e) =>
+                  setForm({ ...form, admin_telegram_chat_id: e.target.value })
+                }
+                placeholder="Get from @userinfobot (e.g. 123456789)"
                 className={inputClass}
               />
             </div>

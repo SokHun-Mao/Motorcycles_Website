@@ -1,6 +1,8 @@
 import asyncio
+import html
 import json
 import logging
+import urllib.parse
 import urllib.request
 from typing import Any
 from fastapi import APIRouter, Request
@@ -88,10 +90,167 @@ def _fetch_bike_and_settings(slug: str):
     return shop, bike, variants
 
 
-def _contact_telegram_url(shop: dict[str, Any]) -> str:
+def _contact_telegram_url(shop: dict[str, Any], prefill_text: str = "") -> str:
     raw = (shop.get("telegram_contact_username") or "sokhun_MSH").strip()
     clean = raw.removeprefix("https://t.me/").removeprefix("http://t.me/").lstrip("@").split("?")[0].split("/")[0]
-    return f"https://t.me/{clean or 'sokhun_MSH'}"
+    base = f"https://t.me/{clean or 'sokhun_MSH'}"
+    if prefill_text:
+        return f"{base}?text={urllib.parse.quote(prefill_text)}"
+    return base
+
+
+def _get_admin_chat_id(shop: dict[str, Any]) -> int | None:
+    raw = str(shop.get("admin_telegram_chat_id") or settings.admin_telegram_chat_id or "").strip()
+    if not raw:
+        return None
+    try:
+        return int(raw)
+    except ValueError:
+        return None
+
+
+def _save_relay_mapping(
+    admin_message_id: int | None,
+    customer_chat_id: int,
+    customer_name: str = "",
+    bike_title: str = "",
+):
+    if not admin_message_id:
+        return
+    try:
+        with get_conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """
+                    INSERT INTO telegram_relay_messages (admin_message_id, customer_chat_id, customer_name, bike_title)
+                    VALUES (%s, %s, %s, %s)
+                    ON CONFLICT (admin_message_id) DO UPDATE SET
+                        customer_chat_id = EXCLUDED.customer_chat_id,
+                        customer_name = EXCLUDED.customer_name,
+                        bike_title = EXCLUDED.bike_title
+                    """,
+                    (admin_message_id, customer_chat_id, customer_name, bike_title),
+                )
+            conn.commit()
+    except Exception as exc:
+        logger.warning("Failed to save relay mapping: %s", exc)
+
+
+def _lookup_relay_customer(admin_message_id: int | None) -> int | None:
+    if not admin_message_id:
+        return None
+    try:
+        with get_conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "SELECT customer_chat_id FROM telegram_relay_messages WHERE admin_message_id = %s LIMIT 1",
+                    (admin_message_id,),
+                )
+                row = cur.fetchone()
+                return int(row["customer_chat_id"]) if row else None
+    except Exception as exc:
+        logger.warning("Failed to lookup relay customer: %s", exc)
+        return None
+
+
+def _format_customer_label(user: dict[str, Any], chat: dict[str, Any]) -> tuple[str, str | None]:
+    first = (user.get("first_name") or chat.get("first_name") or "").strip()
+    last = (user.get("last_name") or chat.get("last_name") or "").strip()
+    username = (user.get("username") or chat.get("username") or "").strip()
+    full_name = " ".join(p for p in (first, last) if p) or "Customer"
+    return full_name, username or None
+
+
+def _notify_admin_lead(
+    admin_chat_id: int,
+    customer_chat_id: int,
+    customer_name: str,
+    customer_username: str | None,
+    bike: dict[str, Any],
+):
+    if customer_chat_id == admin_chat_id:
+        return
+    price_str = (
+        f"${float(bike['price_usd']):,.0f}"
+        if bike.get("show_price") and bike.get("price_usd") is not None
+        else (bike.get("price_label") or "សួរតម្លៃផ្ទាល់")
+    )
+    user_line = f"{html.escape(customer_name)}" + (
+        f" (@{html.escape(customer_username)})" if customer_username else ""
+    )
+    direct_btn_url = (
+        f"https://t.me/{customer_username}"
+        if customer_username
+        else f"tg://user?id={customer_chat_id}"
+    )
+    text = (
+        "🔔 <b>មានភ្ញៀវចាប់អារម្មណ៍ម៉ូតូ!</b>\n"
+        f"👤 ភ្ញៀវ៖ <b>{user_line}</b>\n"
+        f"🏍 ម៉ូដែល៖ <b>{html.escape(bike['title'])} ({bike['model_year']})</b>\n"
+        f"💵 តម្លៃ៖ <b>{html.escape(price_str)}</b>\n\n"
+        "💡 <i>បងអាច Reply លើសារនេះដើម្បីឆាតតបទៅភ្ញៀវតាម Bot ឬចុចប៊ូតុងខាងក្រោមដើម្បីឆាតផ្ទាល់។</i>"
+    )
+    try:
+        res = _tg_api_call(
+            "sendMessage",
+            {
+                "chat_id": admin_chat_id,
+                "text": text,
+                "parse_mode": "HTML",
+                "reply_markup": {
+                    "inline_keyboard": [
+                        [{"text": "💬 ឆាតទៅភ្ញៀវផ្ទាល់ / Chat Customer", "url": direct_btn_url}]
+                    ]
+                },
+            },
+        )
+        msg_id = (res.get("result") or {}).get("message_id")
+        _save_relay_mapping(msg_id, customer_chat_id, customer_name, bike["title"])
+    except Exception as exc:
+        logger.warning("Failed to notify admin lead: %s", exc)
+
+
+def _send_media_or_text(target_chat_id: int, message: dict[str, Any], header_html: str = "") -> dict[str, Any]:
+    text = (message.get("text") or "").strip()
+    caption = (message.get("caption") or "").strip()
+    full_caption = f"{header_html}\n{html.escape(caption)}".strip() if header_html else caption
+
+    if text:
+        body = f"{header_html}\n{html.escape(text)}".strip() if header_html else text
+        return _tg_api_call(
+            "sendMessage",
+            {"chat_id": target_chat_id, "text": body, "parse_mode": "HTML"},
+        )
+    if message.get("photo"):
+        file_id = message["photo"][-1]["file_id"]
+        payload: dict[str, Any] = {"chat_id": target_chat_id, "photo": file_id}
+        if full_caption:
+            payload["caption"] = full_caption
+            payload["parse_mode"] = "HTML"
+        return _tg_api_call("sendPhoto", payload)
+    if message.get("voice"):
+        payload = {"chat_id": target_chat_id, "voice": message["voice"]["file_id"]}
+        if header_html:
+            payload["caption"] = header_html
+            payload["parse_mode"] = "HTML"
+        return _tg_api_call("sendVoice", payload)
+    if message.get("document"):
+        payload = {"chat_id": target_chat_id, "document": message["document"]["file_id"]}
+        if full_caption:
+            payload["caption"] = full_caption
+            payload["parse_mode"] = "HTML"
+        return _tg_api_call("sendDocument", payload)
+    if message.get("sticker"):
+        if header_html:
+            _tg_api_call(
+                "sendMessage",
+                {"chat_id": target_chat_id, "text": header_html, "parse_mode": "HTML"},
+            )
+        return _tg_api_call(
+            "sendSticker",
+            {"chat_id": target_chat_id, "sticker": message["sticker"]["file_id"]},
+        )
+    return {}
 
 
 def _format_bike_caption(shop: dict[str, Any], bike: dict[str, Any], variants: list[dict[str, Any]]) -> str:
@@ -228,8 +387,23 @@ def _handle_update(update: dict[str, Any]):
     message = update.get("message") or {}
     text = (message.get("text") or "").strip()
     chat = message.get("chat") or {}
+    user = message.get("from") or {}
     chat_id = chat.get("id")
-    if not chat_id or not text:
+    if not chat_id:
+        return
+
+    if text.startswith("/myid"):
+        _tg_api_call(
+            "sendMessage",
+            {
+                "chat_id": chat_id,
+                "text": (
+                    f"🆔 Telegram Chat ID របស់បងគឺ៖ <code>{chat_id}</code>\n"
+                    "សូម Copy លេខនេះទៅដាក់ក្នុង Admin → Shop & Banners → Admin Telegram Chat ID។"
+                ),
+                "parse_mode": "HTML",
+            },
+        )
         return
 
     if text.startswith("/start"):
@@ -241,7 +415,17 @@ def _handle_update(update: dict[str, Any]):
                 caption = _format_bike_caption(shop, bike, variants)
                 site_base = settings.next_public_site_url.rstrip("/")
                 bike_url = f"{site_base}/bikes/{bike['slug']}"
-                contact_url = _contact_telegram_url(shop)
+                price_str = (
+                    f"${float(bike['price_usd']):,.0f}"
+                    if bike.get("show_price") and bike.get("price_usd") is not None
+                    else ""
+                )
+                prefill = (
+                    f"សួស្តីបង! ខ្ញុំចាប់អារម្មណ៍ម៉ូតូ {bike['title']} ({bike['model_year']})"
+                    + (f" តម្លៃ {price_str}" if price_str else "")
+                    + f"\n{bike_url}"
+                )
+                contact_url = _contact_telegram_url(shop, prefill)
                 reply_markup = {
                     "inline_keyboard": [
                         [{"text": "💳 មើលគម្រោងបង់រំលស់ / Installment Plan", "callback_data": f"inst:{bike['id']}"}],
@@ -271,6 +455,12 @@ def _handle_update(update: dict[str, Any]):
                             "reply_markup": reply_markup,
                         },
                     )
+
+                # Feature 1: Instant Lead Alert to Admin
+                admin_chat_id = _get_admin_chat_id(shop)
+                if admin_chat_id:
+                    cust_name, cust_user = _format_customer_label(user, chat)
+                    _notify_admin_lead(admin_chat_id, chat_id, cust_name, cust_user, bike)
                 return
 
         # Default welcome message when user opens /start without a bike slug
@@ -283,8 +473,8 @@ def _handle_update(update: dict[str, Any]):
                 "chat_id": chat_id,
                 "text": (
                     "សួស្តី! សូមស្វាគមន៍មកកាន់ <b>Phnom Penh Moto Hub</b> 🏍\n"
-                    "សូមចូលមើលម៉ូតូនៅលើវេបសៃត៍ ហើយចុចប៊ូតុង <b>Telegram</b> លើម៉ូតូណាមួយ ដើម្បីទទួលបានព័ត៌មានលម្អិតភ្លាមៗ!\n\n"
-                    f"🌐 {site_base}/bikes"
+                    "សូមចូលមើលម៉ូតូនៅលើវេបសៃត៍ ហើយចុចប៊ូតុង <b>ទទួលតម្លៃ</b> លើម៉ូតូណាមួយ ដើម្បីទទួលបានព័ត៌មានលម្អិតភ្លាមៗ!\n\n"
+                    "💬 <i>លោកអ្នកក៏អាចសរសេរសារនៅទីនេះដើម្បីសាកសួរ ឬតថ្លៃជាមួយអ្នកលក់ផ្ទាល់ផងដែរ។</i>"
                 ),
                 "parse_mode": "HTML",
                 "reply_markup": {
@@ -295,6 +485,56 @@ def _handle_update(update: dict[str, Any]):
                 },
             },
         )
+        return
+
+    # Feature 2: Live Chat Bridge (Admin <-> Customer via Bot)
+    shop, _, _ = _fetch_bike_and_settings("")
+    admin_chat_id = _get_admin_chat_id(shop)
+    if not admin_chat_id:
+        return
+
+    if chat_id == admin_chat_id:
+        reply_to = message.get("reply_to_message") or {}
+        reply_msg_id = reply_to.get("message_id")
+        target_customer_id = _lookup_relay_customer(reply_msg_id)
+        if target_customer_id:
+            try:
+                _send_media_or_text(
+                    target_customer_id,
+                    message,
+                    header_html="💬 <b>ឆ្លើយតបពីអ្នកលក់៖</b>",
+                )
+            except Exception as exc:
+                logger.warning("Failed to relay admin reply: %s", exc)
+                _tg_api_call(
+                    "sendMessage",
+                    {
+                        "chat_id": admin_chat_id,
+                        "text": "⚠️ មិនអាចផ្ញើសារទៅភ្ញៀវបានទេ (ភ្ញៀវប្រហែលជាបាន Block Bot)។",
+                    },
+                )
+        return
+
+    # Incoming customer message -> relay to Admin
+    cust_name, cust_user = _format_customer_label(user, chat)
+    user_label = f"{html.escape(cust_name)}" + (
+        f" (@{html.escape(cust_user)})" if cust_user else ""
+    )
+    header = f"📩 <b>សារពីភ្ញៀវ៖ {user_label}</b>\n<i>(សូម Reply លើសារនេះដើម្បីឆ្លើយតប)</i>"
+    try:
+        res = _send_media_or_text(admin_chat_id, message, header_html=header)
+        relayed_msg_id = (res.get("result") or {}).get("message_id")
+        _save_relay_mapping(relayed_msg_id, chat_id, cust_name)
+        if text:
+            _tg_api_call(
+                "sendMessage",
+                {
+                    "chat_id": chat_id,
+                    "text": "✅ សាររបស់លោកអ្នកត្រូវបានបញ្ជូនទៅអ្នកលក់ផ្ទាល់ហើយ! សូមរង់ចាំបន្តិច...",
+                },
+            )
+    except Exception as exc:
+        logger.warning("Failed to relay customer message: %s", exc)
 
 
 @router.post("/webhook")
