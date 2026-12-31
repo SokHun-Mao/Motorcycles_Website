@@ -426,12 +426,12 @@ export function HomeClient({
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#1e1309]/95 via-[#1e1309]/55 via-45% to-transparent" />
 
-          <div className="relative grid items-center gap-8 px-6 py-8 sm:px-10 sm:py-10 lg:grid-cols-12">
+          <div className="relative grid items-center gap-5 px-5 py-6 sm:gap-8 sm:px-10 sm:py-10 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-5">
               <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#f5dba0]">
                 {locale === "km" ? "ប្រូម៉ូសិនពិសេសប្រចាំខែ" : "MONTHLY SHOWROOM OFFER"}
               </div>
-              <h2 className="text-2xl font-black uppercase leading-tight tracking-tight sm:text-3xl">
+              <h2 className="text-xl font-black uppercase leading-tight tracking-tight sm:text-3xl">
                 {(locale === "km"
                   ? settings.promo_title_km
                   : settings.promo_title_en) ||
@@ -440,37 +440,37 @@ export function HomeClient({
                     : "Ride Today with Easy Installments & Freebies")}
               </h2>
 
-              <div className="flex flex-wrap gap-4 pt-1 text-xs text-[#f8eedc]">
-                <div className="flex items-center gap-2">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#f5dba0]/50 bg-[#9b6f1c]/30 text-[#f5dba0]">
-                    <CreditCard className="h-4 w-4" />
+              <div className="grid grid-cols-3 gap-2 pt-1 text-[11px] text-[#f8eedc] sm:flex sm:flex-wrap sm:gap-4 sm:text-xs">
+                <div className="flex flex-col items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 p-2 text-center sm:flex-row sm:gap-2 sm:border-0 sm:bg-transparent sm:p-0 sm:text-left">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#f5dba0]/50 bg-[#9b6f1c]/30 text-[#f5dba0] sm:h-8 sm:w-8">
+                    <CreditCard className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   </span>
-                  <span className="font-semibold">
+                  <span className="font-semibold leading-tight">
                     {locale === "km" ? "ការប្រាក់ទាប" : "Low Interest"}
                   </span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#f5dba0]/50 bg-[#9b6f1c]/30 text-[#f5dba0]">
-                    <Gift className="h-4 w-4" />
+                <div className="flex flex-col items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 p-2 text-center sm:flex-row sm:gap-2 sm:border-0 sm:bg-transparent sm:p-0 sm:text-left">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#f5dba0]/50 bg-[#9b6f1c]/30 text-[#f5dba0] sm:h-8 sm:w-8">
+                    <Gift className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   </span>
-                  <span className="font-semibold">
+                  <span className="font-semibold leading-tight">
                     {locale === "km" ? "ថែមមួក & ផ្លាកលេខ" : "Free Helmet & Plate"}
                   </span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#f5dba0]/50 bg-[#9b6f1c]/30 text-[#f5dba0]">
-                    <ShieldCheck className="h-4 w-4" />
+                <div className="flex flex-col items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 p-2 text-center sm:flex-row sm:gap-2 sm:border-0 sm:bg-transparent sm:p-0 sm:text-left">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#f5dba0]/50 bg-[#9b6f1c]/30 text-[#f5dba0] sm:h-8 sm:w-8">
+                    <ShieldCheck className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   </span>
-                  <span className="font-semibold">{t.trustWarranty}</span>
+                  <span className="font-semibold leading-tight">{t.trustWarranty}</span>
                 </div>
               </div>
 
-              <div className="pt-2">
+              <div className="pt-1 sm:pt-2">
                 <a
                   href={contactTgUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-gold inline-flex items-center gap-1.5 rounded-full border border-[#f5dba0]/40 px-6 py-2.5 text-xs font-bold uppercase tracking-wider shadow-lg"
+                  className="btn-gold inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-[#f5dba0]/40 px-6 py-2.5 text-xs font-bold uppercase tracking-wider shadow-lg sm:w-auto"
                 >
                   <Send className="h-3.5 w-3.5" />
                   <span>{t.chatTelegram}</span>
@@ -483,7 +483,7 @@ export function HomeClient({
 
             {/* Clean Frosted Glass Highlight Card */}
             <div className="flex justify-center lg:col-span-3 lg:justify-end">
-              <div className="w-full max-w-[260px] rounded-2xl border border-white/40 bg-white/15 p-5 text-center shadow-2xl backdrop-blur-xl">
+              <div className="w-full rounded-2xl border border-white/40 bg-white/15 p-4 text-center shadow-2xl backdrop-blur-xl sm:max-w-[260px] sm:p-5">
                 <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#fce8b2]">
                   {locale === "km" ? "កក់ទុកត្រឹមតែ" : "DOWN PAYMENT FROM"}
                 </div>
