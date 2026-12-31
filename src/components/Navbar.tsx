@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ChevronRight, Crown, Heart, Home, LayoutGrid, Menu, Phone, Search, Send, Trash2, X } from "lucide-react";
+import { Crown, Heart, Home, LayoutGrid, Phone, Search, Send, Trash2, X } from "lucide-react";
 import { useState } from "react";
 import { useLocale } from "./LocaleProvider";
 import { getContactTelegramUrl } from "@/lib/i18n";
@@ -15,7 +15,6 @@ export function Navbar({ settings }: { settings: ShopSettings }) {
   const { savedBikes, toggleSaved, clearSaved } = useSavedBikes();
   const pathname = usePathname();
   const router = useRouter();
-  const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [savedOpen, setSavedOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -24,6 +23,7 @@ export function Navbar({ settings }: { settings: ShopSettings }) {
     return null;
   }
 
+  const isDetailPage = pathname?.startsWith("/bikes/") && pathname !== "/bikes";
   const contactTgUrl = getContactTelegramUrl(settings);
 
   const navLinks = [
@@ -83,13 +83,13 @@ export function Navbar({ settings }: { settings: ShopSettings }) {
 
         {/* Right Actions */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
-          {/* Mobile: single compact language toggle button */}
+          {/* Mobile: compact language toggle + optional quick call */}
           <button
             type="button"
             onClick={() => setLocale(locale === "km" ? "en" : "km")}
             title={locale === "km" ? "Switch to English" : "ប្តូរទៅភាសាខ្មែរ"}
             aria-label="Toggle language"
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/80 bg-white/75 shadow-sm backdrop-blur-md transition hover:border-[#cfa246] sm:hidden"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-[#e5d4b3]/80 bg-white shadow-sm transition hover:border-[#cfa246] sm:hidden"
           >
             {locale === "km" ? (
               <svg viewBox="0 0 36 24" className="block h-3 w-4.5 rounded-[2px]">
@@ -111,7 +111,18 @@ export function Navbar({ settings }: { settings: ShopSettings }) {
             )}
           </button>
 
-          {/* Desktop: both flags */}
+          {settings.phone_primary && (
+            <a
+              href={`tel:${settings.phone_primary}`}
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#e5d4b3]/80 bg-white text-[#9b6f1c] shadow-sm transition hover:border-[#cfa246] lg:hidden"
+              aria-label={`Call ${settings.phone_primary}`}
+              title={settings.phone_primary}
+            >
+              <Phone className="h-3.5 w-3.5" />
+            </a>
+          )}
+
+          {/* Desktop: both flags + saved + search + telegram + phone */}
           <div className="hidden items-center gap-1.5 pr-1 sm:flex">
             <button
               type="button"
@@ -158,7 +169,7 @@ export function Navbar({ settings }: { settings: ShopSettings }) {
           <button
             type="button"
             onClick={() => setSavedOpen(true)}
-            className="relative flex h-8 w-8 items-center justify-center rounded-full border border-white/80 bg-white/75 text-[#6b5844] shadow-sm backdrop-blur-md transition hover:border-[#cfa246] hover:bg-white hover:text-red-500 sm:h-9 sm:w-9"
+            className="relative hidden h-9 w-9 items-center justify-center rounded-full border border-white/80 bg-white/75 text-[#6b5844] shadow-sm backdrop-blur-md transition hover:border-[#cfa246] hover:bg-white hover:text-red-500 lg:flex"
             aria-label="Saved motorcycles"
             title={locale === "km" ? "ម៉ូតូដែលចូលចិត្ត" : "Saved Bikes"}
           >
@@ -177,7 +188,7 @@ export function Navbar({ settings }: { settings: ShopSettings }) {
           <button
             type="button"
             onClick={() => setSearchOpen(!searchOpen)}
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/80 bg-white/75 text-[#6b5844] shadow-sm backdrop-blur-md transition hover:border-[#b48327] hover:bg-white hover:text-[#9b6f1c] sm:h-9 sm:w-9"
+            className="hidden h-9 w-9 items-center justify-center rounded-full border border-white/80 bg-white/75 text-[#6b5844] shadow-sm backdrop-blur-md transition hover:border-[#b48327] hover:bg-white hover:text-[#9b6f1c] lg:flex"
             aria-label="Search motorcycles"
           >
             <Search className="h-4 w-4" />
@@ -187,7 +198,7 @@ export function Navbar({ settings }: { settings: ShopSettings }) {
             href={contactTgUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-gold hidden h-9 w-9 items-center justify-center rounded-full shadow-sm sm:flex"
+            className="btn-gold hidden h-9 w-9 items-center justify-center rounded-full shadow-sm lg:flex"
             aria-label="Chat on Telegram"
             title="Telegram"
           >
@@ -197,26 +208,13 @@ export function Navbar({ settings }: { settings: ShopSettings }) {
           {settings.phone_primary && (
             <a
               href={`tel:${settings.phone_primary}`}
-              className="hidden h-9 w-9 items-center justify-center rounded-full border border-white/80 bg-white/75 text-[#9b6f1c] shadow-sm backdrop-blur-md transition hover:border-[#cfa246] hover:bg-[#fdf6e4] sm:flex"
+              className="hidden h-9 w-9 items-center justify-center rounded-full border border-white/80 bg-white/75 text-[#9b6f1c] shadow-sm backdrop-blur-md transition hover:border-[#cfa246] hover:bg-[#fdf6e4] lg:flex"
               aria-label={`Call ${settings.phone_primary}`}
               title={settings.phone_primary}
             >
               <Phone className="h-4 w-4" />
             </a>
           )}
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className={`flex h-8 w-8 items-center justify-center rounded-full border shadow-sm backdrop-blur-md transition lg:hidden ${
-              mobileOpen
-                ? "border-[#cfa246] bg-[#fdf6e4] text-[#9b6f1c]"
-                : "border-white/80 bg-white/75 text-[#4a3b2c] hover:border-[#b48327] hover:text-[#9b6f1c]"
-            }`}
-            aria-label="Toggle menu"
-          >
-            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </button>
         </div>
       </div>
 
@@ -253,85 +251,80 @@ export function Navbar({ settings }: { settings: ShopSettings }) {
         </div>
       )}
 
-      {mobileOpen && (
-        <div className="border-t border-[#e5d4b3]/70 bg-[#fdfbf7]/95 px-4 py-4 shadow-xl shadow-[#9b6f1c]/10 backdrop-blur-xl lg:hidden">
-          <div className="space-y-3.5">
-            {/* Primary 2-col links */}
-            <div className="grid grid-cols-2 gap-2">
-              <Link
-                href="/"
-                onClick={() => setMobileOpen(false)}
-                className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-bold transition ${
-                  pathname === "/"
-                    ? "border-[#cfa246]/60 bg-[#fdf6e4] text-[#9b6f1c] shadow-sm"
-                    : "border-[#eadfc9] bg-white/80 text-[#4a3b2c] hover:border-[#cfa246]/50"
-                }`}
-              >
-                <Home className="h-4 w-4 shrink-0 text-[#9b6f1c]" />
-                <span className="truncate">{t.navHome}</span>
-              </Link>
-              <Link
-                href="/bikes"
-                onClick={() => setMobileOpen(false)}
-                className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-bold transition ${
-                  pathname === "/bikes"
-                    ? "border-[#cfa246]/60 bg-[#fdf6e4] text-[#9b6f1c] shadow-sm"
-                    : "border-[#eadfc9] bg-white/80 text-[#4a3b2c] hover:border-[#cfa246]/50"
-                }`}
-              >
-                <LayoutGrid className="h-4 w-4 shrink-0 text-[#9b6f1c]" />
-                <span className="truncate">{t.navCatalog}</span>
-              </Link>
-            </div>
+      {/* Mobile Bottom Navigation Bar (hidden on desktop & bike detail pages which have their own sticky CTA) */}
+      {!isDetailPage && (
+        <nav
+          aria-label="Mobile bottom navigation"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-[#e5d4b3]/90 bg-[#fdfbf7]/95 shadow-[0_-4px_20px_rgba(155,111,28,0.08)] pb-[env(safe-area-inset-bottom)] lg:hidden"
+        >
+          <div className="mx-auto grid max-w-md grid-cols-5 items-center py-1.5">
+            <Link
+              href="/"
+              className={`flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-bold transition ${
+                pathname === "/" ? "text-[#9b6f1c]" : "text-[#6b5844]"
+              }`}
+            >
+              <Home className="h-5 w-5" />
+              <span>{t.navHome}</span>
+            </Link>
 
-            {/* Categories 2x2 Grid */}
-            <div>
-              <div className="mb-1.5 px-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#8a7967]">
-                {locale === "km" ? "ប្រភេទម៉ូតូ" : "Categories"}
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                {navLinks.slice(2).map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="flex items-center justify-between rounded-xl border border-[#eadfc9] bg-white/75 px-3 py-2 text-xs font-bold text-[#4a3b2c] transition hover:border-[#cfa246] hover:bg-[#fdf6e4] hover:text-[#9b6f1c]"
-                  >
-                    <span className="flex items-center gap-2 truncate">
-                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#cfa246]" />
-                      <span className="truncate">{item.label}</span>
-                    </span>
-                    <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#b48327]" />
-                  </Link>
-                ))}
-              </div>
-            </div>
+            <Link
+              href="/bikes"
+              className={`flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-bold transition ${
+                pathname === "/bikes" ? "text-[#9b6f1c]" : "text-[#6b5844]"
+              }`}
+            >
+              <LayoutGrid className="h-5 w-5" />
+              <span>{locale === "km" ? "ម៉ូតូ" : "Bikes"}</span>
+            </Link>
 
-            {/* Direct Contact Actions */}
-            <div className={`grid gap-2 pt-1 ${settings.phone_primary ? "grid-cols-2" : "grid-cols-1"}`}>
-              <a
-                href={contactTgUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMobileOpen(false)}
-                className="btn-gold inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-bold shadow-sm"
-              >
-                <Send className="h-3.5 w-3.5 shrink-0" />
-                <span className="truncate">{t.chatTelegram}</span>
-              </a>
-              {settings.phone_primary && (
-                <a
-                  href={`tel:${settings.phone_primary}`}
-                  onClick={() => setMobileOpen(false)}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#cfa246]/60 bg-white px-4 py-2.5 text-xs font-bold text-[#9b6f1c] shadow-sm transition hover:bg-[#fdf6e4]"
-                >
-                  <Phone className="h-3.5 w-3.5 shrink-0" />
-                  <span className="truncate">{locale === "km" ? "តេសាកសួរ" : "Call Shop"}</span>
-                </a>
-              )}
-            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setSearchOpen((prev) => !prev);
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+              className={`flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-bold transition ${
+                searchOpen ? "text-[#9b6f1c]" : "text-[#6b5844]"
+              }`}
+            >
+              <Search className="h-5 w-5" />
+              <span>{locale === "km" ? "ស្វែងរក" : "Search"}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setSavedOpen(true)}
+              className="relative flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-bold text-[#6b5844] transition"
+            >
+              <div className="relative">
+                <Heart
+                  className="h-5 w-5"
+                  fill={savedBikes.length > 0 ? "#ef4444" : "none"}
+                  color={savedBikes.length > 0 ? "#ef4444" : "currentColor"}
+                />
+                {savedBikes.length > 0 && (
+                  <span className="absolute -right-2 -top-1 flex h-3.5 min-w-[14px] items-center justify-center rounded-full bg-[#9b6f1c] px-1 text-[9px] font-bold text-white">
+                    {savedBikes.length}
+                  </span>
+                )}
+              </div>
+              <span>{locale === "km" ? "ចូលចិត្ត" : "Saved"}</span>
+            </button>
+
+            <a
+              href={contactTgUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-bold text-[#9b6f1c]"
+            >
+              <span className="btn-gold flex h-6 w-6 items-center justify-center rounded-full shadow-sm">
+                <Send className="h-3.5 w-3.5" />
+              </span>
+              <span>Telegram</span>
+            </a>
           </div>
-        </div>
+        </nav>
       )}
     </header>
 
