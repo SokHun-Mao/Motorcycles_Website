@@ -33,13 +33,39 @@ const kantumruy = Kantumruy_Pro({
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getShopSettings().catch(() => null);
   const shopName = settings?.shop_name || "Phnom Penh Moto Hub";
+  const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL || "https://moto.shdev.online";
   return {
+    metadataBase: new URL(siteUrl),
     title: {
       default: `${shopName} | Motorcycle Catalog`,
       template: `%s | ${shopName}`,
     },
     description:
       "Browse new and used motorcycles in Cambodia. Inspect full technical specs, colors, and inquire directly via Telegram.",
+    openGraph: {
+      type: "website",
+      url: siteUrl,
+      siteName: shopName,
+      title: `${shopName} | Motorcycle Catalog`,
+      description:
+        "Browse new and used motorcycles in Cambodia. Inspect full technical specs, colors, and inquire directly via Telegram.",
+      images: [
+        {
+          url: "/images/og-motoshop.png",
+          width: 1200,
+          height: 630,
+          alt: shopName,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${shopName} | Motorcycle Catalog`,
+      description:
+        "Browse new and used motorcycles in Cambodia. Inspect full technical specs, colors, and inquire directly via Telegram.",
+      images: ["/images/og-motoshop.png"],
+    },
     manifest: "/manifest.webmanifest",
     icons: {
       icon: [
