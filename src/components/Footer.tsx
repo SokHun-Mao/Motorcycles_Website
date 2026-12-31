@@ -24,7 +24,7 @@ export function Footer({ settings }: { settings: ShopSettings }) {
 
   return (
     <footer className="relative border-t border-white/70 bg-[#fdfbf7]/90 pb-16 text-[#4a3b2c] md:bg-white/65 md:backdrop-blur-md lg:pb-0">
-      <div className="mx-auto max-w-[1560px] px-4 py-8 sm:px-6 sm:py-12 lg:px-10">
+      <div className="mx-auto max-w-[1560px] px-5 py-8 sm:px-6 sm:py-12 lg:px-10">
         <div className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-4 md:gap-8">
           {/* Row 1 on mobile: Brand & Icon-Only Social Links */}
           <div className="col-span-2 space-y-3 md:col-span-1">
@@ -126,11 +126,11 @@ export function Footer({ settings }: { settings: ShopSettings }) {
           </div>
 
           {/* Popular Brands */}
-          <div className="space-y-2.5 text-xs">
+          <div className="space-y-2.5 justify-self-end text-right text-xs md:justify-self-start md:text-left">
             <h4 className="font-extrabold uppercase tracking-wider text-[#2b2118]">
               {t.browseByBrand}
             </h4>
-            <ul className="grid grid-cols-2 gap-x-2 gap-y-2 text-[#6b5844] md:grid-cols-1">
+            <ul className="space-y-2 text-[#6b5844]">
               {[
                 { name: "Honda", slug: "honda" },
                 { name: "Yamaha", slug: "yamaha" },

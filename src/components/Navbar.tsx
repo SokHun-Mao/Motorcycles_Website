@@ -261,7 +261,7 @@ export function Navbar({ settings }: { settings: ShopSettings }) {
           aria-label="Mobile bottom navigation"
           className="fixed inset-x-0 bottom-0 z-40 border-t border-[#e5d4b3]/90 bg-[#fdfbf7]/95 shadow-[0_-4px_20px_rgba(155,111,28,0.08)] pb-[env(safe-area-inset-bottom)] lg:hidden"
         >
-          <div className="mx-auto grid max-w-md grid-cols-5 items-center py-1.5">
+          <div className="mx-auto grid max-w-md grid-cols-5 items-center px-2 py-1.5">
             <Link
               href="/"
               className={`flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-bold transition focus:outline-none ${
