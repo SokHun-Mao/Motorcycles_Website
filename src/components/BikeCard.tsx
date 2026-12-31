@@ -111,11 +111,7 @@ export function BikeCard({
           {bike.specs?.displacement_cc ? ` • ${bike.specs.displacement_cc}cc` : ""}
         </p>
 
-        <div className="mt-1 text-[11px] font-extrabold text-[#9b6f1c] sm:mt-2 sm:text-xs">
-          {locale === "km" ? "តម្លៃផ្ញើតាម Telegram" : "Price via Telegram"}
-        </div>
-
-        <div className="mt-auto grid w-full grid-cols-2 gap-1 pt-2 sm:gap-2 sm:pt-3">
+        <div className="mt-auto grid w-full grid-cols-2 gap-1 pt-2.5 sm:gap-2 sm:pt-3">
           <Link
             href={`/bikes/${bike.slug}`}
             className="inline-flex min-w-0 items-center justify-center gap-0.5 overflow-hidden rounded-full border border-[#dfd0b3] bg-white/80 px-1.5 py-1 text-[10px] font-bold text-[#4a3b2c] transition hover:border-[#cfa246] hover:text-[#9b6f1c] sm:py-1.5 sm:text-[11px] sm:uppercase sm:tracking-wide"
