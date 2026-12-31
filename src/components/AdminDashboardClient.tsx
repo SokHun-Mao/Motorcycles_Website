@@ -193,80 +193,80 @@ export function AdminDashboardClient({
   };
 
   return (
-    <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl space-y-5 px-3 py-5 sm:space-y-8 sm:px-6 sm:py-8 lg:px-8">
       {/* Analytics Summary */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="glass-card rounded-2xl p-5">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <div className="glass-card rounded-2xl p-3.5 sm:p-5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#7a6855]">
-              Total Motorcycles
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#7a6855] sm:text-xs">
+              Total Bikes
             </span>
-            <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e5d4b3] bg-[#fdfbf7] text-[#9b6f1c]">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full border border-[#e5d4b3] bg-[#fdfbf7] text-[#9b6f1c] sm:h-9 sm:w-9">
               <Bike className="h-4 w-4" />
             </div>
           </div>
-          <div className="mt-2 text-3xl font-black text-[#2b2118]">
+          <div className="mt-1.5 text-2xl font-black text-[#2b2118] sm:mt-2 sm:text-3xl">
             {bikes.length}
           </div>
         </div>
 
-        <div className="glass-card rounded-2xl p-5">
+        <div className="glass-card rounded-2xl p-3.5 sm:p-5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#7a6855]">
-              Total Bike Views
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#7a6855] sm:text-xs">
+              Total Views
             </span>
-            <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e5d4b3] bg-[#fdfbf7] text-[#9b6f1c]">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full border border-[#e5d4b3] bg-[#fdfbf7] text-[#9b6f1c] sm:h-9 sm:w-9">
               <Eye className="h-4 w-4" />
             </div>
           </div>
-          <div className="mt-2 text-3xl font-black text-[#2b2118]">
+          <div className="mt-1.5 text-2xl font-black text-[#2b2118] sm:mt-2 sm:text-3xl">
             {totalViews.toLocaleString()}
           </div>
         </div>
 
-        <div className="glass-card rounded-2xl p-5">
+        <div className="glass-card rounded-2xl p-3.5 sm:p-5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#7a6855]">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#7a6855] sm:text-xs">
               In Stock
             </span>
-            <div className="flex h-9 w-9 items-center justify-center rounded-full border border-emerald-200 bg-emerald-50 text-emerald-700">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full border border-emerald-200 bg-emerald-50 text-emerald-700 sm:h-9 sm:w-9">
               <Check className="h-4 w-4" />
             </div>
           </div>
-          <div className="mt-2 text-3xl font-black text-emerald-700">
+          <div className="mt-1.5 text-2xl font-black text-emerald-700 sm:mt-2 sm:text-3xl">
             {inStockCount}
           </div>
         </div>
 
-        <div className="glass-card rounded-2xl p-5">
+        <div className="glass-card rounded-2xl p-3.5 sm:p-5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#7a6855]">
-              Featured Bikes
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#7a6855] sm:text-xs">
+              Featured
             </span>
-            <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e5d4b3] bg-[#fdfbf7] text-[#cfa246]">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full border border-[#e5d4b3] bg-[#fdfbf7] text-[#cfa246] sm:h-9 sm:w-9">
               <Star className="h-4 w-4" />
             </div>
           </div>
-          <div className="mt-2 text-3xl font-black text-[#9b6f1c]">
+          <div className="mt-1.5 text-2xl font-black text-[#9b6f1c] sm:mt-2 sm:text-3xl">
             {featuredCount}
           </div>
         </div>
       </div>
 
-      {/* Motorcycles Table */}
+      {/* Motorcycles Inventory */}
       <div className="glass-panel rounded-2xl">
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-t-2xl border-b border-[#eadfc9] bg-[#fdfbf7]/80 px-6 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-t-2xl border-b border-[#eadfc9] bg-[#fdfbf7]/80 px-4 py-3.5 sm:px-6 sm:py-4">
           <div>
-            <h1 className="text-lg font-black uppercase tracking-wide text-[#2b2118]">
+            <h1 className="text-base font-black uppercase tracking-wide text-[#2b2118] sm:text-lg">
               Motorcycle Inventory
             </h1>
-            <p className="text-xs text-[#7a6855]">
-              Manage showroom stock, featured highlights, and Telegram analytics
+            <p className="text-[11px] text-[#7a6855] sm:text-xs">
+              Manage showroom stock, featured highlights, and prices
             </p>
           </div>
           <Link
             href="/admin/bikes/new"
-            className="btn-gold inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-xs font-bold uppercase tracking-wider shadow-sm"
+            className="btn-gold inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wider shadow-sm sm:px-5"
           >
             <Plus className="h-4 w-4" />
             <span>Add Motorcycle</span>
@@ -274,7 +274,7 @@ export function AdminDashboardClient({
         </div>
 
         {/* Search & Filter Toolbar */}
-        <div className="flex flex-wrap items-center gap-2.5 border-b border-[#eadfc9] bg-white/60 px-6 py-3">
+        <div className="flex flex-wrap items-center gap-2 border-b border-[#eadfc9] bg-white/60 px-4 py-3 sm:gap-2.5 sm:px-6">
           <div className="relative min-w-[200px] flex-1">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#9b6f1c]" />
             <input
@@ -348,7 +348,91 @@ export function AdminDashboardClient({
           )}
         </div>
 
-        <div className="overflow-x-auto pb-16">
+        {/* Mobile Card List (zero horizontal scrolling) */}
+        <div className="divide-y divide-[#f1e8d7] pb-6 md:hidden">
+          {filteredBikes.length === 0 ? (
+            <div className="px-4 py-10 text-center text-sm text-[#7a6855]">
+              No motorcycles match your search or filter.
+            </div>
+          ) : (
+            filteredBikes.map((bike) => (
+              <div key={`mob-${bike.id}`} className="space-y-2.5 p-3.5">
+                <div className="flex items-start gap-3">
+                  <div className="h-14 w-20 shrink-0 overflow-hidden rounded-xl border border-[#eadfc9] bg-[#faf7f2]">
+                    {bike.primary_image_url && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={bike.primary_image_url}
+                        alt={bike.title}
+                        className="h-full w-full object-cover"
+                      />
+                    )}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="truncate text-sm font-bold text-[#2b2118]">
+                      {bike.title} ({bike.model_year})
+                    </div>
+                    <div className="text-[11px] text-[#7a6855]">
+                      {bike.brand_name} • {bike.category_name_en} • {bike.view_count} views
+                    </div>
+                    <div className="mt-1 text-sm font-extrabold text-[#9b6f1c]">
+                      {bike.show_price && bike.price_usd !== null
+                        ? `$${bike.price_usd.toLocaleString()}`
+                        : bike.price_label || "Contact"}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 pt-1">
+                  <StockStatusDropdown
+                    value={bike.stock_status}
+                    onChange={(next) => handleStockChange(bike.id, next)}
+                  />
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => handleToggleFeatured(bike.id, bike.is_featured)}
+                      className={`rounded-full border border-[#e3d4b7] bg-white p-1.5 transition ${
+                        bike.is_featured ? "text-[#cfa246]" : "text-[#c4b7a2]"
+                      }`}
+                      title="Toggle Featured"
+                    >
+                      <Star className="h-3.5 w-3.5" fill={bike.is_featured ? "currentColor" : "none"} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleTogglePublished(bike.id, bike.is_published)}
+                      className={`rounded-full border border-[#e3d4b7] bg-white p-1.5 transition ${
+                        bike.is_published ? "text-emerald-600" : "text-[#a89885]"
+                      }`}
+                      title="Toggle Published"
+                    >
+                      {bike.is_published ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
+                    </button>
+                    <Link
+                      href={`/admin/bikes/${bike.id}`}
+                      className="rounded-full border border-[#e3d4b7] bg-white p-1.5 text-[#5c4a38]"
+                      title="Edit"
+                    >
+                      <Edit className="h-3.5 w-3.5" />
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => handleDelete(bike.id, bike.title)}
+                      className="rounded-full border border-[#e3d4b7] bg-white p-1.5 text-red-600"
+                      title="Delete"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
+        {/* Desktop Table */}
+        <div className="hidden overflow-x-auto pb-16 md:block">
           <table className="w-full text-left text-sm">
             <thead className="border-b border-[#eadfc9] bg-[#f5efe4]/80 text-[11px] font-bold uppercase tracking-wider text-[#6b5844]">
               <tr>
