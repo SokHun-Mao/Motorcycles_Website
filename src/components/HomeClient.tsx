@@ -248,7 +248,7 @@ export function HomeClient({
       <section
         onMouseEnter={() => setHeroPaused(true)}
         onMouseLeave={() => setHeroPaused(false)}
-        className="font-hero relative min-h-[320px] overflow-hidden bg-[#f6efe2] pb-10 pt-3 sm:min-h-[500px] sm:pb-16 sm:pt-12"
+        className="font-hero relative min-h-[430px] overflow-hidden bg-[#f6efe2] pb-14 pt-6 sm:min-h-[500px] sm:pb-16 sm:pt-12"
       >
         {/* Crossfading background slides */}
         {heroSlides.map((slide, idx) => (
@@ -265,8 +265,8 @@ export function HomeClient({
         <div className="pointer-events-none absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#fdfbf7]/92 via-[#fdfbf7]/65 to-transparent sm:w-[58%] sm:from-[#fdfbf7]/95 sm:via-[#fdfbf7]/75 sm:to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#f6efe2] to-transparent sm:h-24" />
 
-        <div className="relative mx-auto flex min-h-[270px] max-w-[1560px] flex-col justify-between px-4 sm:min-h-[410px] sm:px-6 lg:px-10">
-          <div className="my-auto max-w-lg py-2 sm:py-6">
+        <div className="relative mx-auto flex min-h-[360px] max-w-[1560px] flex-col justify-between px-4 sm:min-h-[410px] sm:px-6 lg:px-10">
+          <div className="my-auto max-w-lg py-4 sm:py-6">
             <div className="space-y-2.5 sm:space-y-3">
               <div className="text-xs font-light uppercase italic tracking-[0.18em] text-[#9b6f1c] sm:text-xl">
                 {currentSlide.eyebrow}
