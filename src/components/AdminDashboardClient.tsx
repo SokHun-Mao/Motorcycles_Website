@@ -193,7 +193,7 @@ export function AdminDashboardClient({
   };
 
   return (
-    <div className="mx-auto max-w-7xl space-y-5 px-3 py-5 sm:space-y-8 sm:px-6 sm:py-8 lg:px-8">
+    <div className="mx-auto max-w-7xl space-y-5 px-3 pb-24 pt-5 sm:space-y-8 sm:px-6 sm:pt-8 lg:px-8 lg:pb-8">
       {/* Analytics Summary */}
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <div className="glass-card rounded-2xl p-3.5 sm:p-5">

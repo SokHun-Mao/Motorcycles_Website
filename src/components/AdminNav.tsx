@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Bike, Crown, ExternalLink, Layers, LogOut, Settings, Users } from "lucide-react";
+import { Bike, Crown, ExternalLink, Layers, LogOut, Plus, Settings, Users } from "lucide-react";
 
 export function AdminNav({ userEmail }: { userEmail: string }) {
   const pathname = usePathname();
@@ -15,10 +15,10 @@ export function AdminNav({ userEmail }: { userEmail: string }) {
   };
 
   const navItems = [
-    { href: "/admin", label: "Motorcycles", icon: Bike },
-    { href: "/admin/brands-categories", label: "Brands & Categories", icon: Layers },
-    { href: "/admin/settings", label: "Shop & Banners", icon: Settings },
-    { href: "/admin/users", label: "Staff & Security", icon: Users },
+    { href: "/admin", label: "Motorcycles", shortLabel: "Bikes", icon: Bike },
+    { href: "/admin/brands-categories", label: "Brands & Categories", shortLabel: "Brands", icon: Layers },
+    { href: "/admin/settings", label: "Shop & Banners", shortLabel: "Settings", icon: Settings },
+    { href: "/admin/users", label: "Staff & Security", shortLabel: "Staff", icon: Users },
   ];
 
   return (
@@ -87,29 +87,59 @@ export function AdminNav({ userEmail }: { userEmail: string }) {
         </div>
       </div>
 
-      {/* Mobile horizontal scrollable admin tabs */}
-      <nav className="flex gap-1.5 overflow-x-auto border-t border-[#efe4ce] px-3 py-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] lg:hidden">
-        {navItems.map((item) => {
-          const Icon = item.icon;
-          const active =
-            item.href === "/admin"
-              ? pathname === "/admin" || pathname?.startsWith("/admin/bikes")
-              : pathname?.startsWith(item.href);
-          return (
-            <Link
-              key={`mob-${item.href}`}
-              href={item.href}
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold transition ${
-                active
-                  ? "btn-gold shadow-sm"
-                  : "border border-[#e3d4b7]/70 bg-white/80 text-[#5c4a38]"
-              }`}
-            >
-              <Icon className="h-3.5 w-3.5" />
-              <span>{item.label}</span>
-            </Link>
-          );
-        })}
+      {/* Mobile Bottom Navigation Bar */}
+      <nav
+        aria-label="Admin bottom navigation"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-[#e5d4b3]/90 bg-[#fdfbf7]/95 shadow-[0_-4px_20px_rgba(155,111,28,0.08)] pb-[env(safe-area-inset-bottom)] lg:hidden"
+      >
+        <div className="mx-auto grid max-w-md grid-cols-5 items-center py-1.5">
+          {navItems.slice(0, 2).map((item) => {
+            const Icon = item.icon;
+            const active =
+              item.href === "/admin"
+                ? pathname === "/admin" || (pathname?.startsWith("/admin/bikes") && pathname !== "/admin/bikes/new")
+                : pathname?.startsWith(item.href);
+            return (
+              <Link
+                key={`bot-${item.href}`}
+                href={item.href}
+                className={`flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-bold transition focus:outline-none ${
+                  active ? "text-[#9b6f1c]" : "text-[#6b5844]"
+                }`}
+              >
+                <Icon className="h-5 w-5" />
+                <span>{item.shortLabel}</span>
+              </Link>
+            );
+          })}
+
+          <Link
+            href="/admin/bikes/new"
+            className="flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-bold text-[#9b6f1c] focus:outline-none"
+          >
+            <span className="btn-gold flex h-7 w-7 items-center justify-center rounded-full shadow-sm">
+              <Plus className="h-4 w-4" />
+            </span>
+            <span>Add</span>
+          </Link>
+
+          {navItems.slice(2).map((item) => {
+            const Icon = item.icon;
+            const active = pathname?.startsWith(item.href);
+            return (
+              <Link
+                key={`bot-${item.href}`}
+                href={item.href}
+                className={`flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-bold transition focus:outline-none ${
+                  active ? "text-[#9b6f1c]" : "text-[#6b5844]"
+                }`}
+              >
+                <Icon className="h-5 w-5" />
+                <span>{item.shortLabel}</span>
+              </Link>
+            );
+          })}
+        </div>
       </nav>
     </header>
   );
