@@ -405,7 +405,7 @@ export function CatalogClient({
         {/* Results Grid */}
         <div>
           {loading ? (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 xl:grid-cols-4">
               {Array.from({ length: 6 }).map((_, idx) => (
                 <div
                   key={idx}
@@ -432,7 +432,7 @@ export function CatalogClient({
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 xl:grid-cols-4">
                 {items.map((bike) => (
                   <BikeCard key={bike.id} bike={bike} settings={settings} />
                 ))}
@@ -461,7 +461,7 @@ export function CatalogClient({
           <h2 className="text-xl font-extrabold text-[#2b2118]">
             {locale === "km" ? "ម៉ូតូដែលទើបតែបានមើល" : "Recently Viewed"}
           </h2>
-          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-4 grid grid-cols-2 gap-2.5 sm:mt-5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
             {recentBikes.slice(0, 4).map((rb) => (
               <BikeCard key={rb.id} bike={rb} settings={settings} />
             ))}

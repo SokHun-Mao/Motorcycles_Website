@@ -506,14 +506,14 @@ export function HomeClient({
           </Link>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
+        <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-6 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
           {featuredBikes.slice(0, 5).map((bike) => (
             <BikeCard key={bike.id} bike={bike} settings={settings} />
           ))}
         </div>
 
         {allBikes.length > 5 && (
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
+          <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-8 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
             {allBikes.slice(5, 10).map((bike) => (
               <BikeCard key={bike.id} bike={bike} settings={settings} />
             ))}

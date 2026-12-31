@@ -473,7 +473,7 @@ export function BikeDetailClient({
       {relatedBikes.length > 0 && (
         <section className="mt-12">
           <h2 className="text-xl font-bold text-[#2b2118]">{t.relatedBikes}</h2>
-          <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-4 grid grid-cols-2 gap-2.5 sm:mt-5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
             {relatedBikes.map((rb) => (
               <BikeCard key={rb.id} bike={rb} settings={settings} />
             ))}
@@ -487,7 +487,7 @@ export function BikeDetailClient({
           <h2 className="text-xl font-bold text-[#2b2118]">
             {locale === "km" ? "ម៉ូតូដែលទើបតែបានមើល" : "Recently Viewed"}
           </h2>
-          <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-4 grid grid-cols-2 gap-2.5 sm:mt-5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
             {otherRecentBikes.map((rb) => (
               <BikeCard key={rb.id} bike={rb} settings={settings} />
             ))}

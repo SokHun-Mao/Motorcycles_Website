@@ -72,9 +72,9 @@ export function BikeCard({
   };
 
   return (
-    <div className="glass-card group flex flex-col overflow-hidden rounded-2xl p-3.5 text-center transition-all duration-200 hover:-translate-y-1 hover:border-[#cfa246] hover:shadow-md">
+    <div className="glass-card group flex flex-col overflow-hidden rounded-xl p-2 text-center transition-all duration-200 hover:-translate-y-1 hover:border-[#cfa246] hover:shadow-md sm:rounded-2xl sm:p-3.5">
       {/* Clickable Image + Top-Right Favorite Heart */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#faf7f2]">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-[#faf7f2] sm:rounded-xl">
         <Link href={`/bikes/${bike.slug}`} className="block h-full w-full">
           {bike.primary_image_url ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -95,41 +95,41 @@ export function BikeCard({
           type="button"
           onClick={() => toggleSaved(bike)}
           aria-label={saved ? "Remove from favorites" : "Save to favorites"}
-          className={`absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full border border-white/60 backdrop-blur-md transition ${
+          className={`absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full border border-white/60 backdrop-blur-md transition sm:right-2.5 sm:top-2.5 sm:h-8 sm:w-8 ${
             saved
               ? "bg-white/90 text-red-500 shadow-sm"
               : "bg-black/30 text-white hover:bg-white/85 hover:text-red-500"
           }`}
         >
-          <Heart className="h-4 w-4" fill={saved ? "currentColor" : "none"} />
+          <Heart className="h-3.5 w-3.5 sm:h-4 sm:w-4" fill={saved ? "currentColor" : "none"} />
         </button>
       </div>
 
       {/* Title, Condition, Gold Price & 2 Action Buttons */}
-      <div className="mt-3 flex flex-1 flex-col items-center">
+      <div className="mt-2 flex flex-1 flex-col items-center sm:mt-3">
         <Link href={`/bikes/${bike.slug}`} className="w-full">
-          <h3 className="line-clamp-1 text-sm font-bold text-[#2b2118] hover:text-[#9b6f1c]">
+          <h3 className="line-clamp-1 text-xs font-bold text-[#2b2118] hover:text-[#9b6f1c] sm:text-sm">
             {bike.title} ({bike.model_year})
           </h3>
         </Link>
 
-        <p className="mt-1 text-[11px] text-[#7a6855]">
+        <p className="mt-0.5 line-clamp-1 text-[10px] text-[#7a6855] sm:mt-1 sm:text-[11px]">
           {getConditionLabel(bike.condition, locale)} •{" "}
           {getPaperworkLabel(bike.paperwork, locale)}
           {bike.specs?.displacement_cc ? ` • ${bike.specs.displacement_cc}cc` : ""}
         </p>
 
-        <div className="mt-2 text-base font-extrabold text-[#9b6f1c]">
+        <div className="mt-1 text-sm font-extrabold text-[#9b6f1c] sm:mt-2 sm:text-base">
           {priceDisplay}
         </div>
 
-        <div className="mt-auto grid w-full grid-cols-2 gap-2 pt-3">
+        <div className="mt-auto grid w-full grid-cols-2 gap-1.5 pt-2 sm:gap-2 sm:pt-3">
           <Link
             href={`/bikes/${bike.slug}`}
-            className="inline-flex items-center justify-center gap-0.5 rounded-full border border-[#dfd0b3] bg-white/80 py-1.5 text-[11px] font-bold uppercase tracking-wide text-[#4a3b2c] transition hover:border-[#cfa246] hover:text-[#9b6f1c]"
+            className="inline-flex items-center justify-center gap-0.5 truncate rounded-full border border-[#dfd0b3] bg-white/80 px-1 py-1 text-[10px] font-bold uppercase tracking-wide text-[#4a3b2c] transition hover:border-[#cfa246] hover:text-[#9b6f1c] sm:py-1.5 sm:text-[11px]"
           >
-            <span>{t.viewDetails}</span>
-            <ChevronRight className="h-3 w-3" />
+            <span className="truncate">{t.viewDetails}</span>
+            <ChevronRight className="hidden h-3 w-3 shrink-0 sm:inline" />
           </Link>
 
           <a
@@ -137,9 +137,9 @@ export function BikeCard({
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleTelegramClick}
-            className="btn-gold inline-flex items-center justify-center gap-1 rounded-full py-1.5 text-[11px] font-bold uppercase tracking-wide shadow-sm"
+            className="btn-gold inline-flex items-center justify-center gap-1 rounded-full px-1 py-1 text-[10px] font-bold uppercase tracking-wide shadow-sm sm:py-1.5 sm:text-[11px]"
           >
-            <Send className="h-3 w-3" />
+            <Send className="h-2.5 w-2.5 shrink-0 sm:h-3 sm:w-3" />
             <span>Telegram</span>
           </a>
         </div>
