@@ -240,10 +240,10 @@ export function HomeClient({
 
   return (
     <div className="relative overflow-hidden pb-16">
-      {/* Ambient glowing gold orbs so frosted glass panels visibly refract light */}
-      <div className="pointer-events-none absolute left-[-8%] top-[560px] h-[420px] w-[420px] rounded-full bg-[#cfa246]/25 blur-[110px]" />
-      <div className="pointer-events-none absolute right-[-6%] top-[900px] h-[460px] w-[460px] rounded-full bg-[#b48327]/20 blur-[120px]" />
-      <div className="pointer-events-none absolute left-[25%] top-[1450px] h-[380px] w-[520px] rounded-full bg-[#e5c98b]/30 blur-[110px]" />
+      {/* Ambient glowing gold orbs on desktop only so mobile stays fast and crisp */}
+      <div className="pointer-events-none absolute left-[-8%] top-[560px] hidden h-[420px] w-[420px] rounded-full bg-[#cfa246]/25 blur-[90px] md:block" />
+      <div className="pointer-events-none absolute right-[-6%] top-[900px] hidden h-[460px] w-[460px] rounded-full bg-[#b48327]/20 blur-[100px] md:block" />
+      <div className="pointer-events-none absolute left-[25%] top-[1450px] hidden h-[380px] w-[520px] rounded-full bg-[#e5c98b]/30 blur-[90px] md:block" />
       {/* 1. Full-Width Sunlit Showroom Auto-Carousel Hero */}
       <section
         onMouseEnter={() => setHeroPaused(true)}
@@ -398,7 +398,7 @@ export function HomeClient({
                   />
                 </div>
                 <div
-                  className={`flex shrink-0 bg-white/40 backdrop-blur-md ${
+                  className={`flex shrink-0 bg-white/85 sm:bg-white/60 sm:backdrop-blur-sm ${
                     isFifth
                       ? "flex-1 items-center justify-between px-4 py-3 sm:w-full sm:flex-col sm:justify-center sm:p-3.5"
                       : "flex-col items-center p-2.5 sm:p-3.5"

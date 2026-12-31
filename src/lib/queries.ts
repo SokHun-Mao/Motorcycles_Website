@@ -58,6 +58,7 @@ async function fetchBackend<T>(path: string, revalidateSeconds = 60): Promise<T>
       const res = await fetch(`${baseUrl}${path}`, {
         next: revalidateSeconds > 0 ? { revalidate: revalidateSeconds } : undefined,
         cache: revalidateSeconds === 0 ? "no-store" : undefined,
+        signal: AbortSignal.timeout(5000),
       });
       if (res.ok) {
         return (await res.json()) as Promise<T>;

@@ -23,7 +23,7 @@ export function Footer({ settings }: { settings: ShopSettings }) {
       : settings.address_en || settings.address_km;
 
   return (
-    <footer className="relative border-t border-white/70 bg-white/55 text-[#4a3b2c] backdrop-blur-xl">
+    <footer className="relative border-t border-white/70 bg-[#fdfbf7]/90 text-[#4a3b2c] md:bg-white/65 md:backdrop-blur-md">
       <div className="mx-auto max-w-[1560px] px-4 py-8 sm:px-6 sm:py-12 lg:px-10">
         <div className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-4 md:gap-8">
           {/* Row 1 on mobile: Brand & Icon-Only Social Links */}

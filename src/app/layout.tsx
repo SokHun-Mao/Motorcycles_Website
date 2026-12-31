@@ -58,7 +58,7 @@ export default async function RootLayout({
       lang={locale}
       className={`${jakarta.variable} ${outfit.variable} ${kantumruy.variable}`}
     >
-      <body className="min-h-screen flex flex-col antialiased bg-slate-50 text-slate-900">
+      <body className="min-h-screen flex flex-col antialiased bg-[#f6efe2] text-[#2b2118]">
         <LocaleProvider initialLocale={locale}>
           <SavedBikesProvider>
             <Navbar settings={settings} />

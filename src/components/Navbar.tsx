@@ -44,7 +44,7 @@ export function Navbar({ settings }: { settings: ShopSettings }) {
 
   return (
     <>
-    <header className="sticky top-0 z-40 border-b border-white/70 bg-white/70 shadow-sm shadow-[#9b6f1c]/5 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-white/70 bg-[#fdfbf7]/95 shadow-sm shadow-[#9b6f1c]/5 md:bg-white/80 md:backdrop-blur-md">
       <div className="mx-auto flex max-w-[1560px] items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3 lg:px-10">
         {/* Left Gold Emblem Logo */}
         <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-2.5">
