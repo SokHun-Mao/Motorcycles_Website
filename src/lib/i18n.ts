@@ -210,7 +210,9 @@ export function buildTelegramUrl(params: {
   const { settings, bike, selectedColorName, bikeUrl, installmentSummary, direct } = params;
   const conditionKm = getConditionLabel(bike.condition, "km");
   const paperworkKm = getPaperworkLabel(bike.paperwork, "km");
-  const priceText = formatBikePrice(bike.price_usd, bike.show_price, bike.price_label, "km");
+  const priceText = direct
+    ? "សូមសាកសួរតម្លៃផ្ទាល់"
+    : formatBikePrice(bike.price_usd, bike.show_price, bike.price_label, "km");
 
   let message = settings.telegram_template
     .replaceAll("{title}", bike.title)
