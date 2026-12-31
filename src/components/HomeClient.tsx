@@ -320,7 +320,7 @@ export function HomeClient({
       </section>
 
       {/* 2. Floating 5-Item Frosted Glass Trust Bar (Clean 2-col + centered 5th on mobile, 5-col grid on desktop) */}
-      <section className="relative z-10 mx-auto -mt-5 max-w-[1440px] px-3 sm:mt-6 sm:px-6 lg:mt-8 lg:px-10">
+      <section className="relative z-10 mx-auto -mt-5 max-w-[1440px] px-3 sm:-mt-3 sm:px-6 lg:-mt-4 lg:px-10">
         <div className="glass-panel grid grid-cols-2 gap-x-3 gap-y-2.5 rounded-2xl px-3.5 py-3 sm:grid-cols-3 sm:gap-4 sm:px-5 sm:py-5 lg:grid-cols-5">
           {trustItems.map((item, idx) => {
             const Icon = item.icon;
