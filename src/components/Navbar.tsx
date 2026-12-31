@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Crown, Heart, Home, LayoutGrid, Phone, Search, Send, Trash2, X } from "lucide-react";
+import { Heart, Home, LayoutGrid, Phone, Search, Send, Trash2, X } from "lucide-react";
 import { useState } from "react";
 import { useLocale } from "./LocaleProvider";
 import { getContactTelegramUrl } from "@/lib/i18n";
@@ -45,10 +45,15 @@ export function Navbar({ settings }: { settings: ShopSettings }) {
     <>
     <header className="sticky top-0 z-40 border-b border-white/70 bg-[#fdfbf7]/95 shadow-sm shadow-[#9b6f1c]/5 md:bg-white/80 md:backdrop-blur-md">
       <div className="mx-auto flex max-w-[1560px] items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3 lg:px-10">
-        {/* Left Gold Emblem Logo */}
+        {/* Left MotoShop Brand Logo */}
         <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-2.5">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#cfa246]/50 bg-gradient-to-br from-[#f7ecd2] to-[#e5c98b] text-[#8c6214] shadow-sm sm:h-10 sm:w-10">
-            <Crown className="h-4 w-4 sm:h-5 sm:w-5" />
+          <div className="flex h-8 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#cfa246]/45 bg-white p-0.5 shadow-sm sm:h-10 sm:w-16">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/logo-motoshop.png"
+              alt={settings.shop_name}
+              className="h-full w-full object-contain"
+            />
           </div>
           <div className="min-w-0 leading-tight">
             <div className="truncate text-[11px] font-black uppercase tracking-normal text-[#9b6f1c] sm:text-base sm:tracking-wide">

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUp, Clock, Crown, MapPin, Phone, Send } from "lucide-react";
+import { ArrowUp, Clock, MapPin, Phone, Send } from "lucide-react";
 import { useLocale } from "./LocaleProvider";
 import { getContactTelegramUrl } from "@/lib/i18n";
 import type { ShopSettings } from "@/lib/types";
@@ -29,8 +29,13 @@ export function Footer({ settings }: { settings: ShopSettings }) {
           {/* Row 1 on mobile: Brand & Icon-Only Social Links */}
           <div className="col-span-2 space-y-3 md:col-span-1">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#cfa246]/50 bg-gradient-to-br from-[#f7ecd2] to-[#e5c98b] text-[#8c6214] shadow-sm">
-                <Crown className="h-4 w-4" />
+              <div className="flex h-9 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#cfa246]/45 bg-white p-0.5 shadow-sm">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/logo-motoshop.png"
+                  alt={settings.shop_name}
+                  className="h-full w-full object-contain"
+                />
               </div>
               <div>
                 <h3 className="text-sm font-black uppercase tracking-wide text-[#9b6f1c]">

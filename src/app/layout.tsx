@@ -40,6 +40,22 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description:
       "Browse new and used motorcycles in Cambodia. Inspect full technical specs, colors, and inquire directly via Telegram.",
+    manifest: "/manifest.webmanifest",
+    icons: {
+      icon: [
+        { url: "/favicon.ico", sizes: "any" },
+        { url: "/icons/icon-192.png", type: "image/png", sizes: "192x192" },
+        { url: "/icons/icon-512.png", type: "image/png", sizes: "512x512" },
+      ],
+      apple: [
+        { url: "/icons/apple-icon.png", sizes: "180x180", type: "image/png" },
+      ],
+    },
+    appleWebApp: {
+      capable: true,
+      title: "MotoShop",
+      statusBarStyle: "default",
+    },
   };
 }
 
