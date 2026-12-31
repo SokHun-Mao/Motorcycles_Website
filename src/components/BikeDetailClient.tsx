@@ -144,7 +144,7 @@ export function BikeDetailClient({
   const activeImage = images[activeImageIdx]?.image_url || bike.primary_image_url;
 
   return (
-    <div className="mx-auto max-w-[1560px] px-4 pb-28 pt-6 sm:px-6 lg:px-10 lg:pb-16">
+    <div className="mx-auto max-w-[1560px] overflow-x-hidden px-4 pb-28 pt-6 sm:px-6 lg:px-10 lg:pb-16">
       <Link
         href="/bikes"
         className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-slate-900"
@@ -153,9 +153,9 @@ export function BikeDetailClient({
         <span>{t.backToCatalog}</span>
       </Link>
 
-      <div className="mt-5 grid gap-8 lg:grid-cols-12">
+      <div className="mt-5 grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-12">
         {/* Left: Image Gallery */}
-        <div className="space-y-3 lg:col-span-7">
+        <div className="min-w-0 space-y-3 lg:col-span-7">
           <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-slate-200 bg-slate-100 shadow-sm">
             {activeImage ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -199,8 +199,8 @@ export function BikeDetailClient({
         </div>
 
         {/* Right: Summary & Actions */}
-        <div className="space-y-6 lg:col-span-5">
-          <div className="glass-panel rounded-3xl p-6">
+        <div className="min-w-0 space-y-6 lg:col-span-5">
+          <div className="glass-panel rounded-3xl p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#9b6f1c]">
                 <span>{bike.brand_name}</span>
