@@ -247,7 +247,7 @@ export function HomeClient({
       <section
         onMouseEnter={() => setHeroPaused(true)}
         onMouseLeave={() => setHeroPaused(false)}
-        className="font-hero relative min-h-[520px] overflow-hidden bg-[#f6efe2] pb-20 pt-10 sm:min-h-[580px] sm:pb-24 sm:pt-14"
+        className="font-hero relative min-h-[430px] overflow-hidden bg-[#f6efe2] pb-16 pt-6 sm:min-h-[580px] sm:pb-24 sm:pt-14"
       >
         {/* Crossfading background slides */}
         {heroSlides.map((slide, idx) => (
@@ -256,27 +256,29 @@ export function HomeClient({
             key={slide.id}
             src={slide.image}
             alt={slide.titleTop}
-            className={`absolute inset-0 h-full w-full object-cover object-right transition-opacity duration-700 ${
+            className={`absolute inset-0 h-full w-full object-cover object-center sm:object-right transition-opacity duration-700 ${
               idx === heroIndex ? "opacity-100" : "pointer-events-none opacity-0"
             }`}
           />
         ))}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#fdfbf7]/95 via-[#fdfbf7]/75 to-transparent sm:w-[58%]" />
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#f6efe2] to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#fdfbf7]/95 via-[#fdfbf7]/85 to-[#fdfbf7]/30 sm:w-[58%] sm:via-[#fdfbf7]/75 sm:to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#f6efe2] to-transparent sm:h-24" />
 
-        <div className="relative mx-auto flex min-h-[420px] max-w-[1560px] flex-col justify-between px-4 sm:min-h-[460px] sm:px-6 lg:px-10">
-          <div className="my-auto max-w-lg py-6">
-            <div className="space-y-3">
-              <div className="text-base font-light uppercase italic tracking-[0.18em] text-[#9b6f1c] sm:text-xl">
+        <div className="relative mx-auto flex min-h-[360px] max-w-[1560px] flex-col justify-between px-4 sm:min-h-[460px] sm:px-6 lg:px-10">
+          <div className="my-auto max-w-lg py-4 sm:py-6">
+            <div className="space-y-2.5 sm:space-y-3">
+              <div className="text-xs font-light uppercase italic tracking-[0.18em] text-[#9b6f1c] sm:text-xl">
                 {currentSlide.eyebrow}
               </div>
-              <h1 className="text-4xl font-black uppercase leading-[1.08] tracking-tight sm:text-5xl">
+              <h1 className="text-3xl font-black uppercase leading-[1.1] tracking-tight sm:text-5xl">
                 <span className="text-gold-gradient block">
                   {currentSlide.titleTop}
                 </span>
-                <span className="text-[#2b2118] block">
-                  {currentSlide.titleBottom}
-                </span>
+                {currentSlide.titleBottom && (
+                  <span className="text-[#2b2118] block">
+                    {currentSlide.titleBottom}
+                  </span>
+                )}
               </h1>
               <p className="pt-1 text-xs font-bold uppercase tracking-[0.08em] text-[#2b2118] sm:text-sm line-clamp-2">
                 {currentSlide.sub}
@@ -320,12 +322,17 @@ export function HomeClient({
       </section>
 
       {/* 2. Floating 5-Item Frosted Glass Trust Bar */}
-      <section className="relative z-10 mx-auto -mt-10 max-w-[1440px] px-4 sm:px-6 lg:px-10">
-        <div className="glass-panel grid grid-cols-2 gap-4 rounded-2xl px-5 py-5 sm:grid-cols-3 lg:grid-cols-5">
-          {trustItems.map((item) => {
+      <section className="relative z-10 mx-auto -mt-8 max-w-[1440px] px-4 sm:-mt-10 sm:px-6 lg:px-10">
+        <div className="glass-panel grid grid-cols-2 gap-3.5 rounded-2xl px-4 py-4 sm:grid-cols-3 sm:gap-4 sm:px-5 sm:py-5 lg:grid-cols-5">
+          {trustItems.map((item, idx) => {
             const Icon = item.icon;
             return (
-              <div key={item.title} className="flex items-center gap-3">
+              <div
+                key={item.title}
+                className={`flex items-center gap-2.5 sm:gap-3 ${
+                  idx === 4 ? "col-span-2 sm:col-span-1" : ""
+                }`}
+              >
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#e5d4b3] bg-[#fdfbf7] text-[#9b6f1c]">
                   <Icon className="h-5 w-5" />
                 </div>
@@ -351,7 +358,7 @@ export function HomeClient({
           <span className="h-px flex-1 max-w-[120px] bg-gradient-to-l from-transparent to-[#cfa246]" />
         </div>
 
-        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 lg:items-end">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5 lg:items-end">
           {categories.map((cat, idx) => {
             const photo =
               cat.icon_url ||
@@ -368,7 +375,9 @@ export function HomeClient({
               <Link
                 key={cat.id}
                 href={`/bikes?category=${cat.slug}`}
-                className={`glass-card group flex flex-col overflow-hidden rounded-2xl text-center transition duration-300 hover:-translate-y-1 hover:border-[#cfa246] hover:shadow-md ${peakHeight}`}
+                className={`glass-card group flex flex-col overflow-hidden rounded-2xl text-center transition duration-300 hover:-translate-y-1 hover:border-[#cfa246] hover:shadow-md ${
+                  idx === 4 ? "col-span-2 sm:col-span-1" : ""
+                } ${peakHeight}`}
               >
                 <div className="aspect-[4/3] w-full overflow-hidden bg-[#f5efe2] lg:aspect-auto lg:min-h-0 lg:flex-1">
                   {/* eslint-disable-next-line @next/next/no-img-element */}

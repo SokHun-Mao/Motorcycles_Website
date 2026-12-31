@@ -220,7 +220,7 @@ export function BikeDetailClient({
                   type="button"
                   onMouseEnter={() => setActiveImageIdx(idx)}
                   onClick={() => setActiveImageIdx(idx)}
-                  className={`relative h-20 w-24 shrink-0 overflow-hidden rounded-xl border-2 transition ${
+                  className={`relative h-16 w-20 shrink-0 overflow-hidden rounded-xl border-2 transition sm:h-20 sm:w-24 ${
                     idx === activeImageIdx
                       ? "border-[#cfa246] ring-2 ring-[#cfa246]/30"
                       : "border-white/80 opacity-75 hover:opacity-100"
@@ -496,22 +496,34 @@ export function BikeDetailClient({
       )}
 
       {/* Sticky Mobile Bottom Bar */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/70 bg-white/75 px-4 py-3 backdrop-blur-xl lg:hidden">
-        <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
-          <div>
-            <div className="text-xs font-medium text-slate-500 line-clamp-1">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#e8decb] bg-[#fdfbf7]/95 px-4 py-2.5 shadow-[0_-6px_24px_rgba(155,111,28,0.12)] backdrop-blur-xl lg:hidden">
+        <div className="mx-auto flex max-w-lg items-center justify-between gap-2.5">
+          <div className="min-w-0 flex-1">
+            <div className="truncate text-xs font-semibold text-[#5c4a38]">
               {bike.title}
             </div>
-            <div className="text-base font-black text-red-600">{priceDisplay}</div>
+            <div className="text-base font-black text-[#9b6f1c]">{priceDisplay}</div>
           </div>
+          <button
+            type="button"
+            onClick={() => toggleSaved(bike)}
+            aria-label={saved ? "Remove from favorites" : "Save to favorites"}
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition ${
+              saved
+                ? "border-red-200 bg-red-50 text-red-500"
+                : "border-[#e3d4b7] bg-white text-[#6b5844]"
+            }`}
+          >
+            <Heart className="h-4 w-4" fill={saved ? "currentColor" : "none"} />
+          </button>
           <a
             href={telegramHref}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackInquiry("telegram", "sticky_bar")}
-            className="btn-gold inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-xs font-bold uppercase tracking-wider shadow-sm"
+            className="btn-gold inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-bold uppercase tracking-wider shadow-sm"
           >
-            <Send className="h-4 w-4" />
+            <Send className="h-3.5 w-3.5" />
             <span>{t.sendToTelegram}</span>
           </a>
         </div>

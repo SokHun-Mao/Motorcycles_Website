@@ -256,18 +256,18 @@ export function CatalogClient({
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex w-full items-center gap-2.5 sm:w-auto">
           <LuxurySelect
             value={filters.sort}
             options={sortOptions}
             onChange={(val) => applyFilters({ ...filters, sort: val })}
-            className="min-w-[200px]"
+            className="flex-1 sm:min-w-[200px] sm:flex-initial"
           />
 
           <button
             type="button"
             onClick={() => setShowFilters(!showFilters)}
-            className="inline-flex items-center gap-2 rounded-full border border-[#e3d4b7] bg-white/80 px-4 py-2.5 text-sm font-semibold text-[#2b2118] shadow-sm backdrop-blur-md hover:border-[#cfa246] lg:hidden"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#e3d4b7] bg-white/80 px-4 py-2 text-xs font-bold text-[#2b2118] shadow-sm backdrop-blur-md hover:border-[#cfa246] lg:hidden"
           >
             <SlidersHorizontal className="h-4 w-4 text-[#9b6f1c]" />
             <span>{locale === "km" ? "តម្រង" : "Filters"}</span>

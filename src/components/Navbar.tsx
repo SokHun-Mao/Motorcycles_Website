@@ -46,15 +46,15 @@ export function Navbar({ settings }: { settings: ShopSettings }) {
     <header className="sticky top-0 z-40 border-b border-white/70 bg-white/70 shadow-sm shadow-[#9b6f1c]/5 backdrop-blur-xl">
       <div className="mx-auto flex max-w-[1560px] items-center justify-between px-4 py-3 sm:px-6 lg:px-10">
         {/* Left Gold Emblem Logo */}
-        <Link href="/" className="flex items-center gap-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#cfa246]/50 bg-gradient-to-br from-[#f7ecd2] to-[#e5c98b] text-[#8c6214] shadow-sm">
-            <Crown className="h-5 w-5" />
+        <Link href="/" className="flex items-center gap-2 sm:gap-2.5">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#cfa246]/50 bg-gradient-to-br from-[#f7ecd2] to-[#e5c98b] text-[#8c6214] shadow-sm sm:h-10 sm:w-10">
+            <Crown className="h-4 w-4 sm:h-5 sm:w-5" />
           </div>
           <div className="leading-tight">
-            <div className="text-sm font-black uppercase tracking-wide text-[#9b6f1c] sm:text-base">
+            <div className="max-w-[135px] truncate text-xs font-black uppercase tracking-wide text-[#9b6f1c] sm:max-w-none sm:text-base">
               {settings.shop_name}
             </div>
-            <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7a6855]">
+            <div className="hidden text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7a6855] sm:block">
               LUXURY MOTO SHOWROOM
             </div>
           </div>
@@ -129,7 +129,7 @@ export function Navbar({ settings }: { settings: ShopSettings }) {
           <button
             type="button"
             onClick={() => setSavedOpen(true)}
-            className="relative flex h-9 w-9 items-center justify-center rounded-full border border-white/80 bg-white/75 text-[#6b5844] shadow-sm backdrop-blur-md transition hover:border-[#cfa246] hover:bg-white hover:text-red-500"
+            className="relative flex h-8 w-8 items-center justify-center rounded-full border border-white/80 bg-white/75 text-[#6b5844] shadow-sm backdrop-blur-md transition hover:border-[#cfa246] hover:bg-white hover:text-red-500 sm:h-9 sm:w-9"
             aria-label="Saved motorcycles"
             title={locale === "km" ? "ម៉ូតូដែលចូលចិត្ត" : "Saved Bikes"}
           >
@@ -148,7 +148,7 @@ export function Navbar({ settings }: { settings: ShopSettings }) {
           <button
             type="button"
             onClick={() => setSearchOpen(!searchOpen)}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/80 bg-white/75 text-[#6b5844] shadow-sm backdrop-blur-md transition hover:border-[#b48327] hover:bg-white hover:text-[#9b6f1c]"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/80 bg-white/75 text-[#6b5844] shadow-sm backdrop-blur-md transition hover:border-[#b48327] hover:bg-white hover:text-[#9b6f1c] sm:h-9 sm:w-9"
             aria-label="Search motorcycles"
           >
             <Search className="h-4 w-4" />
@@ -158,7 +158,7 @@ export function Navbar({ settings }: { settings: ShopSettings }) {
             href={`https://t.me/${tgUsername}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-gold flex h-9 w-9 items-center justify-center rounded-full shadow-sm"
+            className="btn-gold hidden h-9 w-9 items-center justify-center rounded-full shadow-sm sm:flex"
             aria-label="Chat on Telegram"
             title="Telegram"
           >
@@ -168,7 +168,7 @@ export function Navbar({ settings }: { settings: ShopSettings }) {
           {settings.phone_primary && (
             <a
               href={`tel:${settings.phone_primary}`}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/80 bg-white/75 text-[#9b6f1c] shadow-sm backdrop-blur-md transition hover:border-[#cfa246] hover:bg-[#fdf6e4]"
+              className="hidden h-9 w-9 items-center justify-center rounded-full border border-white/80 bg-white/75 text-[#9b6f1c] shadow-sm backdrop-blur-md transition hover:border-[#cfa246] hover:bg-[#fdf6e4] sm:flex"
               aria-label={`Call ${settings.phone_primary}`}
               title={settings.phone_primary}
             >
