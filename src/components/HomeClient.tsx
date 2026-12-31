@@ -245,25 +245,25 @@ export function HomeClient({
       <section
         onMouseEnter={() => setHeroPaused(true)}
         onMouseLeave={() => setHeroPaused(false)}
-        className="font-hero relative overflow-hidden bg-[#f6efe2] pb-8 pt-4 sm:min-h-[500px] sm:pb-16 sm:pt-12"
+        className="font-hero relative min-h-[430px] overflow-hidden bg-[#f6efe2] pb-12 pt-6 sm:min-h-[500px] sm:pb-16 sm:pt-12"
       >
-        {/* Desktop: Crossfading full-bleed background slides */}
+        {/* Crossfading full-bleed background slides */}
         {heroSlides.map((slide, idx) => (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             key={slide.id}
             src={slide.image}
             alt={slide.titleTop}
-            className={`pointer-events-none absolute inset-0 hidden h-full w-full object-cover object-right transition-opacity duration-700 sm:block ${
+            className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-[78%_center] sm:object-right transition-opacity duration-700 ${
               idx === heroIndex ? "opacity-100" : "opacity-0"
             }`}
           />
         ))}
-        <div className="pointer-events-none absolute inset-y-0 left-0 hidden sm:block sm:w-[58%] sm:bg-gradient-to-r sm:from-[#fdfbf7]/95 sm:via-[#fdfbf7]/75 sm:to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 hidden h-24 bg-gradient-to-t from-[#f6efe2] to-transparent sm:block" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#fdfbf7]/92 via-[#fdfbf7]/58 to-transparent sm:w-[58%] sm:from-[#fdfbf7]/95 sm:via-[#fdfbf7]/75 sm:to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#f6efe2] to-transparent sm:h-24" />
 
-        <div className="relative mx-auto flex max-w-[1560px] flex-col justify-between px-4 sm:min-h-[410px] sm:px-6 lg:px-10">
-          <div className="my-auto max-w-lg py-2 sm:py-6">
+        <div className="relative mx-auto flex min-h-[360px] max-w-[1560px] flex-col justify-between px-4 sm:min-h-[410px] sm:px-6 lg:px-10">
+          <div className="my-auto max-w-lg py-4 sm:py-6">
             <div className="space-y-2.5 sm:space-y-3">
               <div className="text-xs font-light uppercase italic tracking-[0.18em] text-[#9b6f1c] sm:text-xl">
                 {currentSlide.eyebrow}
@@ -296,21 +296,6 @@ export function HomeClient({
             </div>
           </div>
 
-          {/* Mobile: Full uncropped motorcycle showcase card */}
-          <div className="relative mt-4 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#cfa246]/35 bg-[#efe4ce] shadow-md sm:hidden">
-            {heroSlides.map((slide, idx) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                key={`mob-${slide.id}`}
-                src={slide.image}
-                alt={slide.titleTop}
-                className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ${
-                  idx === heroIndex ? "opacity-100" : "pointer-events-none opacity-0"
-                }`}
-              />
-            ))}
-          </div>
-
           {/* Centered Pagination Dots inside Frosted Glass Pill */}
           {heroSlides.length > 1 && (
             <div className="flex justify-center pt-3">
@@ -335,7 +320,7 @@ export function HomeClient({
       </section>
 
       {/* 2. Floating 5-Item Frosted Glass Trust Bar (Clean 2-col + centered 5th on mobile, 5-col grid on desktop) */}
-      <section className="relative z-10 mx-auto -mt-2 max-w-[1440px] px-3 sm:mt-6 sm:px-6 lg:mt-8 lg:px-10">
+      <section className="relative z-10 mx-auto -mt-5 max-w-[1440px] px-3 sm:mt-6 sm:px-6 lg:mt-8 lg:px-10">
         <div className="glass-panel grid grid-cols-2 gap-x-3 gap-y-2.5 rounded-2xl px-3.5 py-3 sm:grid-cols-3 sm:gap-4 sm:px-5 sm:py-5 lg:grid-cols-5">
           {trustItems.map((item, idx) => {
             const Icon = item.icon;
