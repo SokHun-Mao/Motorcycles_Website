@@ -260,7 +260,7 @@ export function Navbar({ settings }: { settings: ShopSettings }) {
           <div className="mx-auto grid max-w-md grid-cols-5 items-center py-1.5">
             <Link
               href="/"
-              className={`flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-bold transition ${
+              className={`flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-bold transition focus:outline-none ${
                 pathname === "/" ? "text-[#9b6f1c]" : "text-[#6b5844]"
               }`}
             >
@@ -270,7 +270,7 @@ export function Navbar({ settings }: { settings: ShopSettings }) {
 
             <Link
               href="/bikes"
-              className={`flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-bold transition ${
+              className={`flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-bold transition focus:outline-none ${
                 pathname === "/bikes" ? "text-[#9b6f1c]" : "text-[#6b5844]"
               }`}
             >

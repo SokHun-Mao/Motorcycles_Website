@@ -262,11 +262,11 @@ export function HomeClient({
             }`}
           />
         ))}
-        <div className="pointer-events-none absolute inset-0 bg-[#fdfbf7]/68 sm:inset-y-0 sm:left-0 sm:right-auto sm:w-[58%] sm:bg-transparent sm:bg-gradient-to-r sm:from-[#fdfbf7]/95 sm:via-[#fdfbf7]/75 sm:to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#fdfbf7]/92 via-[#fdfbf7]/65 to-transparent sm:w-[58%] sm:from-[#fdfbf7]/95 sm:via-[#fdfbf7]/75 sm:to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#f6efe2] to-transparent sm:h-24" />
 
         <div className="relative mx-auto flex min-h-[360px] max-w-[1560px] flex-col justify-between px-4 sm:min-h-[410px] sm:px-6 lg:px-10">
-          <div className="mx-auto my-auto max-w-lg py-4 text-center sm:mx-0 sm:py-6 sm:text-left">
+          <div className="my-auto max-w-lg py-4 sm:py-6">
             <div className="space-y-2.5 sm:space-y-3">
               <div className="text-xs font-light uppercase italic tracking-[0.18em] text-[#9b6f1c] sm:text-xl">
                 {currentSlide.eyebrow}
@@ -284,10 +284,10 @@ export function HomeClient({
               <p className="pt-1 text-xs font-bold uppercase tracking-[0.08em] text-[#2b2118] sm:text-sm line-clamp-2">
                 {currentSlide.sub}
               </p>
-              <p className="mx-auto max-w-md text-xs font-medium leading-relaxed text-[#3d2e1e] sm:mx-0 sm:text-sm">
+              <p className="max-w-md text-xs font-medium leading-relaxed text-[#3d2e1e] sm:text-sm">
                 {t.heroSubtitle}
               </p>
-              <div className="flex justify-center pt-3 sm:justify-start">
+              <div className="pt-3">
                 <Link
                   href={currentSlide.href}
                   className="btn-gold inline-flex items-center gap-2 rounded-full px-7 py-2.5 text-xs font-bold uppercase tracking-wider shadow-md"
