@@ -50,7 +50,7 @@ export function Footer({ settings }: { settings: ShopSettings }) {
             {/* Icon-Only Socials: Telegram, Facebook, TikTok */}
             <div className="flex items-center gap-2.5 pt-1">
               <a
-                href={`https://t.me/${tgUsername}`}
+                href="https://t.me/sokhun_MSH"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Telegram"

@@ -13,16 +13,11 @@ export function FloatingTelegram({ settings }: { settings: ShopSettings }) {
     return null;
   }
 
-  const tgUsername = settings.telegram_username
-    .replace(/^https?:\/\/t\.me\//i, "")
-    .replace(/^@/, "")
-    .split(/[/?#]/)[0];
-
   const isDetailPage = pathname?.startsWith("/bikes/") && pathname !== "/bikes";
 
   return (
     <a
-      href={`https://t.me/${tgUsername}`}
+      href="https://t.me/sokhun_MSH"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on Telegram"

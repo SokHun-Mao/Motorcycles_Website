@@ -69,7 +69,7 @@ async function main() {
         telegram_template = EXCLUDED.telegram_template`,
       [
         "Phnom Penh Moto Hub",
-        "sokhun_MSH",
+        "MotoCambodia_bot",
         "+855 12 345 678",
         "https://facebook.com/ppmotohub",
         "https://maps.google.com/?q=11.5564,104.9282",

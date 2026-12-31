@@ -155,7 +155,7 @@ export function Navbar({ settings }: { settings: ShopSettings }) {
           </button>
 
           <a
-            href={`https://t.me/${tgUsername}`}
+            href="https://t.me/sokhun_MSH"
             target="_blank"
             rel="noopener noreferrer"
             className="btn-gold hidden h-9 w-9 items-center justify-center rounded-full shadow-sm sm:flex"
@@ -234,7 +234,7 @@ export function Navbar({ settings }: { settings: ShopSettings }) {
               </Link>
             ))}
             <a
-              href={`https://t.me/${tgUsername}`}
+              href="https://t.me/sokhun_MSH"
               target="_blank"
               rel="noopener noreferrer"
               className="btn-gold mt-2 inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold"

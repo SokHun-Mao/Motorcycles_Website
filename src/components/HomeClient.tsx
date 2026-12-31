@@ -477,7 +477,7 @@ export function HomeClient({
 
               <div className="pt-2">
                 <a
-                  href={`https://t.me/${tgUsername}`}
+                  href="https://t.me/sokhun_MSH"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-gold inline-flex items-center gap-1.5 rounded-full border border-[#f5dba0]/40 px-6 py-2.5 text-xs font-bold uppercase tracking-wider shadow-lg"
