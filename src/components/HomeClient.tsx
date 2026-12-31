@@ -259,11 +259,11 @@ export function HomeClient({
             }`}
           />
         ))}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#fdfbf7]/92 via-[#fdfbf7]/58 to-transparent sm:w-[58%] sm:from-[#fdfbf7]/95 sm:via-[#fdfbf7]/75 sm:to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#fdfbf7]/96 via-[#fdfbf7]/84 to-[#fdfbf7]/25 sm:w-[58%] sm:from-[#fdfbf7]/95 sm:via-[#fdfbf7]/75 sm:to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#f6efe2] to-transparent sm:h-24" />
 
         <div className="relative mx-auto flex min-h-[360px] max-w-[1560px] flex-col justify-between px-4 sm:min-h-[410px] sm:px-6 lg:px-10">
-          <div className="my-auto max-w-lg py-4 sm:py-6">
+          <div className="my-auto max-w-[290px] py-4 sm:max-w-lg sm:py-6">
             <div className="space-y-2.5 sm:space-y-3">
               <div className="text-xs font-light uppercase italic tracking-[0.18em] text-[#9b6f1c] sm:text-xl">
                 {currentSlide.eyebrow}
