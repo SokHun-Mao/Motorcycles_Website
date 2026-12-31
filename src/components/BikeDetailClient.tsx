@@ -6,6 +6,8 @@ import {
   ArrowLeft,
   Calculator,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Copy,
   Heart,
   Maximize2,
@@ -196,9 +198,33 @@ export function BikeDetailClient({
             {activeImage && (
               <>
                 {images.length > 1 && (
-                  <span className="absolute bottom-4 left-4 rounded-full border border-white/50 bg-black/55 px-3 py-1 text-xs font-bold text-white backdrop-blur-md">
-                    {activeImageIdx + 1} / {images.length}
-                  </span>
+                  <>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveImageIdx((prev) =>
+                          prev === 0 ? images.length - 1 : prev - 1
+                        )
+                      }
+                      aria-label="Previous image"
+                      className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-black/45 text-white backdrop-blur-sm transition hover:bg-black/70"
+                    >
+                      <ChevronLeft className="h-5 w-5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveImageIdx((prev) => (prev + 1) % images.length)
+                      }
+                      aria-label="Next image"
+                      className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-black/45 text-white backdrop-blur-sm transition hover:bg-black/70"
+                    >
+                      <ChevronRight className="h-5 w-5" />
+                    </button>
+                    <span className="absolute bottom-4 left-4 rounded-full border border-white/50 bg-black/55 px-3 py-1 text-xs font-bold text-white backdrop-blur-md">
+                      {activeImageIdx + 1} / {images.length}
+                    </span>
+                  </>
                 )}
                 <button
                   type="button"
@@ -213,7 +239,7 @@ export function BikeDetailClient({
           </div>
 
           {images.length > 1 && (
-            <div className="flex gap-2.5 overflow-x-auto pb-1">
+            <div className="flex gap-2.5 overflow-x-auto pb-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
               {images.map((img, idx) => (
                 <button
                   key={img.id}
