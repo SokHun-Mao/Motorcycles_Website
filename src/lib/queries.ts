@@ -13,25 +13,64 @@ export function getBackendUrl(): string {
   if (envBackend && !(process.env.VERCEL && isLocalBackend)) {
     return envBackend.replace(/\/$/, "");
   }
-  if (process.env.VERCEL_URL) {
-    return `https://${process.env.VERCEL_URL}`;
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
   }
   if (process.env.NEXT_PUBLIC_SITE_URL) {
     return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
   }
+  if (process.env.VERCEL_URL) {
+    return `https://${process.env.VERCEL_URL}`;
+  }
   return "http://127.0.0.1:8000";
 }
 
-async function fetchBackend<T>(path: string, revalidateSeconds = 60): Promise<T> {
-  const baseUrl = getBackendUrl();
-  const res = await fetch(`${baseUrl}${path}`, {
-    next: revalidateSeconds > 0 ? { revalidate: revalidateSeconds } : undefined,
-    cache: revalidateSeconds === 0 ? "no-store" : undefined,
-  });
-  if (!res.ok) {
-    throw new Error(`Backend error ${res.status} for ${path}`);
+function getCandidateBackendUrls(): string[] {
+  const urls: string[] = [];
+  const envBackend = process.env.BACKEND_URL?.trim();
+  const isLocalBackend =
+    envBackend?.includes("127.0.0.1") || envBackend?.includes("localhost");
+
+  if (envBackend && !(process.env.VERCEL && isLocalBackend)) {
+    urls.push(envBackend.replace(/\/$/, ""));
   }
-  return res.json() as Promise<T>;
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    urls.push(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`);
+  }
+  if (process.env.NEXT_PUBLIC_SITE_URL) {
+    urls.push(process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, ""));
+  }
+  if (process.env.VERCEL_URL) {
+    urls.push(`https://${process.env.VERCEL_URL}`);
+  }
+  if (!process.env.VERCEL) {
+    urls.push("http://127.0.0.1:8000");
+  }
+  return Array.from(new Set(urls));
+}
+
+async function fetchBackend<T>(path: string, revalidateSeconds = 60): Promise<T> {
+  const candidates = getCandidateBackendUrls();
+  let lastError: unknown = null;
+
+  for (const baseUrl of candidates) {
+    try {
+      const res = await fetch(`${baseUrl}${path}`, {
+        next: revalidateSeconds > 0 ? { revalidate: revalidateSeconds } : undefined,
+        cache: revalidateSeconds === 0 ? "no-store" : undefined,
+      });
+      if (res.ok) {
+        return (await res.json()) as Promise<T>;
+      }
+      lastError = new Error(`Backend error ${res.status} for ${baseUrl}${path}`);
+    } catch (err) {
+      lastError = err;
+    }
+  }
+
+  throw lastError instanceof Error
+    ? lastError
+    : new Error(`All backend URLs failed for ${path}`);
 }
 
 export async function getShopSettings(): Promise<ShopSettings> {
