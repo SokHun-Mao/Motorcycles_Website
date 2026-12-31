@@ -6,11 +6,8 @@ import {
   ArrowLeft,
   Calculator,
   Check,
-  ChevronLeft,
-  ChevronRight,
   Copy,
   Heart,
-  Maximize2,
   Send,
   X,
 } from "lucide-react";
@@ -194,47 +191,6 @@ export function BikeDetailClient({
               <div className="flex h-full items-center justify-center text-slate-400">
                 No Image
               </div>
-            )}
-            {activeImage && (
-              <>
-                {images.length > 1 && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setActiveImageIdx((prev) =>
-                          prev === 0 ? images.length - 1 : prev - 1
-                        )
-                      }
-                      aria-label="Previous image"
-                      className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-black/45 text-white backdrop-blur-sm transition hover:bg-black/70"
-                    >
-                      <ChevronLeft className="h-5 w-5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setActiveImageIdx((prev) => (prev + 1) % images.length)
-                      }
-                      aria-label="Next image"
-                      className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-black/45 text-white backdrop-blur-sm transition hover:bg-black/70"
-                    >
-                      <ChevronRight className="h-5 w-5" />
-                    </button>
-                    <span className="absolute bottom-4 left-4 rounded-full border border-white/50 bg-black/55 px-3 py-1 text-xs font-bold text-white backdrop-blur-md">
-                      {activeImageIdx + 1} / {images.length}
-                    </span>
-                  </>
-                )}
-                <button
-                  type="button"
-                  onClick={() => setLightboxOpen(true)}
-                  className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-white/50 bg-black/55 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md hover:bg-black/75"
-                >
-                  <Maximize2 className="h-3.5 w-3.5" />
-                  <span>Zoom</span>
-                </button>
-              </>
             )}
           </div>
 
