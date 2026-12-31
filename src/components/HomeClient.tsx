@@ -247,7 +247,7 @@ export function HomeClient({
       <section
         onMouseEnter={() => setHeroPaused(true)}
         onMouseLeave={() => setHeroPaused(false)}
-        className="font-hero relative min-h-[400px] overflow-hidden bg-[#f6efe2] pb-12 pt-6 sm:min-h-[500px] sm:pb-16 sm:pt-12"
+        className="font-hero relative min-h-[320px] overflow-hidden bg-[#f6efe2] pb-10 pt-3 sm:min-h-[500px] sm:pb-16 sm:pt-12"
       >
         {/* Crossfading background slides */}
         {heroSlides.map((slide, idx) => (
@@ -261,11 +261,11 @@ export function HomeClient({
             }`}
           />
         ))}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#fdfbf7]/95 via-[#fdfbf7]/85 to-[#fdfbf7]/30 sm:w-[58%] sm:via-[#fdfbf7]/75 sm:to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#f6efe2] to-transparent sm:h-24" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#fdfbf7]/92 via-[#fdfbf7]/65 to-transparent sm:w-[58%] sm:from-[#fdfbf7]/95 sm:via-[#fdfbf7]/75 sm:to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#f6efe2] to-transparent sm:h-24" />
 
-        <div className="relative mx-auto flex min-h-[340px] max-w-[1560px] flex-col justify-between px-4 sm:min-h-[410px] sm:px-6 lg:px-10">
-          <div className="my-auto max-w-lg py-4 sm:py-6">
+        <div className="relative mx-auto flex min-h-[270px] max-w-[1560px] flex-col justify-between px-4 sm:min-h-[410px] sm:px-6 lg:px-10">
+          <div className="my-auto max-w-lg py-2 sm:py-6">
             <div className="space-y-2.5 sm:space-y-3">
               <div className="text-xs font-light uppercase italic tracking-[0.18em] text-[#9b6f1c] sm:text-xl">
                 {currentSlide.eyebrow}
@@ -322,23 +322,23 @@ export function HomeClient({
       </section>
 
       {/* 2. Floating 5-Item Frosted Glass Trust Bar (Horizontal scroll on mobile, 5-col grid on desktop) */}
-      <section className="relative z-10 mx-auto -mt-6 max-w-[1440px] px-4 sm:-mt-8 sm:px-6 lg:px-10">
-        <div className="glass-panel flex gap-5 overflow-x-auto rounded-2xl px-4 py-3.5 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-5 sm:py-5 lg:grid-cols-5">
+      <section className="relative z-10 mx-auto -mt-5 max-w-[1440px] px-3 sm:-mt-8 sm:px-6 lg:px-10">
+        <div className="glass-panel flex snap-x snap-mandatory gap-4 overflow-x-auto rounded-2xl px-3.5 py-3 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-5 sm:py-5 lg:grid-cols-5">
           {trustItems.map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.title}
-                className="flex shrink-0 items-center gap-2.5 sm:shrink sm:gap-3"
+                className="flex shrink-0 snap-start items-center gap-2 sm:shrink sm:gap-3"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#e5d4b3] bg-[#fdfbf7] text-[#9b6f1c]">
-                  <Icon className="h-5 w-5" />
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e5d4b3] bg-[#fdfbf7] text-[#9b6f1c] sm:h-10 sm:w-10">
+                  <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                 </div>
                 <div>
-                  <div className="text-xs font-extrabold text-[#2b2118]">
+                  <div className="text-[11px] font-extrabold text-[#2b2118] sm:text-xs">
                     {item.title}
                   </div>
-                  <div className="text-[11px] text-[#7a6855]">{item.sub}</div>
+                  <div className="text-[10px] text-[#7a6855] sm:text-[11px]">{item.sub}</div>
                 </div>
               </div>
             );
@@ -347,16 +347,16 @@ export function HomeClient({
       </section>
 
       {/* 3. Browse by Category — Centered Gold Divider + 5 Portrait Cards */}
-      <section className="mx-auto max-w-[1560px] px-4 pt-12 sm:px-6 sm:pt-16 lg:px-10">
-        <div className="flex items-center justify-center gap-4">
-          <span className="h-px flex-1 max-w-[120px] bg-gradient-to-r from-transparent to-[#cfa246]" />
-          <h2 className="text-center text-xl font-black uppercase tracking-wide text-[#2b2118] sm:text-2xl">
+      <section className="mx-auto max-w-[1560px] px-3.5 pt-9 sm:px-6 sm:pt-16 lg:px-10">
+        <div className="flex items-center justify-center gap-3 sm:gap-4">
+          <span className="h-[1.5px] flex-1 max-w-[64px] bg-gradient-to-r from-transparent to-[#cfa246] sm:max-w-[120px]" />
+          <h2 className="text-center text-lg font-black uppercase tracking-wide text-[#2b2118] sm:text-2xl">
             {t.browseByCategory}
           </h2>
-          <span className="h-px flex-1 max-w-[120px] bg-gradient-to-l from-transparent to-[#cfa246]" />
+          <span className="h-[1.5px] flex-1 max-w-[64px] bg-gradient-to-l from-transparent to-[#cfa246] sm:max-w-[120px]" />
         </div>
 
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5 lg:items-end">
+        <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-8 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5 lg:items-end">
           {categories.map((cat, idx) => {
             const photo =
               cat.icon_url ||
@@ -369,15 +369,24 @@ export function HomeClient({
                 : idx === 1 || idx === 3
                 ? "lg:h-[296px]"
                 : "lg:h-[276px]";
+            const isFifth = idx === 4;
             return (
               <Link
                 key={cat.id}
                 href={`/bikes?category=${cat.slug}`}
-                className={`glass-card group flex flex-col overflow-hidden rounded-2xl text-center transition duration-300 hover:-translate-y-1 hover:border-[#cfa246] hover:shadow-md ${
-                  idx === 4 ? "col-span-2 sm:col-span-1" : ""
+                className={`glass-card group flex overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1 hover:border-[#cfa246] hover:shadow-md ${
+                  isFifth
+                    ? "col-span-2 flex-row items-center text-left sm:col-span-1 sm:flex-col sm:text-center"
+                    : "flex-col text-center"
                 } ${peakHeight}`}
               >
-                <div className="aspect-[4/3] w-full overflow-hidden bg-[#f5efe2] lg:aspect-auto lg:min-h-0 lg:flex-1">
+                <div
+                  className={`overflow-hidden bg-[#f5efe2] lg:aspect-auto lg:min-h-0 lg:flex-1 ${
+                    isFifth
+                      ? "h-24 w-32 shrink-0 sm:h-auto sm:w-full sm:aspect-[4/3]"
+                      : "aspect-[4/3] w-full"
+                  }`}
+                >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={photo}
@@ -385,14 +394,26 @@ export function HomeClient({
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>
-                <div className="flex shrink-0 flex-col items-center bg-white/40 p-3.5 backdrop-blur-md">
-                  <div className="text-sm font-extrabold uppercase tracking-wide text-[#2b2118] group-hover:text-[#9b6f1c]">
-                    {locale === "km" ? cat.name_km : cat.name_en}
+                <div
+                  className={`flex shrink-0 bg-white/40 backdrop-blur-md ${
+                    isFifth
+                      ? "flex-1 items-center justify-between px-4 py-3 sm:w-full sm:flex-col sm:justify-center sm:p-3.5"
+                      : "flex-col items-center p-2.5 sm:p-3.5"
+                  }`}
+                >
+                  <div>
+                    <div className="text-xs font-extrabold uppercase tracking-wide text-[#2b2118] group-hover:text-[#9b6f1c] sm:text-sm">
+                      {locale === "km" ? cat.name_km : cat.name_en}
+                    </div>
+                    {sub && (
+                      <div className="mt-0.5 text-[10px] text-[#7a6855] sm:text-[11px]">{sub}</div>
+                    )}
                   </div>
-                  {sub && (
-                    <div className="mt-0.5 text-[11px] text-[#7a6855]">{sub}</div>
-                  )}
-                  <div className="btn-gold mt-3 flex h-6 w-6 items-center justify-center rounded-full">
+                  <div
+                    className={`btn-gold flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
+                      isFifth ? "sm:mt-3" : "mt-2 sm:mt-3"
+                    }`}
+                  >
                     <ChevronRight className="h-3.5 w-3.5" />
                   </div>
                 </div>
