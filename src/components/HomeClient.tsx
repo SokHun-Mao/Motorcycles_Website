@@ -417,14 +417,14 @@ export function HomeClient({
 
       {/* 4. Luxury Showroom Offer Banner */}
       <section className="mx-auto max-w-[1560px] px-4 pt-14 sm:px-6 lg:px-10">
-        <div className="relative overflow-hidden rounded-3xl border border-[#cfa246]/40 bg-[#2c1f11] text-white shadow-2xl shadow-[#9b6f1c]/20">
+        <div className="relative overflow-hidden rounded-3xl border border-[#cfa246]/40 bg-[#1e1309] text-white shadow-2xl shadow-[#9b6f1c]/20">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={settings.promo_image_url || "/images/promo-banner.jpg"}
             alt="Monthly Showroom Offer"
-            className="absolute inset-0 h-full w-full object-cover object-center"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-45 sm:opacity-100 lg:object-contain lg:object-[62%_center] lg:[mask-image:linear-gradient(to_right,transparent,black_18%,black_86%,transparent)]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#24180c]/92 via-[#24180c]/50 via-45% to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#1e1309]/95 via-[#1e1309]/55 via-45% to-transparent" />
 
           <div className="relative grid items-center gap-8 px-6 py-8 sm:px-10 sm:py-10 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-5">
