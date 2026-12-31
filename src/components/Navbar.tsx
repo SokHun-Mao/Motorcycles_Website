@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Crown, Heart, Menu, Phone, Search, Send, Trash2, X } from "lucide-react";
+import { ChevronRight, Crown, Heart, Home, LayoutGrid, Menu, Phone, Search, Send, Trash2, X } from "lucide-react";
 import { useState } from "react";
 import { useLocale } from "./LocaleProvider";
 import { getContactTelegramUrl } from "@/lib/i18n";
@@ -180,10 +180,14 @@ export function Navbar({ settings }: { settings: ShopSettings }) {
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="inline-flex items-center justify-center rounded-lg p-2 text-[#4a3b2c] hover:bg-[#f2ead9] lg:hidden"
+            className={`flex h-8 w-8 items-center justify-center rounded-full border shadow-sm backdrop-blur-md transition lg:hidden ${
+              mobileOpen
+                ? "border-[#cfa246] bg-[#fdf6e4] text-[#9b6f1c]"
+                : "border-white/80 bg-white/75 text-[#4a3b2c] hover:border-[#b48327] hover:text-[#9b6f1c]"
+            }`}
             aria-label="Toggle menu"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </div>
@@ -222,27 +226,82 @@ export function Navbar({ settings }: { settings: ShopSettings }) {
       )}
 
       {mobileOpen && (
-        <div className="border-t border-[#eadfc9] bg-[#fdfbf7] px-4 py-4 lg:hidden">
-          <div className="flex flex-col gap-1.5">
-            {navLinks.map((item) => (
+        <div className="border-t border-[#e5d4b3]/70 bg-[#fdfbf7]/95 px-4 py-4 shadow-xl shadow-[#9b6f1c]/10 backdrop-blur-xl lg:hidden">
+          <div className="space-y-3.5">
+            {/* Primary 2-col links */}
+            <div className="grid grid-cols-2 gap-2">
               <Link
-                key={item.href}
-                href={item.href}
+                href="/"
                 onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3 py-2 text-xs font-bold uppercase tracking-wider text-[#4a3b2c] hover:bg-[#f2ead9]"
+                className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-bold transition ${
+                  pathname === "/"
+                    ? "border-[#cfa246]/60 bg-[#fdf6e4] text-[#9b6f1c] shadow-sm"
+                    : "border-[#eadfc9] bg-white/80 text-[#4a3b2c] hover:border-[#cfa246]/50"
+                }`}
               >
-                {item.label}
+                <Home className="h-4 w-4 shrink-0 text-[#9b6f1c]" />
+                <span className="truncate">{t.navHome}</span>
               </Link>
-            ))}
-            <a
-              href={contactTgUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-gold mt-2 inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold"
-            >
-              <Send className="h-4 w-4" />
-              <span>{t.chatTelegram}</span>
-            </a>
+              <Link
+                href="/bikes"
+                onClick={() => setMobileOpen(false)}
+                className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-bold transition ${
+                  pathname === "/bikes"
+                    ? "border-[#cfa246]/60 bg-[#fdf6e4] text-[#9b6f1c] shadow-sm"
+                    : "border-[#eadfc9] bg-white/80 text-[#4a3b2c] hover:border-[#cfa246]/50"
+                }`}
+              >
+                <LayoutGrid className="h-4 w-4 shrink-0 text-[#9b6f1c]" />
+                <span className="truncate">{t.navCatalog}</span>
+              </Link>
+            </div>
+
+            {/* Categories 2x2 Grid */}
+            <div>
+              <div className="mb-1.5 px-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#8a7967]">
+                {locale === "km" ? "ប្រភេទម៉ូតូ" : "Categories"}
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                {navLinks.slice(2).map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-center justify-between rounded-xl border border-[#eadfc9] bg-white/75 px-3 py-2 text-xs font-bold text-[#4a3b2c] transition hover:border-[#cfa246] hover:bg-[#fdf6e4] hover:text-[#9b6f1c]"
+                  >
+                    <span className="flex items-center gap-2 truncate">
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#cfa246]" />
+                      <span className="truncate">{item.label}</span>
+                    </span>
+                    <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#b48327]" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {/* Direct Contact Actions */}
+            <div className={`grid gap-2 pt-1 ${settings.phone_primary ? "grid-cols-2" : "grid-cols-1"}`}>
+              <a
+                href={contactTgUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
+                className="btn-gold inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-bold shadow-sm"
+              >
+                <Send className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">{t.chatTelegram}</span>
+              </a>
+              {settings.phone_primary && (
+                <a
+                  href={`tel:${settings.phone_primary}`}
+                  onClick={() => setMobileOpen(false)}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#cfa246]/60 bg-white px-4 py-2.5 text-xs font-bold text-[#9b6f1c] shadow-sm transition hover:bg-[#fdf6e4]"
+                >
+                  <Phone className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">{locale === "km" ? "តេសាកសួរ" : "Call Shop"}</span>
+                </a>
+              )}
+            </div>
           </div>
         </div>
       )}
