@@ -304,34 +304,32 @@ export function BikeDetailClient({
               </div>
             )}
 
-            {/* Primary CTA + Copy Link */}
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            {/* Primary CTA + Icon-Only Copy Link & Favorite in one row */}
+            <div className="mt-6 flex items-center gap-2">
               <a
                 href={telegramHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackInquiry("telegram", "detail")}
-                className="btn-gold inline-flex flex-1 items-center justify-center gap-2 rounded-full px-5 py-3.5 text-xs font-bold uppercase tracking-wider shadow-sm"
+                className="btn-gold inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full px-4 text-xs font-bold uppercase tracking-wider shadow-sm"
               >
-                <Send className="h-4 w-4" />
-                <span>{locale === "km" ? "ទទួលតម្លៃតាម Telegram" : "Get Price on Telegram"}</span>
+                <Send className="h-4 w-4 shrink-0" />
+                <span className="truncate">
+                  {locale === "km" ? "ទទួលតម្លៃតាម Telegram" : "Get Price on Telegram"}
+                </span>
               </a>
 
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#e3d4b7] bg-[#f5efe2] px-4 py-3.5 text-xs font-bold uppercase tracking-wider text-[#2b2118] transition hover:bg-[#eadfc9]"
+                aria-label={copied ? t.copied : t.copyLink}
+                title={copied ? t.copied : t.copyLink}
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#e3d4b7] bg-[#f5efe2] text-[#2b2118] transition hover:bg-[#eadfc9]"
               >
                 {copied ? (
-                  <>
-                    <Check className="h-4 w-4 text-emerald-600" />
-                    <span className="text-emerald-600">{t.copied}</span>
-                  </>
+                  <Check className="h-4 w-4 text-emerald-600" />
                 ) : (
-                  <>
-                    <Copy className="h-4 w-4" />
-                    <span>{t.copyLink}</span>
-                  </>
+                  <Copy className="h-4 w-4" />
                 )}
               </button>
 
@@ -339,7 +337,8 @@ export function BikeDetailClient({
                 type="button"
                 onClick={() => toggleSaved(bike)}
                 aria-label={saved ? "Remove from favorites" : "Save to favorites"}
-                className={`inline-flex items-center justify-center rounded-full border px-3.5 py-3.5 transition ${
+                title={saved ? "Remove from favorites" : "Save to favorites"}
+                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition ${
                   saved
                     ? "border-red-200 bg-red-50 text-red-500"
                     : "border-[#e3d4b7] bg-white text-[#6b5844] hover:text-red-500"
