@@ -1,0 +1,102 @@
+import type {
+  Brand,
+  Category,
+  Motorcycle,
+  ShopSettings,
+} from "./types";
+
+const BACKEND_URL = process.env.BACKEND_URL || "http://127.0.0.1:8000";
+
+async function fetchBackend<T>(path: string, revalidateSeconds = 60): Promise<T> {
+  const res = await fetch(`${BACKEND_URL}${path}`, {
+    next: revalidateSeconds > 0 ? { revalidate: revalidateSeconds } : undefined,
+    cache: revalidateSeconds === 0 ? "no-store" : undefined,
+  });
+  if (!res.ok) {
+    throw new Error(`Backend error ${res.status} for ${path}`);
+  }
+  return res.json() as Promise<T>;
+}
+
+export async function getShopSettings(): Promise<ShopSettings> {
+  try {
+    return await fetchBackend<ShopSettings>("/api/settings", 60);
+  } catch {
+    return {
+      id: 1,
+      shop_name: "Phnom Penh Moto Hub",
+      telegram_username: "MotoCambodia_bot",
+      phone_primary: "+855 12 345 678",
+      facebook_url: null,
+      google_maps_url: null,
+      address_km: "ភ្នំពេញ",
+      address_en: "Phnom Penh, Cambodia",
+      telegram_template:
+        "សួស្តីបង! ខ្ញុំចាប់អារម្មណ៍ម៉ូតូនេះ៖\n• ម៉ូដែល: {title} ({year})\n• ពណ៌: {color}\n• តម្លៃ: {price}\n• Link: {url}",
+      installment_widget_enabled: true,
+      default_interest_rate_pct: 1.35,
+      updated_at: new Date().toISOString(),
+    };
+  }
+}
+
+export async function getActiveBrands(): Promise<Brand[]> {
+  return fetchBackend<Brand[]>("/api/brands", 60);
+}
+
+export async function getActiveCategories(): Promise<Category[]> {
+  return fetchBackend<Category[]>("/api/categories", 60);
+}
+
+export async function getFeaturedMotorcycles(limit = 8): Promise<Motorcycle[]> {
+  return fetchBackend<Motorcycle[]>(`/api/bikes/featured?limit=${limit}`, 60);
+}
+
+export interface CatalogFilterParams {
+  q?: string;
+  brand?: string;
+  category?: string;
+  condition?: string;
+  paperwork?: string;
+  year?: string;
+  minPrice?: string;
+  maxPrice?: string;
+  sort?: string;
+  limit?: number;
+  offset?: number;
+}
+
+export async function queryCatalogMotorcycles(
+  params: CatalogFilterParams
+): Promise<{ items: Motorcycle[]; total: number }> {
+  const sp = new URLSearchParams();
+  if (params.q) sp.set("q", params.q);
+  if (params.brand) sp.set("brand", params.brand);
+  if (params.category) sp.set("category", params.category);
+  if (params.condition) sp.set("condition", params.condition);
+  if (params.paperwork) sp.set("paperwork", params.paperwork);
+  if (params.year) sp.set("year", params.year);
+  if (params.minPrice) sp.set("minPrice", params.minPrice);
+  if (params.maxPrice) sp.set("maxPrice", params.maxPrice);
+  if (params.sort) sp.set("sort", params.sort);
+  sp.set("limit", String(params.limit ?? 12));
+  sp.set("offset", String(params.offset ?? 0));
+
+  return fetchBackend<{ items: Motorcycle[]; total: number }>(
+    `/api/bikes?${sp.toString()}`,
+    0
+  );
+}
+
+export async function getMotorcycleDetailBySlug(
+  slug: string
+): Promise<{ bike: Motorcycle; related: Motorcycle[] } | null> {
+  const res = await fetch(`${BACKEND_URL}/api/bikes/${encodeURIComponent(slug)}`, {
+    next: { revalidate: 60 },
+  });
+  if (res.status === 404) return null;
+  if (!res.ok) {
+    throw new Error(`Backend error ${res.status} for /api/bikes/${slug}`);
+  }
+  return res.json() as Promise<{ bike: Motorcycle; related: Motorcycle[] }>;
+}
