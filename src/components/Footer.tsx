@@ -34,6 +34,8 @@ export function Footer({ settings }: { settings: ShopSettings }) {
                 <img
                   src="/images/logo-motoshop.png"
                   alt={settings.shop_name}
+                  width={64}
+                  height={36}
                   className="h-full w-full object-contain drop-shadow-xs"
                 />
               </div>

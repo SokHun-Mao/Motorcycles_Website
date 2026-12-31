@@ -52,6 +52,8 @@ export function Navbar({ settings }: { settings: ShopSettings }) {
             <img
               src="/images/logo-motoshop.png"
               alt={settings.shop_name}
+              width={72}
+              height={40}
               className="h-full w-full object-contain drop-shadow-xs"
             />
           </div>
