@@ -82,14 +82,6 @@ export function BikeDetailClient({
     bikeUrl: canonicalUrl,
   });
 
-  const directTelegramHref = buildTelegramUrl({
-    settings,
-    bike: { ...bike, price_usd: effectivePrice },
-    selectedColorName: selectedColorLabel,
-    bikeUrl: canonicalUrl,
-    direct: true,
-  });
-
   const trackInquiry = (
     channel: "telegram" | "copy_link" | "phone",
     sourcePage: string
@@ -392,7 +384,7 @@ export function BikeDetailClient({
             <Heart className="h-4 w-4" fill={saved ? "currentColor" : "none"} />
           </button>
           <a
-            href={directTelegramHref}
+            href={telegramHref}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackInquiry("telegram", "sticky_bar")}
