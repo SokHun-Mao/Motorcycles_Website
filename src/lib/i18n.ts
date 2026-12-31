@@ -205,8 +205,9 @@ export function buildTelegramUrl(params: {
   selectedColorName: string;
   bikeUrl: string;
   installmentSummary?: string;
+  direct?: boolean;
 }): string {
-  const { settings, bike, selectedColorName, bikeUrl, installmentSummary } = params;
+  const { settings, bike, selectedColorName, bikeUrl, installmentSummary, direct } = params;
   const conditionKm = getConditionLabel(bike.condition, "km");
   const paperworkKm = getPaperworkLabel(bike.paperwork, "km");
   const priceText = formatBikePrice(bike.price_usd, bike.show_price, bike.price_label, "km");
@@ -224,13 +225,17 @@ export function buildTelegramUrl(params: {
   // Clean up extra blank lines if installment was empty
   message = message.replace(/\n{3,}/g, "\n\n").trim();
 
-  const cleanUsername = settings.telegram_username
+  const rawTarget = direct
+    ? settings.telegram_contact_username || "sokhun_MSH"
+    : settings.telegram_username;
+
+  const cleanUsername = rawTarget
     .replace(/^https?:\/\/t\.me\//i, "")
     .replace(/^@/, "")
     .split(/[/?#]/)[0];
 
   // Telegram Bots use ?start=<slug> deep-links so the bot can auto-reply with full bike details
-  if (cleanUsername.toLowerCase().endsWith("bot")) {
+  if (!direct && cleanUsername.toLowerCase().endsWith("bot")) {
     const startPayload = bike.slug.slice(0, 64);
     return `https://t.me/${cleanUsername}?start=${encodeURIComponent(startPayload)}`;
   }
