@@ -86,7 +86,7 @@ export function BikeDetailClient({
     settings,
     bike: { ...bike, price_usd: effectivePrice },
     selectedColorName: selectedColorLabel,
-    bikeUrl: canonicalUrl,
+    bikeUrl: `${canonicalUrl}?img=r2`,
     direct: true,
   });
 
