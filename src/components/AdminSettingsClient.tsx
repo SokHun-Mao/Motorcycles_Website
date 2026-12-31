@@ -12,6 +12,7 @@ export function AdminSettingsClient({
   const [form, setForm] = useState({
     shop_name: initialSettings.shop_name,
     telegram_username: initialSettings.telegram_username,
+    telegram_contact_username: initialSettings.telegram_contact_username || "sokhun_MSH",
     phone_primary: initialSettings.phone_primary || "",
     facebook_url: initialSettings.facebook_url || "",
     tiktok_url: initialSettings.tiktok_url || "",
@@ -90,7 +91,7 @@ export function AdminSettingsClient({
 
             <div>
               <label className="block text-xs font-bold text-[#5c4a38]">
-                Telegram Bot / Username (without @) *
+                Telegram Bot (Send Product Info, without @) *
               </label>
               <input
                 required
@@ -98,6 +99,21 @@ export function AdminSettingsClient({
                 onChange={(e) =>
                   setForm({ ...form, telegram_username: e.target.value })
                 }
+                placeholder="MotoCambodia_bot"
+                className={inputClass}
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-[#5c4a38]">
+                Telegram Contact (Direct Chat, without @)
+              </label>
+              <input
+                value={form.telegram_contact_username}
+                onChange={(e) =>
+                  setForm({ ...form, telegram_contact_username: e.target.value })
+                }
+                placeholder="sokhun_MSH"
                 className={inputClass}
               />
             </div>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUp, Clock, Crown, MapPin, Phone, Send } from "lucide-react";
 import { useLocale } from "./LocaleProvider";
+import { getContactTelegramUrl } from "@/lib/i18n";
 import type { ShopSettings } from "@/lib/types";
 
 export function Footer({ settings }: { settings: ShopSettings }) {
@@ -14,10 +15,7 @@ export function Footer({ settings }: { settings: ShopSettings }) {
     return null;
   }
 
-  const tgUsername = settings.telegram_username
-    .replace(/^https?:\/\/t\.me\//i, "")
-    .replace(/^@/, "")
-    .split(/[/?#]/)[0];
+  const contactTgUrl = getContactTelegramUrl(settings);
 
   const address =
     locale === "km"
@@ -50,7 +48,7 @@ export function Footer({ settings }: { settings: ShopSettings }) {
             {/* Icon-Only Socials: Telegram, Facebook, TikTok */}
             <div className="flex items-center gap-2.5 pt-1">
               <a
-                href="https://t.me/sokhun_MSH"
+                href={contactTgUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Telegram"

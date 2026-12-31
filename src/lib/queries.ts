@@ -81,6 +81,7 @@ export async function getShopSettings(): Promise<ShopSettings> {
       id: 1,
       shop_name: "Phnom Penh Moto Hub",
       telegram_username: "MotoCambodia_bot",
+      telegram_contact_username: "sokhun_MSH",
       phone_primary: "+855 12 345 678",
       facebook_url: null,
       tiktok_url: null,

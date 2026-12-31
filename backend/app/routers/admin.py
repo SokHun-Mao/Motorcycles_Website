@@ -590,6 +590,7 @@ def admin_update_settings(
                 UPDATE shop_settings SET
                     shop_name = %s,
                     telegram_username = %s,
+                    telegram_contact_username = %s,
                     phone_primary = %s,
                     facebook_url = %s,
                     tiktok_url = %s,
@@ -613,6 +614,7 @@ def admin_update_settings(
                 (
                     payload.shop_name,
                     payload.telegram_username,
+                    payload.telegram_contact_username,
                     payload.phone_primary,
                     payload.facebook_url,
                     payload.tiktok_url,

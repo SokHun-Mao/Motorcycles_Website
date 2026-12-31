@@ -237,3 +237,18 @@ export function buildTelegramUrl(params: {
 
   return `https://t.me/${cleanUsername}?text=${encodeURIComponent(message)}`;
 }
+
+/**
+ * Returns the direct customer contact Telegram URL (staff account),
+ * kept separate from the product-info Telegram bot.
+ */
+export function getContactTelegramUrl(
+  settings: Pick<ShopSettings, "telegram_contact_username" | "telegram_username">
+): string {
+  const raw = settings.telegram_contact_username || "sokhun_MSH";
+  const clean = raw
+    .replace(/^https?:\/\/t\.me\//i, "")
+    .replace(/^@/, "")
+    .split(/[/?#]/)[0];
+  return `https://t.me/${clean || "sokhun_MSH"}`;
+}

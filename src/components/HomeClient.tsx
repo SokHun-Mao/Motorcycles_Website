@@ -15,6 +15,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { useLocale } from "./LocaleProvider";
+import { getContactTelegramUrl } from "@/lib/i18n";
 import { BikeCard } from "./BikeCard";
 import type { Brand, Category, Motorcycle, ShopSettings } from "@/lib/types";
 
@@ -151,7 +152,7 @@ export function HomeClient({
   settings: ShopSettings;
 }) {
   const { locale, t } = useLocale();
-  const tgUsername = settings.telegram_username.replace(/^@/, "");
+  const contactTgUrl = getContactTelegramUrl(settings);
 
   const heroSlides = [
     {
@@ -477,7 +478,7 @@ export function HomeClient({
 
               <div className="pt-2">
                 <a
-                  href="https://t.me/sokhun_MSH"
+                  href={contactTgUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-gold inline-flex items-center gap-1.5 rounded-full border border-[#f5dba0]/40 px-6 py-2.5 text-xs font-bold uppercase tracking-wider shadow-lg"

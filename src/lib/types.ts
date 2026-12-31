@@ -97,6 +97,7 @@ export interface ShopSettings {
   id: number;
   shop_name: string;
   telegram_username: string;
+  telegram_contact_username?: string | null;
   phone_primary: string | null;
   facebook_url: string | null;
   tiktok_url?: string | null;
