@@ -179,7 +179,14 @@ def _lookup_relay_customer(admin_message_id: int | None) -> int | None:
         return None
 
 
+_recent_sessions: dict[int, float] = {}
+
+
 def _has_recent_chat_session(customer_chat_id: int) -> bool:
+    now = time.monotonic()
+    last = _recent_sessions.get(customer_chat_id)
+    if last and (now - last) < 21600.0:
+        return True
     try:
         with get_conn() as conn:
             with conn.cursor() as cur:
@@ -193,7 +200,9 @@ def _has_recent_chat_session(customer_chat_id: int) -> bool:
                     """,
                     (customer_chat_id,),
                 )
-                return cur.fetchone() is not None
+                found = cur.fetchone() is not None
+                _recent_sessions[customer_chat_id] = now
+                return found
     except Exception:
         return False
 
