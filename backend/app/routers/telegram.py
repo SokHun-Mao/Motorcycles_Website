@@ -202,7 +202,7 @@ def _send_installment_plan(chat_id: int, bike_id: str):
             "parse_mode": "HTML",
             "reply_markup": {
                 "inline_keyboard": [
-                    [{"text": "💬 ឆាតសួររឿងបង់រំលស់ផ្ទាល់ / Apply Now", "url": contact_url}],
+                    [{"text": "💬 ប្រឹក្សា & ស្នើសុំបង់រំលស់ / Apply Now", "url": contact_url}],
                 ]
             },
         },
@@ -245,7 +245,7 @@ def _handle_update(update: dict[str, Any]):
                 reply_markup = {
                     "inline_keyboard": [
                         [{"text": "💳 មើលគម្រោងបង់រំលស់ / Installment Plan", "callback_data": f"inst:{bike['id']}"}],
-                        [{"text": "💬 ឆាតជាមួយអ្នកលក់ផ្ទាល់ / Chat with Seller", "url": contact_url}],
+                        [{"text": "💬 ទំនាក់ទំនងអ្នកលក់ផ្ទាល់ / Contact Seller", "url": contact_url}],
                         [{"text": "🌐 មើលលើវេបសៃត៍ / View Details", "url": bike_url}],
                     ]
                 }
@@ -289,7 +289,7 @@ def _handle_update(update: dict[str, Any]):
                 "parse_mode": "HTML",
                 "reply_markup": {
                     "inline_keyboard": [
-                        [{"text": "💬 ឆាតជាមួយអ្នកលក់ផ្ទាល់ / Chat with Seller", "url": contact_url}],
+                        [{"text": "💬 ទំនាក់ទំនងអ្នកលក់ផ្ទាល់ / Contact Seller", "url": contact_url}],
                         [{"text": "🏍 មើលម៉ូតូទាំងអស់ / Browse Catalog", "url": f"{site_base}/bikes"}],
                     ]
                 },
