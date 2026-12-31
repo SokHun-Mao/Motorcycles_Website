@@ -247,19 +247,39 @@ export function HomeClient({
         onMouseLeave={() => setHeroPaused(false)}
         className="font-hero relative min-h-[430px] overflow-hidden bg-[#f6efe2] pb-12 pt-6 sm:min-h-[500px] sm:pb-16 sm:pt-12"
       >
-        {/* Crossfading full-bleed background slides */}
-        {heroSlides.map((slide, idx) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            key={slide.id}
-            src={slide.image}
-            alt={slide.titleTop}
-            className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-[78%_center] sm:object-right transition-opacity duration-700 ${
-              idx === heroIndex ? "opacity-100" : "opacity-0"
-            }`}
-          />
-        ))}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#fdfbf7]/96 via-[#fdfbf7]/84 to-[#fdfbf7]/25 sm:w-[58%] sm:from-[#fdfbf7]/95 sm:via-[#fdfbf7]/75 sm:to-transparent" />
+        {/* Crossfading slides: full-bleed showroom on slide 0, crisp framed bike showcase on slides 1-3 */}
+        {heroSlides.map((slide, idx) =>
+          idx === 0 ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={slide.id}
+              src={slide.image}
+              alt={slide.titleTop}
+              className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-[78%_center] sm:object-right transition-opacity duration-700 ${
+                idx === heroIndex ? "opacity-100" : "opacity-0"
+              }`}
+            />
+          ) : (
+            <div
+              key={slide.id}
+              className={`pointer-events-none absolute inset-0 transition-opacity duration-700 sm:inset-y-6 sm:left-auto sm:right-6 sm:w-[48%] sm:overflow-hidden sm:rounded-3xl sm:border sm:border-[#cfa246]/35 sm:bg-white sm:shadow-xl lg:right-10 lg:w-[44%] ${
+                idx === heroIndex ? "opacity-100" : "opacity-0"
+              }`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={slide.image}
+                alt={slide.titleTop}
+                className="h-full w-full object-cover object-center sm:object-contain sm:p-2"
+              />
+            </div>
+          )
+        )}
+        <div
+          className={`pointer-events-none absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#fdfbf7]/96 via-[#fdfbf7]/84 to-[#fdfbf7]/25 transition-opacity duration-500 sm:w-[58%] sm:from-[#fdfbf7]/95 sm:via-[#fdfbf7]/75 sm:to-transparent ${
+            heroIndex === 0 ? "opacity-100" : "opacity-100 sm:opacity-0"
+          }`}
+        />
         <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#f6efe2] to-transparent sm:h-24" />
 
         <div className="relative mx-auto flex min-h-[360px] max-w-[1560px] flex-col justify-between px-4 sm:min-h-[410px] sm:px-6 lg:px-10">
