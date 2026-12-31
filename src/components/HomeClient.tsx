@@ -321,24 +321,26 @@ export function HomeClient({
         </div>
       </section>
 
-      {/* 2. Floating 5-Item Frosted Glass Trust Bar (Horizontal scroll on mobile, 5-col grid on desktop) */}
+      {/* 2. Floating 5-Item Frosted Glass Trust Bar (Clean 2-col + centered 5th on mobile, 5-col grid on desktop) */}
       <section className="relative z-10 mx-auto -mt-5 max-w-[1440px] px-3 sm:-mt-8 sm:px-6 lg:px-10">
-        <div className="glass-panel flex snap-x snap-mandatory gap-4 overflow-x-auto rounded-2xl px-3.5 py-3 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-5 sm:py-5 lg:grid-cols-5">
-          {trustItems.map((item) => {
+        <div className="glass-panel grid grid-cols-2 gap-x-3 gap-y-2.5 rounded-2xl px-3.5 py-3 sm:grid-cols-3 sm:gap-4 sm:px-5 sm:py-5 lg:grid-cols-5">
+          {trustItems.map((item, idx) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.title}
-                className="flex shrink-0 snap-start items-center gap-2 sm:shrink sm:gap-3"
+                className={`flex items-center gap-2 sm:gap-3 ${
+                  idx === 4 ? "col-span-2 justify-center border-t border-[#e5d4b3]/50 pt-2 sm:col-span-1 sm:justify-start sm:border-t-0 sm:pt-0" : ""
+                }`}
               >
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e5d4b3] bg-[#fdfbf7] text-[#9b6f1c] sm:h-10 sm:w-10">
-                  <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
+                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#e5d4b3] bg-[#fdfbf7] text-[#9b6f1c] sm:h-10 sm:w-10">
+                  <Icon className="h-3.5 w-3.5 sm:h-5 sm:w-5" />
                 </div>
-                <div>
-                  <div className="text-[11px] font-extrabold text-[#2b2118] sm:text-xs">
+                <div className="min-w-0">
+                  <div className="truncate text-[11px] font-extrabold text-[#2b2118] sm:text-xs">
                     {item.title}
                   </div>
-                  <div className="text-[10px] text-[#7a6855] sm:text-[11px]">{item.sub}</div>
+                  <div className="truncate text-[10px] text-[#7a6855] sm:text-[11px]">{item.sub}</div>
                 </div>
               </div>
             );
