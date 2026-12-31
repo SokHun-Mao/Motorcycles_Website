@@ -245,7 +245,7 @@ export function HomeClient({
       <section
         onMouseEnter={() => setHeroPaused(true)}
         onMouseLeave={() => setHeroPaused(false)}
-        className="font-hero relative min-h-[430px] overflow-hidden bg-[#f6efe2] pb-12 pt-6 sm:min-h-[500px] sm:pb-16 sm:pt-12"
+        className="font-hero relative min-h-[430px] overflow-hidden bg-[#f6efe2] pb-12 pt-6 sm:min-h-[450px] sm:pb-12 sm:pt-8"
       >
         {/* Crossfading slides: full-bleed showroom on slide 0, crisp framed bike showcase on slides 1-3 */}
         {heroSlides.map((slide, idx) =>
@@ -340,7 +340,7 @@ export function HomeClient({
       </section>
 
       {/* 2. Floating 5-Item Frosted Glass Trust Bar (Clean 2-col + centered 5th on mobile, 5-col grid on desktop) */}
-      <section className="relative z-10 mx-auto -mt-5 max-w-[1440px] px-3 sm:mt-6 sm:px-6 lg:mt-8 lg:px-10">
+      <section className="relative z-10 mx-auto -mt-5 max-w-[1440px] px-3 sm:-mt-6 sm:px-6 lg:-mt-7 lg:px-10">
         <div className="glass-panel grid grid-cols-2 gap-x-3 gap-y-2.5 rounded-2xl px-3.5 py-3 sm:grid-cols-3 sm:gap-4 sm:px-5 sm:py-5 lg:grid-cols-5">
           {trustItems.map((item, idx) => {
             const Icon = item.icon;
