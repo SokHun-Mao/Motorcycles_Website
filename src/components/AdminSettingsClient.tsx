@@ -121,14 +121,14 @@ export function AdminSettingsClient({
 
             <div>
               <label className="block text-xs font-bold text-[#5c4a38]">
-                Admin Telegram Chat ID (for Bot Live Chat &amp; Lead Alerts)
+                Admin Telegram Chat IDs (comma-separated for multiple admins)
               </label>
               <input
                 value={form.admin_telegram_chat_id}
                 onChange={(e) =>
                   setForm({ ...form, admin_telegram_chat_id: e.target.value })
                 }
-                placeholder="Get from @userinfobot (e.g. 123456789)"
+                placeholder="Send /myid to @MotoCambodia_bot (e.g. 9118776580, 123456789)"
                 className={inputClass}
               />
             </div>

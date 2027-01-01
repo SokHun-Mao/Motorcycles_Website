@@ -125,14 +125,22 @@ def _contact_telegram_url(shop: dict[str, Any], prefill_text: str = "") -> str:
     return base
 
 
-def _get_admin_chat_id(shop: dict[str, Any]) -> int | None:
+def _get_admin_chat_ids(shop: dict[str, Any]) -> list[int]:
     raw = str(shop.get("admin_telegram_chat_id") or settings.admin_telegram_chat_id or "").strip()
     if not raw:
-        return None
-    try:
-        return int(raw)
-    except ValueError:
-        return None
+        return []
+    ids: list[int] = []
+    for part in raw.replace(";", ",").split(","):
+        token = part.strip()
+        if not token:
+            continue
+        try:
+            val = int(token)
+            if val not in ids:
+                ids.append(val)
+        except ValueError:
+            continue
+    return ids
 
 
 def _save_relay_mapping(
@@ -504,7 +512,7 @@ def _handle_update(update: dict[str, Any]):
                     ]
                 }
                 photo = bike.get("primary_image_url")
-                admin_chat_id = _get_admin_chat_id(shop)
+                admin_chat_ids = _get_admin_chat_ids(shop)
 
                 def _send_to_customer():
                     if photo and photo.startswith("http"):
@@ -529,15 +537,16 @@ def _handle_update(update: dict[str, Any]):
                             },
                         )
 
-                def _send_lead_alert():
-                    if admin_chat_id:
+                def _send_lead_alerts():
+                    if admin_chat_ids:
                         cust_name, cust_user = _format_customer_label(user, chat)
-                        _notify_admin_lead(admin_chat_id, chat_id, cust_name, cust_user, bike)
+                        for adm_id in admin_chat_ids:
+                            _notify_admin_lead(adm_id, chat_id, cust_name, cust_user, bike)
 
-                # Send customer photo + admin lead alert in parallel for fastest response
+                # Send customer photo + admin lead alerts in parallel for fastest response
                 with ThreadPoolExecutor(max_workers=2) as pool:
                     f1 = pool.submit(_send_to_customer)
-                    f2 = pool.submit(_send_lead_alert)
+                    f2 = pool.submit(_send_lead_alerts)
                     f1.result()
                     f2.result()
                 return
@@ -566,13 +575,13 @@ def _handle_update(update: dict[str, Any]):
         )
         return
 
-    # Feature 2: Live Chat Bridge (Admin <-> Customer via Bot)
+    # Feature 2: Live Chat Bridge (Multi-Admin <-> Customer via Bot)
     shop, _, _ = _fetch_bike_and_settings("")
-    admin_chat_id = _get_admin_chat_id(shop)
-    if not admin_chat_id:
+    admin_chat_ids = _get_admin_chat_ids(shop)
+    if not admin_chat_ids:
         return
 
-    if chat_id == admin_chat_id:
+    if chat_id in admin_chat_ids:
         reply_to = message.get("reply_to_message") or {}
         reply_msg_id = reply_to.get("message_id")
         target_customer_id = _lookup_relay_customer(reply_msg_id)
@@ -583,18 +592,35 @@ def _handle_update(update: dict[str, Any]):
                     message,
                     header_html="💬 <b>ឆ្លើយតបពីអ្នកលក់៖</b>",
                 )
+                # Let other admins know this inquiry was already answered
+                other_admins = [aid for aid in admin_chat_ids if aid != chat_id]
+                if other_admins:
+                    adm_name, adm_user = _format_customer_label(user, chat)
+                    adm_label = f"{html.escape(adm_name)}" + (
+                        f" (@{html.escape(adm_user)})" if adm_user else ""
+                    )
+                    preview = f": {html.escape(text[:120])}" if text else ""
+                    note = f"ℹ️ <b>{adm_label}</b> បានឆ្លើយតបទៅភ្ញៀវហើយ{preview}"
+                    for other_id in other_admins:
+                        try:
+                            _tg_api_call(
+                                "sendMessage",
+                                {"chat_id": other_id, "text": note, "parse_mode": "HTML"},
+                            )
+                        except Exception:
+                            pass
             except Exception as exc:
                 logger.warning("Failed to relay admin reply: %s", exc)
                 _tg_api_call(
                     "sendMessage",
                     {
-                        "chat_id": admin_chat_id,
+                        "chat_id": chat_id,
                         "text": "⚠️ មិនអាចផ្ញើសារទៅភ្ញៀវបានទេ (ភ្ញៀវប្រហែលជាបាន Block Bot)។",
                     },
                 )
         return
 
-    # Incoming customer message -> relay to Admin
+    # Incoming customer message -> relay to all Admins
     cust_name, cust_user = _format_customer_label(user, chat)
     user_label = f"{html.escape(cust_name)}" + (
         f" (@{html.escape(cust_user)})" if cust_user else ""
@@ -602,9 +628,18 @@ def _handle_update(update: dict[str, Any]):
     header = f"📩 <b>សារពីភ្ញៀវ៖ {user_label}</b>\n<i>(សូម Reply លើសារនេះដើម្បីឆ្លើយតប)</i>"
     try:
         already_in_chat = _has_recent_chat_session(chat_id)
-        res = _send_media_or_text(admin_chat_id, message, header_html=header)
-        relayed_msg_id = (res.get("result") or {}).get("message_id")
-        _save_relay_mapping(relayed_msg_id, chat_id, cust_name)
+
+        def _relay_to_one_admin(adm_id: int):
+            try:
+                res = _send_media_or_text(adm_id, message, header_html=header)
+                relayed_msg_id = (res.get("result") or {}).get("message_id")
+                _save_relay_mapping(relayed_msg_id, chat_id, cust_name)
+            except Exception as exc:
+                logger.warning("Failed to relay to admin %s: %s", adm_id, exc)
+
+        with ThreadPoolExecutor(max_workers=max(1, len(admin_chat_ids))) as pool:
+            list(pool.map(_relay_to_one_admin, admin_chat_ids))
+
         if text and not already_in_chat:
             _tg_api_call(
                 "sendMessage",
